@@ -4,8 +4,13 @@
 <link rel="icon" href="art/icon-192.png"><link rel="apple-touch-icon" href="art/icon-180.png">
 <title>Lantern Quest</title>
 <meta name="claude:search" content="Lantern Quest is a small old-school pixel-art role-playing game (RPG) played in the browser. You name three heroes and pick their jobs, talk to townspeople, buy gear, explore a valley, caves and a snowy mountain town, solve ice and bell puzzles, collect treasures, and fight monsters in turn-based battles. In chapter one you win back a stolen light, and in chapter two you bring back three lost songs. The story has a gentle Christian faith theme with short Bible verses. Fills the whole screen with a night-time pixel world, best in landscape. Tap, touch pad or keyboard controls, with saving.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&display=swap">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#081a1e">
+<meta name="description" content="An old-school pixel-art adventure for kids. Three heroes, one stolen light.">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Lantern Quest"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:title" content="Lantern Quest"><meta property="og:description" content="An old-school pixel-art adventure for kids. Three heroes, one stolen light."><meta property="og:image" content="https://mburleson33.github.io/lantern-quest/art/icon-512.png">
 <style>
+@font-face{font-family:"Pixelify Sans";src:url(fonts/pixelify-sans-ext.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1EFF,U+20A0-20C0}
+@font-face{font-family:"Pixelify Sans";src:url(fonts/pixelify-sans.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{color-scheme:dark;--win:#12343b;--win2:#1d4d55;--cream:#fbeecb;--gold:#ffc145;--dim:#9fc0b8}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -1316,7 +1321,8 @@ async function musicRoom(el){const was=song,ks=Object.keys(SONGS).filter(k=>!SON
 const SFX={swoosh:[[700,.16,'noise',.3,3200]],bigswoosh:[[400,.12,'noise',.35,1800],[1200,.22,'noise',.45,300]],arrow:[[2400,.12,'noise',.22,900]],fireball:[[500,.26,'noise',.25,1100]],boom:[[260,.42,'noise',.7,60]],zap:[[1800,.05,'square',.06,300],[2600,.06,'square',.06,200],[900,.2,'noise',.45,120]],ice:[[1568,.06,'triangle',.1],[2093,.06,'triangle',.1],[2637,.06,'triangle',.1],[3136,.16,'triangle',.08]],shine:[[784,.08,'triangle',.1],[1047,.08,'triangle',.1],[1319,.08,'triangle',.1],[1568,.3,'triangle',.1]],wind:[[300,.5,'noise',.35,1300]],coins:[[1760,.06,'square',.04],[2349,.06,'square',.04],[1976,.06,'square',.04],[2637,.12,'square',.04]],baa:[[430,.1,'sawtooth',.05,470],[450,.1,'sawtooth',.05,400],[430,.1,'sawtooth',.05,450],[430,.2,'sawtooth',.05,340]],guard:[[392,.1,'triangle',.12],[587,.1,'triangle',.12],[784,.25,'triangle',.12]],move:[[520,.04,'square',.02]],ok:[[660,.05,'square',.03],[990,.07,'square',.03]],hit:[[220,.12,'sawtooth',.08,60]],crit:[[500,.08,'square',.07,200],[180,.2,'sawtooth',.1,50]],ouch:[[140,.18,'square',.07,55]],heal:[[523,.09,'triangle',.12],[659,.09,'triangle',.12],[784,.16,'triangle',.12]],magic:[[300,.25,'sawtooth',.05,1400]],chest:[[523,.08,'square',.04],[659,.08,'square',.04],[784,.08,'square',.04],[1047,.2,'square',.04]],fight:[[200,.12,'square',.06,800],[200,.12,'square',.06,800],[200,.2,'square',.06,1200]],level:[[523,.1,'square',.05],[523,.1,'square',.05],[784,.1,'square',.05],[1047,.3,'square',.05]],ko:[[400,.35,'square',.05,70]],stairs:[[300,.07,'square',.04],[240,.07,'square',.04],[180,.09,'square',.04]]};
 function sfx(n){if(mute||!ac||ac.state!=='running'||quick)return;let t=ac.currentTime;for(const[f,d,ty,v,to]of SFX[n]){tone(f,t,d,ty,v,to);t+=d*.9}}
 function toggleSound(){mute=!mute;store.set('lanternquest.mute',mute?'1':'0');if(mute){clearInterval(timer);timer=0;ac?.suspend()}else audioOn()}
-const canFull=()=>!!document.fullscreenEnabled;
+const installed=['standalone','fullscreen'].some(m=>matchMedia(`(display-mode:${m})`).matches)&&!document.fullscreenElement||navigator.standalone===true;   // opened from its own icon
+const canFull=()=>!installed&&!!document.fullscreenEnabled;
 // Full screen can take a moment to switch, and some apps don't report it properly, so we also remember what was asked for
 let fullAsked=false;const fullEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
 const isFull=()=>!!fullEl()||fullAsked&&innerWidth>=screen.width-4&&innerHeight>=screen.height-4;
@@ -1866,5 +1872,7 @@ function make(had){$('make').hidden=false;const js=Object.keys(JOBS),redraw=[];
 const start=d=>{loadArt();loadHeroes();loadGround();requestAnimationFrame(frame);if(d&&d.G){store.set(KEY,JSON.stringify(d.G));G=load();if(G)begin();else title()}else title()};
 window.claude?.hot?.snapshot?.(()=>G?{G}:{});
 if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data);
+// Keeps a copy of the game on the device, so it opens without the internet (see sw.js)
+if('serviceWorker'in navigator&&!window.claude&&/^http/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
 </body></html>
