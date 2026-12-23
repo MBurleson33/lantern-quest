@@ -713,11 +713,11 @@ const MAPS={
   '^...:........:.......:.....~~~~....^',
   '^...::::::::::::::::::.....~~~~....^',
   '^...........:::::::........~~~~....^',
-  '^...........:::::::........~~~~....^',
+  '^.......B...:::::::......D.~~~~....^',
   '^......o....:::K:::::::::::====::::x',
+  '^...........:::::E:........~~~~....^',
   '^...........:::::::........~~~~....^',
-  '^...........:::::::........~~~~....^',
-  '^...........:::::::........~~~~..o.^',
+  '^...........:::::::....M...~~~~..o.^',
   '^..............:...........~~~~....^',
   '^..............:.4.....o...~~~~....^',
   '^..............:..........~~~~.....^',
@@ -730,7 +730,21 @@ const MAPS={
   '^^^^^^^^^^^^^^^:^^^^^^^^^^~~~~^^^^^^',
   '^^^^^^^^^^^^^^^v^^^^^^^^^^~~~~^^^^^^'],
   exits:{v:{look:':',to:'world',at:'V'}},shops:{1:'sandinn',2:'sandstore',3:'sandgear'},
-  signs:{4:'DUSTY WELLS\nPopulation: thirsty.'}},
+  signs:{4:'DUSTY WELLS\nPopulation: thirsty.'},
+  people:{
+   E:{name:'Ezra',art:'ezra',on:'path',look:{hat:'cap',a:'#e8d0a0',b:'#b03a30',hair:'#eee'},
+    first:["Stop right there. How much water are you carrying?","...Forgive me. That's no way to say hello. I am Ezra. I keep the well. I used to, anyway.","The river stopped three weeks ago. Then the well went down, and down, and down.","So people started hiding their water. Then they started locking their doors. So I locked the well.","I have forty-one keys on this ring. I have never felt less safe in my life."],
+    lines:["The river comes down from the canyon. Whatever stopped it is up there.","Nobody here will go and look. They're afraid that somebody will take their water while they're gone."]},
+   B:{name:'Tobi',art:'tobi',route:'RRRUULLLLDDR',look:{hat:'none',a:'#e08030',b:'#6a4424',hair:'#4a2a18'},
+    first:["Hi! Are you hungry? I've got five rolls and two fish!","It's supposed to be my lunch. But there's lots! Well, there's some. Do you want some?","Everybody says to save it. But it tastes better when you share it. That's just science."],
+    lines:["I tried to give Mr. Ezra a roll. He looked at it for a really long time.","Did you know there's a story about a boy with five loaves and two fish? He shared his, too. And it was ENOUGH. For everybody!"]},
+   M:{name:'Marigold',art:'marigold',look:{hat:'none',a:'#3f5f8f',b:'#e8c890',hair:'#8a2c28'},
+    first:["Careful where you step, please! That's the bean patch. I know it looks like dirt. It is mostly dirt.","I had the greenest garden in the whole canyon. This is the last flower. I give her half of my own water.","My neighbor has a full barrel, you know. I saw it. But we don't talk anymore. Nobody does."],
+    lines:["Come on, little one. Drink up. Just hold on a bit longer.","It isn't only the plants that dried up around here."]},
+   D:{name:'Reed',art:'reed',look:{hat:'cap',a:'#6a4424',b:'#f0e0c0',hair:'#1a1a1a'},
+    first:["Easy there, travelers. That's Sunfall Canyon across the bridge. Name's Reed. I guide folks through it.","Well. I did, until the ground started shaking and something up there started ROARING.","I'm not scared. I'm just... standing over here. On this side. For the view."],
+    lines:["You can walk right up the riverbed now. Never thought I'd see the day.","Something big flew over a month ago. It had a shadow like a barn."]}
+  }},
  bakery:{name:'The Bakery',room:'in-bakery',room2:'in-bakery2',edge:'#',ground:'.',song:'hush',thaw:'haven',rows:[
   '###############',
   '###############',
@@ -1139,7 +1153,7 @@ const ICON={};for(const[k,f]of Object.entries({
 }))ICON[k]=sprite(16,16,f);
 const iconFor=p=>p.guard?'guard':p.heal||p.raise?'heal':p.el||'fight';
 // Portraits for conversations: name -> picture. Party members use their job's portrait.
-const FACES={Maeve:'maeve',Tuck:'tuck',Hush:'hush','Elder Bram':'bram','Poppy':'poppy','Old Fenn':'fenn','Nell':'nell','The Moth King':'moth',Mothew:'moth',Juniper:'juniper',Alder:'alder',Bo:'bo',Bix:'bix','Granny Moss':'moss','Tumble':'tumble','Big Dot':'dot'};
+const FACES={Ezra:'ezra',Tobi:'tobi',Marigold:'marigold',Reed:'reed',Maeve:'maeve',Tuck:'tuck',Hush:'hush','Elder Bram':'bram','Poppy':'poppy','Old Fenn':'fenn','Nell':'nell','The Moth King':'moth',Mothew:'moth',Juniper:'juniper',Alder:'alder',Bo:'bo',Bix:'bix','Granny Moss':'moss','Tumble':'tumble','Big Dot':'dot'};
 const palNow=k=>ART['pal-'+k]&&(k==='moth'?G?.flags.won&&G.map!=='den':k==='hush'&&G?.flags.ch2won);
 const faceOf=who=>palNow(FACES[who])?'pal-'+FACES[who]:FACES[who]||G?.party.find(h=>h.name===who)?.job;
 // What to do next: [words, map, map letter to point at]
@@ -1386,7 +1400,7 @@ function choose(el,items,{cancel=true,start=0,cols=1,onMove}={}){return new Prom
  h.pick=done;stack.push(h);show()})}
 const setFace=who=>{const f=faceOf(who);$('say').querySelectorAll('img').forEach((im,i)=>{im.hidden=!f;if(f)im.src=`art/face-${f}${i?'-talk':''}.png`})};
 // While words appear, the mouth opens and closes and each person has their own little voice (notes per second, pitch).
-const VOICE={'pal-moth':105,'pal-hush':120,maeve:310,tuck:400,hush:120,juniper:460,alder:170,bo:130,bix:260,bram:150,poppy:520,fenn:230,nell:330,moss:290,tumble:380,dot:210,moth:105,knight:300,lamplighter:350,healer:330,ranger:370};
+const VOICE={ezra:140,tobi:540,marigold:315,reed:185,'pal-moth':105,'pal-hush':120,maeve:310,tuck:400,hush:120,juniper:460,alder:170,bo:130,bix:260,bram:150,poppy:520,fenn:230,nell:330,moss:290,tumble:380,dot:210,moth:105,knight:300,lamplighter:350,healer:330,ranger:370};
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;let lips=0;
 function hush(){clearInterval(lips);lips=0;$('say').classList.remove('o')}
 function babble(who,ms){hush();const f=faceOf(who);if(!f)return;let n=0;const go=()=>{n++;if(!still)$('say').classList.toggle('o',n%2===1);if(n%2&&!mute&&ac?.state==='running'&&!quick)tone(VOICE[f]*rnd(.9,1.15),ac.currentTime,.06,'triangle',.07)};go();lips=setInterval(go,95);if(ms)setTimeout(hush,ms)}
