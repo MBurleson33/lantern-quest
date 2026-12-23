@@ -259,10 +259,18 @@ const MONSTERS={
  fuzzle:{name:'Fuzzle',hp:104,atk:35,def:9,spd:9,xp:54,gold:32,weak:'bolt',hates:'sword',tough:'ice arrow',tricks:['snowball'],odds:.4},
  mumbles:{name:'Mumbles',hp:130,atk:38,def:13,spd:4,xp:62,gold:38,weak:'fire',hates:'bonk',tough:'ice sword',tricks:['pack'],odds:.4},
  clack:{name:'Clack',hp:80,atk:41,def:17,spd:6,xp:60,gold:36,weak:'bolt',hates:'bonk',tough:'sword ice',tricks:['hide'],odds:.4},
+ rattler:{name:'Rattler',hp:130,atk:47,def:13,spd:12,xp:84,gold:42,weak:'ice',hates:'sword',tough:'fire',tricks:['maraca'],odds:.35},
+ bandit:{name:'Cactus Bandit',hp:150,atk:48,def:14,spd:8,xp:88,gold:46,weak:'fire',hates:'bonk',tough:'bolt arrow',tricks:['steal'],odds:.4},
+ snips:{name:'Snips',hp:120,atk:50,def:20,spd:9,xp:86,gold:44,weak:'bolt',hates:'bonk',tough:'sword',tricks:['pinch'],odds:.4},
+ twirl:{name:'Dust Devil',hp:135,atk:46,def:12,spd:16,xp:90,gold:44,weak:'ice',hates:'arrow',tough:'sword fire',tricks:['fling','gust'],odds:.45},
+ buzzbeak:{name:'Buzzbeak',hp:155,atk:52,def:12,spd:11,xp:92,gold:48,weak:'bolt',hates:'arrow',tough:'bonk',tricks:['doze'],odds:.3},
+ boulderback:{name:'Boulderback',hp:235,atk:54,def:24,spd:3,xp:135,gold:70,weak:'ice',hates:'bonk',tough:'sword arrow fire',tricks:['windup','hide'],odds:.5},
  hush:{name:'Hush',hp:500,atk:39,def:13,spd:12,xp:900,gold:600,weak:'light',hates:'arrow',tough:'ice',tricks:['gust','quiet','gust','sleep'],odds:.5,turns:2,boss:1},
  moth:{name:'The Moth King',hp:340,atk:25,def:10,spd:9,xp:200,gold:300,weak:'fire',hates:'arrow',tough:'bonk',tricks:['gust','sleep','gust'],odds:.45,turns:2,boss:1}
 };
 const FIGHTS={
+ canyon:[['rattler'],['bandit'],['snips'],['rattler','bandit'],['snips','snips'],['twirl'],['buzzbeak']],
+ ridge:[['twirl','rattler'],['buzzbeak','bandit'],['boulderback'],['snips','twirl'],['bandit','bandit','rattler'],['boulderback','snips']],
  choir:[['fuzzle','fuzzle'],['mumbles','fuzzle'],['prickle','mumbles'],['bones','bones','bones'],['fuzzle','prickle','clack']],
  glass:[['clack'],['prickle','clack'],['mumbles'],['fuzzle','clack'],['mumbles','prickle'],['clack','clack']],
  pass:[['fuzzle'],['prickle'],['prickle','prickle'],['fuzzle','prickle']],
@@ -1052,8 +1060,8 @@ function sprite(w,h,draw,outline='#1a1020'){
 // Picture files in the art folder replace the built-in drawings. They have 3 pixels per game pixel.
 const ART={};
 function loadArt(){const pic=(n,then)=>{const i=new Image();i.onload=()=>then(i);i.src='art/'+n+'.png'};
- for(const k of['gloop','bat','shroom','bones','pebblor','swipes','goat','prickle','fuzzle','mumbles','clack','hush','moth'])pic(k,i=>{i.uw=i.naturalWidth/3;i.uh=i.naturalHeight/3;FOES[k]=i});
- for(const k of['ko-knight','ko-lamplighter','ko-healer','ko-ranger','ko-star','valley-night','valley-morning','cave','den','fx-slash','fx-boom','fx-ice','fx-bolt','lamb','sand-inn','sand-store','sand-gear','well-dry','well-full','redcliff','cactus','roundcactus','redrock','drybush','jars','pal-moth','pal-hush','snow-haveninn','snow-store','snow-bakery','snow-bakery2','snowpine','baretree','icepeak','ice-door','snowtown','roost','snowrock','icecrystal','bell','snowpass','glass','choir','roosttop','in-inn','in-items','in-gear','in-haveninn','in-store','in-sandinn','in-sandstore','in-sandgear','in-bakery','in-bakery2','penguin','item-mitten','fx-light','fx-heal','fx-puff','fx-hit','woods-night','woods-morning','sign','gate','stairs-up','stairs-down','pine','boulder','crystal','fence','bridge','lantern-off','lantern-on','tree','mountain','cave-door','village','chest','chest-open','spring','shop-inn','shop-items','shop-gear'])pic(k,i=>ART[k]=i)}
+ for(const k of['gloop','bat','shroom','bones','pebblor','swipes','goat','prickle','fuzzle','mumbles','clack','rattler','bandit','snips','twirl','buzzbeak','boulderback','hush','moth'])pic(k,i=>{i.uw=i.naturalWidth/3;i.uh=i.naturalHeight/3;FOES[k]=i});
+ for(const k of['ko-knight','ko-lamplighter','ko-healer','ko-ranger','ko-star','valley-night','valley-morning','cave','den','fx-slash','fx-boom','fx-ice','fx-bolt','lamb','sand-inn','sand-store','sand-gear','well-dry','well-full','redcliff','cactus','roundcactus','redrock','drybush','jars','pal-moth','pal-hush','snow-haveninn','snow-store','snow-bakery','snow-bakery2','snowpine','baretree','icepeak','ice-door','snowtown','roost','snowrock','icecrystal','bell','snowpass','canyon','glass','choir','roosttop','in-inn','in-items','in-gear','in-haveninn','in-store','in-sandinn','in-sandstore','in-sandgear','in-bakery','in-bakery2','penguin','item-mitten','fx-light','fx-heal','fx-puff','fx-hit','woods-night','woods-morning','sign','gate','stairs-up','stairs-down','pine','boulder','crystal','fence','bridge','lantern-off','lantern-on','tree','mountain','cave-door','village','chest','chest-open','spring','shop-inn','shop-items','shop-gear'])pic(k,i=>ART[k]=i)}
 // Hero pictures: four per job. The walking steps are made from the standing pictures.
 const HERO_ART=['knight','lamplighter','healer','ranger'], HEROES=new Map();
 function loadHeroes(){
@@ -1077,7 +1085,7 @@ const uw=i=>i.uw||i.width, uh=i=>i.uh||i.height;
 const floor=()=>H*.62, ground=()=>Math.max(W>H?H*.43:0,floor()-64), wide=()=>Math.max(0,Math.min(1,(W-240)/220));
 const standY=f=>ground()+(f-84)/55*(floor()-ground());      // feet positions were planned for a 224-tall screen
 // Battle backgrounds cover any screen: scaled around the horizon, and mirrored at one side when the screen is very wide
-const WIDEBACK={glass:101,choir:115,roosttop:113};
+const WIDEBACK={canyon:127,glass:101,choir:115,roosttop:113};
 function drawBack(k,won){const im=back(k,won),far=ART[k]&&WIDEBACK[k];if(far){const hz=ground(),s=Math.max(W/360,hz/far*.9,(H-hz)/(240-far),H/240);cx.fillStyle='#0b1030';cx.fillRect(0,0,W,H);cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';cx.drawImage(im,(W-360*s)/2,Math.min(0,hz-far*s),360*s,240*s);cx.imageSmoothingEnabled=false;return}const hz=ground(),line=k==='den'?95:k==='woods'?89:84,s=Math.max(W/360,hz/line*.86,(H-hz)/(224-line),H/224),w=240*s,h=224*s,y=Math.min(0,hz-line*s),left=k==='den'||k==='cave';cx.fillStyle='#0b1030';cx.fillRect(0,0,W,H);
  if(w>=W)return cx.drawImage(im,(W-w)*(left?.3:.75),y,w,h);cx.drawImage(im,left?0:W-w,y,w,h);cx.save();if(left){cx.translate(w*2-.5,0);cx.scale(-1,1);cx.drawImage(im,0,y,w,h)}else{cx.translate(W-w+.5,0);cx.scale(-1,1);cx.drawImage(im,0,y,w,h)}cx.restore()}
 // A boss who is a friend now: the happy picture if there is one. foot = where its shadow falls, y = the bottom of the picture
@@ -1273,7 +1281,7 @@ function mapScreen(){return new Promise(res=>{const el=$('chart'),box=el.querySe
  el.hidden=false;show();const h=k=>{if(k==='left'||k==='right')return all.length>1&&turn(k==='left'?-1:1);if(k!=='a'&&k!=='b')return;stack.splice(stack.indexOf(h),1);el.hidden=true;box.replaceChildren();el.onclick=null;sfx('move');res()};stack.push(h);el.onclick=()=>h('a')})}
 const lantern=[0,1].map(lit=>sprite(24,40,p=>{p.r(9,28,6,8,'#5a5f70');p.r(5,35,14,4,'#777d90');p.r(3,37,18,3,'#5a5f70');p.r(5,10,14,18,lit?'#ffd45a':'#2a3a4c');if(lit){p.e(12,20,5,7,'#fff6c8',1);p.e(12,22,3,4,'#ff9a30',1)}p.r(4,26,16,3,'#8a6420');p.r(4,8,16,3,'#c89a3c');p.r(7,5,10,3,'#c89a3c');p.r(10,1,4,4,'#8a6420');p.r(5,10,1,17,'#8a6420');p.r(18,10,1,17,'#8a6420')}));
 
-for(const k of['swipes','goat','prickle','fuzzle','mumbles','clack','hush'])FOES[k]=FOES.gloop;                          // until their pictures load
+for(const k of['swipes','goat','prickle','fuzzle','mumbles','clack','rattler','bandit','snips','twirl','buzzbeak','boulderback','hush'])FOES[k]=FOES.gloop;                          // until their pictures load
 // Battle backdrops
 const backs={};
 function back(k,won){const pic=ART[k==='woods'?(won?'woods-morning':'woods-night'):k==='field'?(won?'valley-morning':'valley-night'):k];if(pic)return pic;if(k==='woods')return back('field',won);if(k==='den')k='cave';const W=240,H=224,id=k+!!won;if(backs[id])return backs[id];const c=canv(W,H),g=c.getContext('2d'),R=seed(5),r=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x|0,y|0,w,h)};
@@ -1820,7 +1828,7 @@ function act(u,a,B){const ev=[];ev.push=e=>{if(e.t&&e.k!=='msg')e.hp=e.t.hp;retu
   else if(p.heal||p.raise){for(const t of p.to==='friends'?alive(B.party):[a.t]){const n=useOn(gentle(u,p),t,spirit(u));ev.push(n?{k:'heal',t,n}:{k:'msg',s:'Nothing happened.'})}}
   else for(const t of p.to==='enemies'?alive(B.foes):[retarget(a.t)]){if(p.mult){for(let i=0;i<p.hits;i++)if(t.hp>0)bonk(t,p.mult)}else{const w=t.weak===p.el,no=!!t.tough?.includes(p.el);if(w)G.flags['weak:'+t.kind]=1;hurt(t,Math.max(1,Math.round((p.pow+stat(u,'mag')*1.15-t.def*.3)*rnd(.9,1.1)*(w?1.5:no?.75:1))),{weak:w,dull:no,fx:p.el})}}}
  if(a.k==='item'){const it=ITEMS[a.i];if(!G.items[a.i])return[{k:'msg',s:'There are none left!',u}];G.items[a.i]--;ev.push({k:'msg',s:`${u.name} uses ${it.name}.`,u,magic:'heal'});const n=useOn(it,a.t,0);ev.push(n?{k:'heal',t:a.t,n,mp:!!it.mp}:{k:'msg',s:'Nothing happened.'})}
- if(a.k==='gust'){ev.push({k:'msg',s:`${u.name} beats its giant wings!`,u,magic:'wind'});for(const t of alive(B.party))bonk(t,.72)}
+ if(a.k==='gust'){ev.push({k:'msg',s:u.kind==='twirl'?`${u.name} spins faster and FASTER!`:`${u.name} beats its giant wings!`,u,magic:'wind'});for(const t of alive(B.party))bonk(t,.72)}
  if(!isHero(u)){u.shell=0;if(u.curl)u.curl--}
  if(a.k==='curl'){u.curl=2;ev.push({k:'msg',s:`${u.name} curls into a spiky ball!`,u});ev.push({k:'msg',s:'Ouch! Use gifts or arrows, not hands!'})}
  if(a.k==='snowball'){ev.push({k:'msg',s:`${u.name} throws snowballs at EVERYBODY!`,u});for(const t of alive(B.party))bonk(t,.62)}
@@ -1828,8 +1836,12 @@ function act(u,a,B){const ev=[];ev.push=e=>{if(e.t&&e.k!=='msg')e.hp=e.t.hp;retu
  if(a.k==='hide'){u.shell=1;ev.push({k:'msg',s:`${u.name} hides in his shell!`,u});ev.push({k:'msg',s:'Hits just bounce off. Wait for him to peek out!'})}
  if(a.k==='mothew'){B.mothew=1;ev.push({k:'msg',s:'Mothew swoops in!',u,magic:'light',show:'mothew'});ev.push({k:'msg',s:pickOne(['\u201cI brought a light!\u201d','\u201cSurprise! It\u2019s me!\u201d','\u201cLeave my friends alone!\u201d'])});for(const t of alive(B.foes))hurt(t,Math.round((26+u.lv*4)*rnd(.9,1.1)*(t.weak==='light'?1.5:1)),{fx:'light',weak:t.weak==='light'})}
  if(a.k==='steal'){const n=Math.min(G.gold,Math.round(rnd(6,14)));ev.push({k:'msg',s:`${u.name} reaches for your coin bag...`,u});if(n){G.gold-=n;u.loot=(u.loot||0)+n;ev.push({k:'msg',s:`He took ${n} gold! Beat him to get it back!`,show:'coins',u})}else ev.push({k:'msg',s:'It\u2019s empty. He looks embarrassed.'})}
- if(a.k==='windup'){u.charged=1;ev.push({k:'msg',s:`${u.name} lowers his head and scrapes his hoof...`,u});ev.push({k:'msg',s:'A big hit is coming! Guard!'})}
- if(a.k==='slam'){u.charged=0;const t=pickOne(alive(B.party));ev.push({k:'msg',s:`${u.name} CHARGES at ${t.name}!`,u});bonk(t,1.65)}
+ if(a.k==='windup'){u.charged=1;ev.push({k:'msg',s:`${u.name} ${u.kind==='boulderback'?'tucks in his nose and starts to roll':'lowers his head and scrapes his hoof'}...`,u});ev.push({k:'msg',s:'A big hit is coming! Guard!'})}
+ if(a.k==='maraca'){ev.push({k:'msg',s:`${u.name} shakes his maraca. Chicka chicka CHICKA!`,u});ev.push({k:'msg',s:'What a tune! The monsters do a little dance, and feel better.'});for(const t of alive(B.foes)){const n=Math.min(t.max-t.hp,24);if(n>0){t.hp+=n;ev.push({k:'heal',t,n})}}}
+ if(a.k==='pinch'){ev.push({k:'msg',s:`${u.name} panics, and pinches everything in sight!`,u});for(let i=0;i<2;i++){const l=alive(B.party);if(l.length)bonk(pickOne(l),.62)}}
+ if(a.k==='fling'){const t=pickOne(alive(B.party));ev.push({k:'msg',s:`${u.name} flings ${pickOne(['an old boot','a spoon','somebody\u2019s hat','a teapot','a rubber duck'])} at ${t.name}!`,u});bonk(t,1.15)}
+ if(a.k==='doze'){ev.push({k:'msg',s:`${u.name} yawns, tucks in his napkin... and falls asleep standing up.`,u,show:'zzz',t:u});ev.push({k:'msg',s:'He missed his turn!'})}
+ if(a.k==='slam'){u.charged=0;const t=pickOne(alive(B.party));ev.push({k:'msg',s:`${u.name} ${u.kind==='boulderback'?'ROLLS right over':'CHARGES at'} ${t.name}!`,u});bonk(t,1.65)}
  if(a.k==='quiet'){B.quiet=2;ev.push({k:'msg',s:`${u.name} whispers, \u201cShhhhhh.\u201d`,u,magic:'wind'});ev.push({k:'msg',s:'It\u2019s so quiet! Nobody can use gifts for a moment!'})}
  if(a.k==='sleep'){const t=pickOne(alive(B.party));ev.push({k:'msg',s:`${u.name} puffs sleepy dust at ${t.name}!`,u,magic:'dust'});if(has(t,8))ev.push({k:'msg',s:`The Helmet of Hope shines. ${t.name} is wide awake!`});else if(Math.random()<.65){t.asleep=2;ev.push({k:'msg',s:`${t.name} nods off. Zzz...`,show:'zzz',t})}else ev.push({k:'msg',s:`${t.name} sneezes. No effect!`})}
  return ev}
