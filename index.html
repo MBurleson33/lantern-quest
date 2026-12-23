@@ -185,17 +185,17 @@ canvas.art{image-rendering:auto!important}.slot canvas.art{width:2.7em;justify-s
 // Jobs: starting numbers, then how much each grows per level. "spells" = [level learned, spell]
 const JOBS={
  knight:{name:'Knight',about:'Tough and strong. Protects the others.',hp:34,mp:6,atk:9,def:6,mag:2,spd:5,up:{hp:9,mp:1,atk:2.4,def:1.6,mag:.4,spd:.6},
-  gear:['Wood Sword','Iron Sword','Sword of the Spirit','Winter Blade'],spells:[[1,'swing'],[3,'shield'],[8,'charge'],[10,'quake']],look:{hat:'helm',a:'#4a7fd0',b:'#cfd6e4',hair:'#7a4a24'}},
+  gear:['Wood Sword','Iron Sword','Sword of the Spirit','Winter Blade','Sunrise Sword'],spells:[[1,'swing'],[3,'shield'],[8,'charge'],[10,'quake']],look:{hat:'helm',a:'#4a7fd0',b:'#cfd6e4',hair:'#7a4a24'}},
  lamplighter:{name:'Lamplighter',about:'Carries fire and light into dark places.',hp:22,mp:16,atk:4,def:3,mag:9,spd:6,up:{hp:6,mp:4,atk:.9,def:1,mag:2.4,spd:.8},
-  gear:['Twig Staff','Oak Staff','Shepherd Staff','Aurora Staff'],spells:[[1,'fire'],[2,'frost'],[4,'bolt'],[6,'storm'],[8,'inferno'],[10,'beacon']],look:{hat:'lamplighter',a:'#7a3fa8',b:'#ffc145',hair:'#e8b04a'}},
+  gear:['Twig Staff','Oak Staff','Shepherd Staff','Aurora Staff','Sunstone Staff'],spells:[[1,'fire'],[2,'frost'],[4,'bolt'],[6,'storm'],[8,'inferno'],[10,'beacon']],look:{hat:'lamplighter',a:'#7a3fa8',b:'#ffc145',hair:'#e8b04a'}},
  healer:{name:'Healer',about:'Prays for the team and mends their hurts.',hp:26,mp:16,atk:6,def:4,mag:8,spd:5,up:{hp:7,mp:4,atk:1.4,def:1.2,mag:2,spd:.6},
-  gear:['Little Mace','Bell Mace','Dawn Mace','Carol Mace'],spells:[[1,'cure'],[2,'wake'],[4,'cureall'],[5,'shine'],[8,'song'],[10,'miracle']],look:{hat:'hood',a:'#f2ead6',b:'#e0503c',hair:'#5a2f1a'}},
+  gear:['Little Mace','Bell Mace','Dawn Mace','Carol Mace','Golden Bell'],spells:[[1,'cure'],[2,'wake'],[4,'cureall'],[5,'shine'],[8,'song'],[10,'miracle']],look:{hat:'hood',a:'#f2ead6',b:'#e0503c',hair:'#5a2f1a'}},
  ranger:{name:'Ranger',about:'Super quick, with a sharp eye.',hp:28,mp:8,atk:8,def:4,mag:4,spd:10,up:{hp:7,mp:2,atk:2.1,def:1.2,mag:.9,spd:1.2},
-  gear:['Short Bow','Hunter Bow','Comet Bow','North Star Bow'],spells:[[1,'twin'],[4,'rain'],[8,'triple'],[10,'comet']],look:{hat:'cap',a:'#3f9a4e',b:'#8a5a2c',hair:'#c8622a'}}
+  gear:['Short Bow','Hunter Bow','Comet Bow','North Star Bow','Red Canyon Bow'],spells:[[1,'twin'],[4,'rain'],[8,'triple'],[10,'comet']],look:{hat:'cap',a:'#3f9a4e',b:'#8a5a2c',hair:'#c8622a'}}
 };
-const GEAR_POWER=[0,5,11,18], GEAR_COST=[10,60,170,320];
+const GEAR_POWER=[0,5,11,18,26], GEAR_COST=[10,60,170,320,520];
 // Armor anyone can wear. The last three trade one thing for another (quick but thin, or tough but slow).
-const ARMOR=['Plain Clothes','Leather Coat','Armor of Light','Aurora Mail','Runner\u2019s Cloak','Iron Plate','Snowfox Cloak'], ARMOR_POWER=[0,4,8,13,3,7,10], ARMOR_SPEED=[0,0,0,0,4,-3,6], ARMOR_COST=[10,50,150,280,70,90,300];
+const ARMOR=['Plain Clothes','Leather Coat','Armor of Light','Aurora Mail','Runner\u2019s Cloak','Iron Plate','Snowfox Cloak','Sunfire Plate','Dune Cloak'], ARMOR_POWER=[0,4,8,13,3,7,10,19,14], ARMOR_SPEED=[0,0,0,0,4,-3,6,0,9], ARMOR_COST=[10,50,150,280,70,90,300,460,480];
 
 // Treasures: each hero can carry one. They are found, never bought, and never used up. Number 0 is empty hands.
 const CHARMS=[{name:'Nothing',about:''},
@@ -791,6 +791,22 @@ const MAPS={
   front:[[870,1212,590,1255,532,1340,532,1366,598,1412,598,1432,655,1480,648,1500,735,1518,735,1518,870,1428,870,1210,795],
    [1100,592,880,674,880,674,1024,592,1024],[1100,858,880,940,880,940,1024,858,1024],[1100,0,900,92,900,92,934,596,934,596,1024,0,1024],[1100,938,934,1444,934,1444,900,1536,900,1536,1024,938,1024]],
   looks:{c:'Wooden crates. Each one is labeled with exactly what\u2019s inside. One says \u201cLABELS.\u201d',k:'Every jar, bottle and box is lined up by size. You breathe on one. From across the room, Pilar says, \u201cI saw that.\u201d',b:'A tall cabinet with a big padlock. Something inside goes slosh.',q:{text:'Sacks of corn and beans. Something shiny is sitting right on top of the beans. A few gold coins!',gold:45,then:'Sacks of corn and beans. You wonder if she counted the beans. She counted the beans.'},j:'Three clay jugs, big, medium and small. The small one has a tiny spider in it. The spider has been counted.'}},
+ sandgear:{name:'Juno\u2019s Workshop',room:'in-sandgear',edge:'#',ground:'.',song:'town',rows:[
+  '###############',
+  '###############',
+  '###############',
+  '###############',
+  'll$$$$$ffu###dd',
+  'oo..M........dd',
+  'oo..........zzz',
+  'ooaaa.......zzz',
+  '##aaa..........',
+  '#######v#######'],
+  exits:{v:{look:':',to:'wells',at:'3',step:1}},people:{M:{name:'Juno',art:'juno',route:'RRRRRRLLLLLL',look:{hat:'cap',a:'#7a4a24',b:'#ffc145',hair:'#1a1a1a'},shop:'sandgear'}},
+  shops:{$:'sandgear'},fire:[768,415],
+  front:[[905,215,700,262,684,322,640,350,630,408,650,412,682,484,682,484,712,420,755,414,785,440,800,460,880,440,908,225,908,210,870,235,790,285,775],[872,1232,725,1258,715,1290,635,1385,630,1425,695,1502,705,1502,765,1445,775,1456,860,1210,872,1206,840],
+   [1100,592,880,674,880,674,1024,592,1024],[1100,858,880,940,880,940,1024,858,1024],[1100,0,900,92,900,92,934,596,934,596,1024,0,1024],[1100,938,934,1444,934,1444,900,1536,900,1536,1024,938,1024]],
+  looks:{l:'Padlocks! Giant ones, tiny ones, and one shaped like a fish. The keys are all in a pile on the floor.',f:'The forge is roaring hot. Somebody has been toasting marshmallows in it.',u:'You squeeze the bellows. FWOOOOMP! The fire jumps, and so do you.',d:'Red and gold armor on a wooden dummy. The dummy\u2019s name tag says \u201cSir Woodrow.\u201d',o:{text:'A barrel of tools. You reach in for a closer look and find... gold! And also a sandwich.',gold:50,then:'A barrel of tools. The sandwich is still in there. Nobody touch the sandwich.'},a:'You tap the anvil with the hammer. TINNNNG! That is a very good noise.',z:'A grindstone for making things sharp. You give the handle one little turn. Whee!'}},
  bakery:{name:'The Bakery',room:'in-bakery',room2:'in-bakery2',edge:'#',ground:'.',song:'hush',thaw:'haven',rows:[
   '###############',
   '###############',
@@ -1037,7 +1053,7 @@ function sprite(w,h,draw,outline='#1a1020'){
 const ART={};
 function loadArt(){const pic=(n,then)=>{const i=new Image();i.onload=()=>then(i);i.src='art/'+n+'.png'};
  for(const k of['gloop','bat','shroom','bones','pebblor','swipes','goat','prickle','fuzzle','mumbles','clack','hush','moth'])pic(k,i=>{i.uw=i.naturalWidth/3;i.uh=i.naturalHeight/3;FOES[k]=i});
- for(const k of['ko-knight','ko-lamplighter','ko-healer','ko-ranger','ko-star','valley-night','valley-morning','cave','den','fx-slash','fx-boom','fx-ice','fx-bolt','lamb','sand-inn','sand-store','sand-gear','well-dry','well-full','redcliff','cactus','roundcactus','redrock','drybush','jars','pal-moth','pal-hush','snow-haveninn','snow-store','snow-bakery','snow-bakery2','snowpine','baretree','icepeak','ice-door','snowtown','roost','snowrock','icecrystal','bell','snowpass','glass','choir','roosttop','in-inn','in-items','in-gear','in-haveninn','in-store','in-sandinn','in-sandstore','in-bakery','in-bakery2','penguin','item-mitten','fx-light','fx-heal','fx-puff','fx-hit','woods-night','woods-morning','sign','gate','stairs-up','stairs-down','pine','boulder','crystal','fence','bridge','lantern-off','lantern-on','tree','mountain','cave-door','village','chest','chest-open','spring','shop-inn','shop-items','shop-gear'])pic(k,i=>ART[k]=i)}
+ for(const k of['ko-knight','ko-lamplighter','ko-healer','ko-ranger','ko-star','valley-night','valley-morning','cave','den','fx-slash','fx-boom','fx-ice','fx-bolt','lamb','sand-inn','sand-store','sand-gear','well-dry','well-full','redcliff','cactus','roundcactus','redrock','drybush','jars','pal-moth','pal-hush','snow-haveninn','snow-store','snow-bakery','snow-bakery2','snowpine','baretree','icepeak','ice-door','snowtown','roost','snowrock','icecrystal','bell','snowpass','glass','choir','roosttop','in-inn','in-items','in-gear','in-haveninn','in-store','in-sandinn','in-sandstore','in-sandgear','in-bakery','in-bakery2','penguin','item-mitten','fx-light','fx-heal','fx-puff','fx-hit','woods-night','woods-morning','sign','gate','stairs-up','stairs-down','pine','boulder','crystal','fence','bridge','lantern-off','lantern-on','tree','mountain','cave-door','village','chest','chest-open','spring','shop-inn','shop-items','shop-gear'])pic(k,i=>ART[k]=i)}
 // Hero pictures: four per job. The walking steps are made from the standing pictures.
 const HERO_ART=['knight','lamplighter','healer','ranger'], HEROES=new Map();
 function loadHeroes(){
@@ -1483,9 +1499,9 @@ const diffs=(h,g)=>changes(h,g).map(x=>`${x.name} ${x.from} \u2192 ${x.to} ${x.t
 function compare(g){const box=document.createElement('span');box.className='cmp';for(const h of G.party.filter(h=>fits(h,g))){const row=document.createElement('span'),b=document.createElement('b');b.textContent=h.name;row.append(b);const l=changes(h,g),same=h[g.slot]===g.n;if(same||!l.length){const u=document.createElement('i');u.textContent=same?'wearing this now':'no change';row.append(u)}else for(const x of l){const u=document.createElement('i');u.className=x.to>x.from?'up':'dn';u.textContent=`${x.name} ${x.from}\u2192${x.to} ${x.to>x.from?'\u25b2':'\u25bc'}`;row.append(u)}box.append(row)}return box}
 const forWho=g=>g.job?`For ${G.party.filter(h=>h.job===g.job).map(h=>h.name).join(' and ')}`:'Anyone can wear it';
 const tell=x=>$('say').querySelector('p').replaceChildren(x);
-async function gearShop(who,far){let tab=0;for(;;){purse(true);const t=await ask(who,far?'Made for mountain weather. Buying or selling?':'I hit metal with other metal. Buying or selling?',[{t:'Buy gear'},{t:'Sell old gear',off:!bagGear().some(k=>!k.startsWith('charm'))},{t:'Done'}],{start:tab});if(t<0||t===2)return;tab=t;let i=0;
+async function gearShop(who,far){let tab=0;for(;;){purse(true);const t=await ask(who,far===2?'I made it all myself! Nothing explodes anymore! Buying or selling?':far?'Made for mountain weather. Buying or selling?':'I hit metal with other metal. Buying or selling?',[{t:'Buy gear'},{t:'Sell old gear',off:!bagGear().some(k=>!k.startsWith('charm'))},{t:'Done'}],{start:tab});if(t<0||t===2)return;tab=t;let i=0;
   for(;;){purse(true);const jobs=[...new Set(G.party.map(h=>h.job))];
-   const l=(t?bagGear().filter(k=>!k.startsWith('charm')):[...jobs.flatMap(j=>(far?[2,3]:[1,2]).map(n=>j+n)),...(far?[2,3,5,6]:[1,2,4,5]).map(n=>'armor'+n)]).map(gear);if(!l.length)break;
+   const l=(t?bagGear().filter(k=>!k.startsWith('charm')):[...jobs.flatMap(j=>(far===2?[3,4]:far?[2,3]:[1,2]).map(n=>j+n)),...(far===2?[3,6,7,8]:far?[2,3,5,6]:[1,2,4,5]).map(n=>'armor'+n)]).map(gear);if(!l.length)break;
    const left=g=>G.bag?.[g.id]||0;
    i=await ask(who,'',[...l.map(g=>({t:g.name+(t&&left(g)>1?` \u00d7${left(g)}`:''),sub:forWho(g)+(t?'':left(g)?` \u00b7 ${left(g)} in your bag`:G.party.some(h=>fits(h,g)&&h[g.slot]===g.n)?' \u00b7 wearing one':''),r:(t?'+'+price(g):g.cost)+'g'})),{t:'Done'}],{start:Math.min(Math.max(0,i),l.length),now:true,onMove:n=>tell(l[n]?compare(l[n]):'All set?')});
    if(i<0||i===l.length)break;const g=l[i];
@@ -1660,6 +1676,7 @@ async function lost(){await fade(true);healFull();if(G.home){[G.map,G.x,G.y]=G.h
 async function shop(k,name){purse(true);
  if(k==='bakery'&&Q('bakers')===3){const who=Math.random()<.5?'Bo':'Bix',n=await ask(who,pickOne(['Come in, come in! Mind the flour. Can we tempt you with a warm loaf?','Fresh from the oven! OUR oven. A warm loaf for the road?']),[{t:'Share a warm loaf',sub:'Fills everyone\u2019s HP',r:'15g',off:G.gold<15},{t:'No thanks'}]);if(n===0){G.gold-=15;purse(true);G.party.forEach(h=>h.hp=stat(h,'hp'));await found('bread','You tear the loaf into pieces, and there\u2019s enough for everybody. HP is full!','heal');await say(who==='Bo'?'Bix':'Bo','Did they get the crunchy bit? Give them the crunchy bit!');save()}else await say(who,'Then come back when you\u2019re hungry!');return purse(false)}
  if(k==='bakery'){purse(false);return say('','You peek in the window. A white line is painted right down the middle of the floor, and both ovens are cold.\nOn the door: \u201cBACK WHEN HE SAYS SORRY.\u201d')}
+ if(k==='sandgear'){await shop('gear','Juno');purse(false);return save()}
  if(k==='sandstore'){await shop('items','Pilar');purse(false);return save()}
  if(k==='sandinn'){const n=await ask('Hank',(G.flags.ch3won?'Full house tonight! Every bed! I had to give up a pillow. I have ten now. I\u2019m okay.':'Come in, come in. Wipe your feet. Or don\u2019t. I\u2019m too sleepy to check.')+' A bed is 40 gold.',[{t:'Stay the night',r:'40g',off:G.gold<40},{t:'No thanks'}]);if(n===0){G.gold-=40;await fade(true);healFull();sfx('heal');await wait(700);await fade(false);G.home=[G.map,G.x,G.y];await say('','You sleep like a lizard on a warm rock. Your game is saved!')}purse(false);return save()}
  if(k==='haveninn'){const n=await ask('Maeve',(G.flags.ch2won?'Listen to them all singing! My windows are rattling, and I love it.':G.flags.songs>1?'I caught myself dancing with the broom this morning!':G.flags.songs>0?'Do you hear that? I\u2019m humming! ME!':'It\u2019s too quiet, but it\u2019s warm.')+' A bed is 25 gold.',[{t:'Stay the night',r:'25g',off:G.gold<25},{t:'No thanks'}]);if(n===0){G.gold-=25;await fade(true);healFull();sfx('heal');await wait(700);await fade(false);G.home=[G.map,G.x,G.y];await say('','You sleep soundly under three quilts. Your game is saved!')}purse(false);return save()}
@@ -1668,7 +1685,7 @@ async function shop(k,name){purse(true);
  if(k==='items'){let i=0;for(;;){const extra=Object.keys(ITEMS).some(x=>G.items[x]>0),t=await ask(name||'Tumble',name?'Take your time. Buying or selling?':'Everything a hero needs! Buying or selling?',[{t:'Buy supplies'},{t:'Sell extras',off:!extra},{t:'Done'}]);if(t<0||t===2)break;
   if(t===1){let j=0;for(;;){purse(true);const ks=Object.keys(ITEMS).filter(x=>G.items[x]>0);if(!ks.length)break;j=await ask(name||'Tumble','What have you got too much of?',[...ks.map(x=>({pic:ITEMS[x].pic,t:`${ITEMS[x].name} (${G.items[x]})`,r:'+'+(ITEMS[x].cost>>1)+'g'})),{t:'Done'}],{start:Math.max(0,Math.min(j,ks.length))});if(j<0||j===ks.length)break;G.items[ks[j]]--;G.gold+=ITEMS[ks[j]].cost>>1;sfx('coins')}save();continue}
   for(;;){purse(true);const ks=Object.keys(ITEMS);i=await ask(name||'Tumble','What\u2019ll it be?',[...ks.map(x=>({sub:ITEMS[x].about,pic:ITEMS[x].pic,t:`${ITEMS[x].name} (${G.items[x]})`,r:ITEMS[x].cost+'g',off:G.gold<ITEMS[x].cost})),{t:'Done'}],{start:Math.max(0,Math.min(i,2)),onMove:n=>$('say').querySelector('p').textContent=ks[n]?ITEMS[ks[n]].about+'.':'Come back soon!'});if(i<0||i===ks.length)break;G.gold-=ITEMS[ks[i]].cost;G.items[ks[i]]++;sfx('chest')}}}
- if(k==='gear')await gearShop(name||'Big Dot',!!name);
+ if(k==='gear')await gearShop(name||'Big Dot',name==='Juno'?2:!!name);
  purse(false);save()}
 
 let placeT=0;function arrive(){if(G.map==='haven'&&!G.flags['been:haven']){const[a,b]=find(map(),'1');G.home=['haven',a,b+1]}if(doorAt(G.x,G.y)&&!blocked(G.x,G.y+1)){G.y++;G.dir='down'}G.flags['been:'+G.map]=1;for(const k in grounds)if(!k.startsWith(G.map))delete grounds[k];reveal();const m=map();if((H===166)!==!!m.room)fit();$('place').textContent=m.name;$('place').hidden=false;clearTimeout(placeT);placeT=setTimeout(()=>$('place').hidden=true,1700);play(songHere())}
