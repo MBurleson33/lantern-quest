@@ -1,6 +1,6 @@
 # Lantern Quest
 
-An old-school pixel-art RPG for kids, with a gentle Christian faith theme. Name three heroes, win back a stolen light, and bring the songs back to a snowy mountain town.
+An old-school pixel-art RPG for kids, with a gentle Christian faith theme. Name three heroes, win back a stolen light, bring the songs back to a snowy mountain town, and find out who stopped the river in the red desert.
 
 **Play: https://mburleson33.github.io/lantern-quest/**
 
