@@ -323,7 +323,7 @@ const FIGHTS={
    In snowy places ~ is slippery ice and w is a bare tree.
    Any other letter is a person, chest, sign or doorway listed under the map. */
 // People who look different once they have given something away: flag, new picture
-const GAVE={tobi:['basket','tobi2']};
+const GAVE={tobi:['basket','tobi2'],marigold:['flower','marigold2']};
 const gaveLook={},artOf=p=>GAVE[p.art]&&G?.flags[GAVE[p.art][0]]?gaveLook[p.art]??=({...p.look}):p.look;
 const PEOPLE3=Object.fromEntries(['tobi','ezra','marigold','hank','pilar','juno','reed'].map(k=>[k,{hat:'none',a:'#b07040',b:'#fff',hair:'#333'}]));
 const MAPS={
@@ -1267,7 +1267,7 @@ function loadHeroes(){
  for(const job of HERO_ART){const got={};for(const n of['front','back','side','battle'])pull(`${job}-${n}`,i=>{got[n]=i;if(Object.keys(got).length===4)HEROES.set(JOBS[job].look,{down:steps(got.front,0,HEM[job+'-front']),up:steps(got.back,0,HEM[job+'-back']),side:steps(got.side,1,HEM[job+'-side']),battle:got.battle})})}}
 // Walking. Frames: 0 standing, then the four steps of a walk in STRIDE order: step, pass, step, pass.
 // The legs are drawn first and the body goes on top, so a leg always swings from under the clothes. HEM = the row where the clothes end, and the column between the two legs.
-const HEM={'knight-front':[70,20],'knight-back':[69,19],'knight-side':[69],'lamplighter-front':[71,22],'lamplighter-back':[71,19],'lamplighter-side':[71],'healer-front':[71,22],'healer-back':[73,20],'healer-side':[71],'ranger-front':[69,19],'ranger-back':[69,18],'ranger-side':[69],'bix':[79,20],'bo':[76,26],'bram':[74,23],'dot':[77,30],'hank':[85,34],'juniper':[68,23],'juno':[74,27],'maeve':[78,24],'moss':[80,24],'pilar':[83,22],'poppy':[59,26],'tobi':[55,16],'tobi2':[55,17],'tuck':[70,24],'tumble':[66,29]};
+const HEM={'knight-front':[70,20],'knight-back':[69,19],'knight-side':[69],'lamplighter-front':[71,22],'lamplighter-back':[71,19],'lamplighter-side':[71],'healer-front':[71,22],'healer-back':[73,20],'healer-side':[71],'ranger-front':[69,19],'ranger-back':[69,18],'ranger-side':[69],'bix':[79,20],'bo':[76,26],'bram':[74,23],'dot':[77,30],'hank':[85,34],'juniper':[68,23],'juno':[74,27],'maeve':[78,24],'moss':[80,24],'pilar':[83,22],'poppy':[59,26],'tobi':[55,16],'tobi2':[55,17],'marigold2':[79,21],'tuck':[70,24],'tumble':[66,29]};
 const STRIDE=[1,3,2,4];
 function steps(im,side,hem){const w=im.naturalWidth,h=im.naturalHeight,cut=hem?.[0]||Math.round(h*.86),n=h-cut,mid=hem?.[1]||w>>1,PAD=6,TOP=3;return[0,1,2,3,4].map(f=>{const c=canv(w+PAD*2,h+TOP),g=c.getContext('2d');if(!f){g.drawImage(im,PAD,TOP);return c}
  const pass=f>2,first=f%2===1,bob=pass?-1:1;                 // up on tiptoe as the legs pass, down a little on each step
@@ -1688,7 +1688,7 @@ function choose(el,items,{cancel=true,start=0,cols=1,onMove}={}){return new Prom
  h.pick=done;h.esc=cancel;stack.push(h);show()})}
 const setFace=who=>{const f=faceOf(who);$('say').querySelectorAll('img').forEach((im,i)=>{im.hidden=!f;if(f)im.src=`art/face-${f}${i?'-talk':''}.webp`})};
 // While words appear, the mouth opens and closes and each person has their own little voice (notes per second, pitch).
-const VOICE={shimmy:420,'sad-cinder':112,cinder:90,'pal-cinder':130,hank:100,pilar:350,juno:440,ezra:140,tobi:540,tobi2:540,marigold:315,reed:185,'pal-moth':105,'pal-hush':120,maeve:310,tuck:400,hush:120,juniper:460,alder:170,bo:130,bix:260,bram:150,poppy:520,fenn:230,nell:330,moss:290,tumble:380,dot:210,moth:105,knight:300,lamplighter:350,healer:330,ranger:370};
+const VOICE={shimmy:420,'sad-cinder':112,cinder:90,'pal-cinder':130,hank:100,pilar:350,juno:440,ezra:140,tobi:540,tobi2:540,marigold:315,marigold2:315,reed:185,'pal-moth':105,'pal-hush':120,maeve:310,tuck:400,hush:120,juniper:460,alder:170,bo:130,bix:260,bram:150,poppy:520,fenn:230,nell:330,moss:290,tumble:380,dot:210,moth:105,knight:300,lamplighter:350,healer:330,ranger:370};
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;let lips=0;
 function hush(){clearInterval(lips);lips=0;$('say').classList.remove('o')}
 function babble(who,ms){hush();const f=faceOf(who);if(!f)return;let n=0;const go=()=>{n++;if(!still)$('say').classList.toggle('o',n%2===1);if(n%2&&!mute&&ac?.state==='running'&&!quick)tone(VOICE[f]*rnd(.9,1.15),ac.currentTime,.06,'triangle',.07)};go();lips=setInterval(go,95);if(ms)setTimeout(hush,ms)}
