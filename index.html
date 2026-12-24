@@ -1629,7 +1629,7 @@ function loadHeroes(){
  for(const j in POSES)for(const n in POSES[j])pull(j+'-'+n,i=>ART[j+'-'+n]=i);
  for(const job of HERO_ART){const got={};for(const n of['front','back','side','battle'])pull(`${job}-${n}`,i=>{got[n]=i;if(Object.keys(got).length===4){HEROES.set(JOBS[job].look,{down:steps(got.front,0,HEM[job+'-front']),up:steps(got.back,0,HEM[job+'-back']),side:steps(got.side,1,HEM[job+'-side']),battle:got.battle});realSteps(job)}});if(WALKS.has(job))pull(job+'-walk',i=>{ART[job+'-walk']=i;realSteps(job)})}}
 // Townsfolk. Everybody gets steps, and the ones with a walking sheet use its drawn ones: 3 = down, side and up, 1 = side only.
-const FOLK={juniper:3,bram:3,poppy:3};
+const FOLK={juniper:3,bram:3,poppy:3,tobi2:3};
 function folk(art,look){let front,sheet;const go=()=>{if(!front)return;const c=steps(front,0,HEM[art]),h={down:c,up:c,side:c};HEROES.set(look,h);if(!sheet)return;const w=sheet.naturalWidth/3,H=sheet.naturalHeight/FOLK[art],cell=(r,c,up=0)=>{const k=canv(w,H);k.getContext('2d').drawImage(sheet,c*w,r*H,w,H,0,-up,w,H);return k},row=r=>{const m=cell(r,1,2);return[cell(r,1),cell(r,0),cell(r,2),m,m]};h.turns=1;if(FOLK[art]===3){h.down=row(0);h.side=row(1);h.up=row(2)}else h.side=row(0)};
  pull(art,i=>{front=i;go()});if(FOLK[art])pull(art+'-walk',i=>{sheet=i;go()})}
 // Walking folk look where they are going. Anybody you talk to turns around to look at you.

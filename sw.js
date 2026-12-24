@@ -392,6 +392,7 @@ const FILES={
 "art/ticktock.webp": "b9577ba6cc11",
 "art/tilly.webp": "1de87f0bf88b",
 "art/tobi.webp": "0b247dfcb23f",
+"art/tobi2-walk.webp": "d6ca03a85baa",
 "art/tobi2.webp": "18f5dcec0a7e",
 "art/tock-gear.webp": "f43b5dc6187c",
 "art/tock-inn.webp": "41736aaac31d",
