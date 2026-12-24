@@ -1931,12 +1931,16 @@ const keyOf=e=>KEYS[e.key.length===1?e.key.toLowerCase():e.key];
 addEventListener('keydown',e=>{let k=keyOf(e);if(k==='esc')k=stack.length?'b':'menu';if(!k||k==='map'&&stack.length||e.target.tagName==='INPUT'||e.ctrlKey||e.metaKey)return;if(!$('make').hidden)return;e.preventDefault();if(e.repeat&&(k==='a'||k==='b'))return;if(e.repeat&&!stack.length)return;press(k)});
 addEventListener('keyup',e=>{const k=keyOf(e);if(k)release(k)});
 addEventListener('blur',()=>{for(const k in held)held[k]=false});
-{let cur='',on=false;const dp=$('dp'),set=l=>{const n=l.join();if(n===cur)return;const was=cur?cur.split(','):[];cur=n;was.filter(d=>!l.includes(d)).forEach(release);l.filter(d=>!was.includes(d)).forEach(press);clearInterval(rep);const from=Date.now();if(l.length)rep=setInterval(()=>{if(stack.length&&Date.now()-from>380)l.forEach(d=>stack[stack.length-1]?.(d))},130)};let rep=0;
+// A thumb that lands just off the pad still steers, and never counts as a tap on the ground.
+let nearPad=()=>false;
+{let cur='',on=false,off=0;const dp=$('dp'),set=l=>{const n=l.join();if(n===cur)return;const was=cur?cur.split(','):[];cur=n;was.filter(d=>!l.includes(d)).forEach(release);l.filter(d=>!was.includes(d)).forEach(press);clearInterval(rep);const from=Date.now();if(l.length)rep=setInterval(()=>{if(stack.length&&Date.now()-from>380)l.forEach(d=>stack[stack.length-1]?.(d))},130)};let rep=0;
  // eight directions: the corners of the pad press two at once
  const at=e=>{const b=boxOf(dp),[px,py]=glass(e),x=px-b.x-b.width/2,y=py-b.y-b.height/2;if(Math.hypot(x,y)<12)return cur?cur.split(','):[];const a=Math.abs(x),c=Math.abs(y),l=[];if(c>a*.45)l.push(y<0?'up':'down');if(a>c*.45)l.push(x<0?'left':'right');return l};
- dp.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();dp.setPointerCapture(e.pointerId);on=true;set(at(e))});
- dp.addEventListener('pointermove',e=>{if(on)set(at(e))});
- for(const n of['pointerup','pointercancel'])dp.addEventListener(n,()=>{on=false;set([])})}
+ const grab=e=>{dp.setPointerCapture(e.pointerId);on=e.pointerId;set(at(e))};
+ dp.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();grab(e)});
+ nearPad=e=>{if(!dp.offsetWidth)return false;if(on!==false||performance.now()-off<260)return true;const[px,py]=glass(e),far=id=>{const b=boxOf($(id));return b.width?Math.hypot(px-b.x-b.width/2,py-b.y-b.height/2)/(b.width/2):9};if(far('dp')<1.75){grab(e);return true}return far('act')<1.6||far('bbt')<1.6};
+ dp.addEventListener('pointermove',e=>{if(on===e.pointerId)set(at(e))});
+ for(const n of['pointerup','pointercancel'])dp.addEventListener(n,e=>{if(on!==e.pointerId)return;on=false;off=performance.now();set([])})}
 
 // Sound: a tiny two-voice chip player. Each note is one eighth; - holds, . rests
 let ac=null,mute=false,loud=(store.get('lanternquest.loud')||(store.get('lanternquest.mute')==='1'?'00':'33')).split('').map(Number),song=null,timer=0,pos=0,next=0;
@@ -2172,11 +2176,14 @@ async function gearMenu(s){let hi=0;for(;;){s.replaceChildren();hi=await choose(
 const LEVELS=[{name:'Easy',about:'Monsters don\u2019t hit as hard. A gold arrow always shows the way',hit:.6,hp:1},
  {name:'Normal',about:'Just right for most heroes',hit:1,hp:1},
  {name:'Hard',about:'Monsters are tougher, and they hit harder',hit:1.3,hp:1.35}];
+// Tap to walk: remembered on this device, not in the save
+let tapWalk=store.get('lanternquest.tap')!=='0';
 const level=()=>G.easy?0:G.hard?2:1,setLevel=n=>{G.easy=n===0;G.hard=n===2};
 async function settings(el){let at=0;const bars=v=>v?'\u25a0'.repeat(v)+'\u25a1'.repeat(3-v):'off',full=canFull();
- for(;;){el.replaceChildren();const n=await choose(el,[{t:'Music',r:bars(loud[0])},{t:'Sounds',r:bars(loud[1])},{t:'Difficulty',sub:LEVELS[level()].about,r:LEVELS[level()].name},...(full?[{t:'Full screen',r:isFull()?'on':'off'}]:[]),{t:'Title screen',sub:'Saves your game first'}],{start:at});if(n<0)return false;at=n;
+ for(;;){el.replaceChildren();const n=await choose(el,[{t:'Music',r:bars(loud[0])},{t:'Sounds',r:bars(loud[1])},{t:'Difficulty',sub:LEVELS[level()].about,r:LEVELS[level()].name},{t:'Tap to walk',sub:tapWalk?'Tap the ground to go there':'Pad or arrow keys only',r:tapWalk?'on':'off'},...(full?[{t:'Full screen',r:isFull()?'on':'off'}]:[]),{t:'Title screen',sub:'Saves your game first'}],{start:at});if(n<0)return false;at=n;
   if(n<2){setLoud(n);sfx('ok')}else if(n===2){setLevel((level()+1)%3);save()}
-  else if(full&&n===3){el.textContent='One moment...';if(!await fullScreen()){el.textContent='Press the Esc key to leave full screen.';await wait(2600)}}
+  else if(n===3){tapWalk=!tapWalk;trip=null;store.set('lanternquest.tap',tapWalk?'1':'0');sfx('ok')}
+  else if(full&&n===4){el.textContent='One moment...';if(!await fullScreen()){el.textContent='Press the Esc key to leave full screen.';await wait(2600)}}
   else{if(!save()){el.textContent='This browser would not save, so let\u2019s stay here.';await wait(2200);continue}await fade(true);$('menu').hidden=true;setTimeout(()=>{G=null;move=null;trip=null;title();fade(false)});return true}}}
 async function openMenu(){
  sfx('ok');$('place').hidden=true;$('menu').hidden=false;let at=0;
@@ -2506,6 +2513,7 @@ function walkTo(tx,ty){const m=map();
  trip={map:G.map,npc,path,x:tx,y:ty,face:goalBlocked?Object.keys(DIRS).find(d=>end[0]+DIRS[d][0]===tx&&end[1]+DIRS[d][1]===ty):null}}
 $('scr').addEventListener('pointerdown',e=>{if(e.target.closest('.win,button,input,#dp'))return;audioOn();{const top=stack[stack.length-1];if(!$('say').hidden&&$('pick').hidden&&$('say').onclick)return $('say').onclick();if(!$('victory').hidden&&$('victory').onclick)return $('victory').onclick();if(top?.esc&&!bt?.picking)return top('b')}const b=boxOf($('scr')),[px,py]=glass(e),x=(px-b.x)/b.width*W,y=(py-b.y)/b.height*H;
  if(scene==='battle'&&bt?.picking&&bt.picking.length>1){const l=bt.picking,d=l.map(f=>{const[a,c]=spot(f);return Math.hypot(a-x,c-y)}),n=d.indexOf(Math.min(...d));if(d[n]<34)stack[stack.length-1]?.pick?.(n);return}
+ if(scene==='map'&&(!tapWalk||nearPad(e)))return;
  if(scene==='map'&&!busy&&!stack.length)walkTo(Math.floor((x+camX)/T),Math.floor((y+camY)/T))});
 const actWord=()=>{const m=map(),x=G.x+DIRS[G.dir][0],y=G.y+DIRS[G.dir][1],c=at(m,x,y);if(who(m,c))return'Talk to '+m.people[c].name;if(m.knock?.[c]&&!G.flags['open:'+m.shops[c]])return'Knock on the door';if(m.exits[c]?.closed||m.exits[c]?.wait&&shut(m.exits[c]))return'Look closer';if(findAt(m,c))return findAt(m,c).q!=='penguins'?'Pick it up':'Hello, little penguin!';if(m.works&&'5678'.includes(c))return'Turn the wheel';if(m.works&&(POOLS[c]||'hli'.includes(c)))return'Look closer';if(c==='Q'&&G.map==='dam')return'Face the dragon';if(c==='Q'&&G.map==='clocktop')return G.flags.ch4won?'':'Talk to Dash';if(m.glasses?.[c]||clockDoor(m,c)&&!doorOpen(m,c)||m.clock&&'XY'.includes(c)||m.fall&&'yxw'.includes(c))return'Look closer';if(m.fall&&c==='j')return'Jump in!';if(extraAt(m,x,y)?.say==='gears')return'Look at the pegs';if(extraAt(m,x,y)?.say)return extraAt(m,x,y).art==='penguin'?'Hello, little penguin!':'Look closer';if(extraAt(m,x,y)?.art)return'Look at the lantern';if(m.bells?.[c])return'Ring the bell';if(m.bells&&c==='4')return'Look at the music stand';if(c==='Q'&&G.map==='nest')return G.flags.ch2won?'':'Talk to Hush';if(m.snow&&c==='K')return G.flags.ch2won?'Talk to Hush':'Look at the bell';if(m.chests?.[c])return opened(c)?'':'Open the chest';if(m.shops?.[c])return m.room?'Ring the bell':'Go inside';if(m.room)return m.looks[c]!=null?G.map==='haveninn'&&c==='t'?'Play the piano':'Look closer':'';if(m.signs?.[c])return'Read the sign';if(c==='L'&&Q('lamb')===1)return'Hello, little lamb!';if(m.sand&&'KjTyw'.includes(c))return{K:'Look in the well',j:'Look in the jars',T:'Look at the cactus',y:'Look at the cactus',w:'Look closer'}[c];return{U:'Look at the big crystal',K:'Look at the lantern',O:'Drink from the spring',G:G.flags.gate?'':G.flags.key?'Use the key':'Look at the gate',Q:G.flags.won?'':'Face the Moth King'}[c]||''};
 // No zooming: iPhones ignore the page's own setting, so pinches and double taps are stopped here too
@@ -2903,7 +2911,7 @@ function make(had){$('make').hidden=false;const js=Object.keys(JOBS),redraw=[];
   const show=()=>{b.textContent=JOBS[d[1]].name+' ⟳';b.setAttribute('aria-label','Job: '+JOBS[d[1]].name+'. Change job');el.querySelector('small').textContent=JOBS[d[1]].about;el.querySelector('canvas').replaceWith(face(d[1]))};b.onclick=()=>{audioOn();sfx('move');const old=d[1];d[1]=js[(js.indexOf(old)+1)%js.length];const other=draft.findIndex((o,n)=>n!==i&&o[1]===d[1]);if(other>=0){draft[other][1]=old;redraw[other]()}show()};redraw[i]=show;show();return el}));
  $('go').textContent='Next';
  $('go').onclick=async()=>{audioOn();sfx('ok');document.activeElement?.blur();$('make').hidden=true;$('level').hidden=false;$('level').querySelector('p').textContent=(had?'This starts over, and replaces your saved game. ':'')+'You can change this any time in Settings.';
-  const lv=await choose($('level').querySelector('div'),LEVELS.map(l=>({t:l.name,sub:l.about})),{start:1});$('level').hidden=true;if(lv<0){$('make').hidden=false;return}await lit(1);G={easy:lv===0,hard:lv===2,party:draft.map((d,i)=>newHero(d[0].trim()||['Rowan','Wren','Pip'][i],d[1])),gold:40,items:{potion:2,ether:0,feather:1},flags:{},v:2,map:'town',x:16,y:19,dir:'up',steps:16};begin();save();run(async()=>{await say('','Night has fallen on Lanternbrook, and morning never came.\nTap where you want to walk, or use the arrows. Find Elder Bram. Follow the gold arrow!');if(touch)await say('','The A button talks to people, opens things and chooses.\nThe B button goes back. START opens the menu.')})}}
+  const lv=await choose($('level').querySelector('div'),LEVELS.map(l=>({t:l.name,sub:l.about})),{start:1});$('level').hidden=true;if(lv<0){$('make').hidden=false;return}await lit(1);G={easy:lv===0,hard:lv===2,party:draft.map((d,i)=>newHero(d[0].trim()||['Rowan','Wren','Pip'][i],d[1])),gold:40,items:{potion:2,ether:0,feather:1},flags:{},v:2,map:'town',x:16,y:19,dir:'up',steps:16};begin();save();run(async()=>{await say('',`Night has fallen on Lanternbrook, and morning never came.\n${tapWalk?'Tap where you want to walk, or use the arrows':'Use the arrows to walk'}. Find Elder Bram. Follow the gold arrow!`);if(touch)await say('','The A button talks to people, opens things and chooses.\nThe B button goes back. START opens the menu.')})}}
 const start=async d=>{navigator.storage?.persist?.().catch?.(()=>{});loadArt();loadHeroes();loadGround();nextPics();requestAnimationFrame(frame);await lit(d&&d.G?3:0);if(d&&d.G){store.set(KEY,JSON.stringify(d.G));G=load();if(G)begin();else title()}else title()};
 window.claude?.hot?.snapshot?.(()=>G?{G}:{});
 if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data);
