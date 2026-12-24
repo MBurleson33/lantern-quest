@@ -77,6 +77,7 @@ const FILES={
 "art/dot.webp": "2b8e4c2bd64b",
 "art/drybush.webp": "2e3da4003d56",
 "art/egg-hatch.webp": "891aa861e74a",
+"art/egg-shell.webp": "fc4342867e4c",
 "art/egg.webp": "fa5610f7f0b1",
 "art/ezra-walk.webp": "c4701e2a1d71",
 "art/ezra.webp": "77012c45cd41",
