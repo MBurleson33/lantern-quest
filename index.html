@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,minimum-scale=1,maximum-scale=1,user-scalable=no">
 <link rel="icon" href="art/icon-192.png"><link rel="apple-touch-icon" href="art/icon-180.png">
 <title>Lantern Quest</title>
 <meta name="claude:search" content="Lantern Quest is a small old-school pixel-art role-playing game (RPG) played in the browser. You name three heroes and pick their jobs, talk to townspeople, buy gear, explore a valley, caves and a snowy mountain town, solve ice and bell puzzles, collect treasures, and fight monsters in turn-based battles. In chapter one you win back a stolen light, and in chapter two you bring back three lost songs. The story has a gentle Christian faith theme with short Bible verses. Fills the whole screen with a night-time pixel world, best in landscape. Tap, touch pad or keyboard controls, with saving.">
@@ -14,6 +14,7 @@
 :root{color-scheme:dark;--win:#12343b;--win2:#1d4d55;--cream:#fbeecb;--gold:#ffc145;--dim:#9fc0b8}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
+*,*::before,*::after{touch-action:pan-x pan-y}
 body{font-variant-ligatures:none;margin:0;background:#081a1e;color:var(--cream);font:400 16px/1.35 "Pixelify Sans",ui-monospace,monospace;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -103,7 +104,9 @@ canvas#c{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixela
 #title .win{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);width:48%}
 #namer{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;gap:.5em;justify-items:center;width:min(92%,21em);padding:.9em;z-index:5}#namer img{width:min(30cqh,9em)}#namer h2{margin:0;color:var(--gold);font-size:1.25em;text-align:center}#namer input{width:100%;text-align:center;font-size:1.3em;background:#081a1e;border:2px solid var(--win2);border-radius:5px;padding:.25em;user-select:text;-webkit-user-select:text}#namer button{width:100%;background:var(--gold);color:#4a2408;border:0;border-radius:5px;padding:.45em;font-weight:700}
 #make{position:absolute;inset:2%;display:grid;grid-template-rows:auto 1fr auto;gap:.4em;overflow-y:auto}
-#make h2{margin:0;font-size:1.25em;color:var(--gold);font-weight:600}
+#level{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(92%,30em);max-height:96%;overflow-y:auto}
+#level p{margin:.5em .4em 0;color:var(--dim);font-size:max(13px,.85em)}
+#make h2,#level h2{margin:0;font-size:1.25em;color:var(--gold);font-weight:600}
 #slots{display:grid;gap:.4em;align-content:space-evenly}
 .slot{display:grid;grid-template-columns:3.4em 1fr;gap:0 .7em;align-items:center}
 .slot canvas{width:3.4em;image-rendering:pixelated;grid-row:span 2}
@@ -184,7 +187,8 @@ canvas.art{image-rendering:auto!important}.slot canvas.art{width:2.7em;justify-s
  <div id="scr"><canvas id="c" width="1200" height="636" aria-label="Game screen"></canvas>
   <div id="ui">
    <div id="title" hidden><h1><img src="art/logo.webp" alt="Lantern Quest"></h1><div class="win list" id="tmenu"></div></div>
-   <div id="make" class="win" hidden><h2>Who will save the light?</h2><div id="slots"></div><button id="go">Begin the adventure</button></div>
+   <div id="make" class="win" hidden><h2>Who will save the light?</h2><div id="slots"></div><button id="go">Next</button></div>
+   <div id="level" class="win" hidden><h2>How hard should it be?</h2><div></div><p>You can change this any time in Settings.</p></div>
    <div id="bat" hidden><div class="win" id="cmd"></div><div class="win" id="log" hidden></div><div class="win" id="stat"></div></div>
    <div id="menu" hidden><div class="win"><div id="mlist" class="list"></div><p id="minfo"></p></div><div class="win" id="mside"></div></div>
    <div id="purse" class="win" hidden></div><div id="murmur" hidden></div><div id="place" class="win" hidden></div>
@@ -2117,9 +2121,14 @@ async function gearMenu(s){let hi=0;for(;;){s.replaceChildren();hi=await choose(
    const n=await choose(s,l.map(g=>({t:g.name,sub:diffs(h,g)||'No change',r:'put on'})));if(n>=0){wear(h,l[n]);save()}}}}
 
 // Settings. Answers true when the player goes back to the title screen
+// How hard the game is. hit: how hard monsters hit. hp: how much health they have. Easy also keeps the gold arrow pointing the way.
+const LEVELS=[{name:'Easy',about:'Monsters don\u2019t hit as hard. A gold arrow always shows the way',hit:.6,hp:1},
+ {name:'Normal',about:'Just right for most heroes',hit:1,hp:1},
+ {name:'Hard',about:'Monsters are tougher, and they hit harder',hit:1.3,hp:1.35}];
+const level=()=>G.easy?0:G.hard?2:1,setLevel=n=>{G.easy=n===0;G.hard=n===2};
 async function settings(el){let at=0;const bars=v=>v?'\u25a0'.repeat(v)+'\u25a1'.repeat(3-v):'off',full=canFull();
- for(;;){el.replaceChildren();const n=await choose(el,[{t:'Music',r:bars(loud[0])},{t:'Sounds',r:bars(loud[1])},{t:'Easy mode',sub:'Monsters don\u2019t hit as hard',r:G.easy?'on':'off'},...(full?[{t:'Full screen',r:isFull()?'on':'off'}]:[]),{t:'Title screen',sub:'Saves your game first'}],{start:at});if(n<0)return false;at=n;
-  if(n<2){setLoud(n);sfx('ok')}else if(n===2){G.easy=!G.easy;save()}
+ for(;;){el.replaceChildren();const n=await choose(el,[{t:'Music',r:bars(loud[0])},{t:'Sounds',r:bars(loud[1])},{t:'Difficulty',sub:LEVELS[level()].about,r:LEVELS[level()].name},...(full?[{t:'Full screen',r:isFull()?'on':'off'}]:[]),{t:'Title screen',sub:'Saves your game first'}],{start:at});if(n<0)return false;at=n;
+  if(n<2){setLoud(n);sfx('ok')}else if(n===2){setLevel((level()+1)%3);save()}
   else if(full&&n===3){el.textContent='One moment...';if(!await fullScreen()){el.textContent='Press the Esc key to leave full screen.';await wait(2600)}}
   else{if(!save()){el.textContent='This browser would not save, so let\u2019s stay here.';await wait(2200);continue}await fade(true);$('menu').hidden=true;setTimeout(()=>{G=null;move=null;trip=null;title();fade(false)});return true}}}
 async function openMenu(){
@@ -2450,6 +2459,9 @@ $('scr').addEventListener('pointerdown',e=>{if(e.target.closest('.win,button,inp
  if(scene==='battle'&&bt?.picking&&bt.picking.length>1){const l=bt.picking,d=l.map(f=>{const[a,c]=spot(f);return Math.hypot(a-x,c-y)}),n=d.indexOf(Math.min(...d));if(d[n]<34)stack[stack.length-1]?.pick?.(n);return}
  if(scene==='map'&&!busy&&!stack.length)walkTo(Math.floor((x+camX)/T),Math.floor((y+camY)/T))});
 const actWord=()=>{const m=map(),x=G.x+DIRS[G.dir][0],y=G.y+DIRS[G.dir][1],c=at(m,x,y);if(who(m,c))return'Talk to '+m.people[c].name;if(m.knock?.[c]&&!G.flags['open:'+m.shops[c]])return'Knock on the door';if(m.exits[c]?.closed||m.exits[c]?.wait&&shut(m.exits[c]))return'Look closer';if(findAt(m,c))return findAt(m,c).q!=='penguins'?'Pick it up':'Hello, little penguin!';if(m.works&&'5678'.includes(c))return'Turn the wheel';if(m.works&&(POOLS[c]||'hli'.includes(c)))return'Look closer';if(c==='Q'&&G.map==='dam')return'Face the dragon';if(c==='Q'&&G.map==='clocktop')return G.flags.ch4won?'':'Talk to Dash';if(m.glasses?.[c]||clockDoor(m,c)&&!doorOpen(m,c)||m.clock&&'XY'.includes(c)||m.fall&&'yxw'.includes(c))return'Look closer';if(m.fall&&c==='j')return'Jump in!';if(extraAt(m,x,y)?.say==='gears')return'Look at the pegs';if(extraAt(m,x,y)?.say)return extraAt(m,x,y).art==='penguin'?'Hello, little penguin!':'Look closer';if(extraAt(m,x,y)?.art)return'Look at the lantern';if(m.bells?.[c])return'Ring the bell';if(m.bells&&c==='4')return'Look at the music stand';if(c==='Q'&&G.map==='nest')return G.flags.ch2won?'':'Talk to Hush';if(m.snow&&c==='K')return G.flags.ch2won?'Talk to Hush':'Look at the bell';if(m.chests?.[c])return opened(c)?'':'Open the chest';if(m.shops?.[c])return m.room?'Ring the bell':'Go inside';if(m.room)return m.looks[c]!=null?G.map==='haveninn'&&c==='t'?'Play the piano':'Look closer':'';if(m.signs?.[c])return'Read the sign';if(c==='L'&&Q('lamb')===1)return'Hello, little lamb!';if(m.sand&&'KjTyw'.includes(c))return{K:'Look in the well',j:'Look in the jars',T:'Look at the cactus',y:'Look at the cactus',w:'Look closer'}[c];return{U:'Look at the big crystal',K:'Look at the lantern',O:'Drink from the spring',G:G.flags.gate?'':G.flags.key?'Use the key':'Look at the gate',Q:G.flags.won?'':'Face the Moth King'}[c]||''};
+// No zooming: iPhones ignore the page's own setting, so pinches and double taps are stopped here too
+for(const n of['gesturestart','gesturechange','gestureend','dblclick'])document.addEventListener(n,e=>e.preventDefault(),{passive:false});
+for(const n of['touchstart','touchmove'])document.addEventListener(n,e=>{if(e.touches.length>1&&e.cancelable&&(n==='touchmove'||!e.target.closest('button,#dp')))e.preventDefault()},{passive:false});
 // Touch screens get the walking pad and the A button. A laptop or tablet that also has a mouse gets them at the first touch.
 let touch=matchMedia('(pointer:coarse)').matches;document.documentElement.classList.toggle('touch',touch);
 addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&!touch){touch=true;mapNow=null;document.documentElement.classList.add('touch')}},true);
@@ -2570,13 +2582,13 @@ function drawMap(){const m=map();if(m.room&&!painting)return drawRoom(m);let px=
 const alive=l=>l.filter(u=>u.hp>0);
 const isHero=u=>!!u.job, max=u=>isHero(u)?stat(u,'hp'):u.max;
 const S=(u,k)=>isHero(u)?stat(u,k):u[k];
-function makeFoes(names){const n={};return names.map((k,i)=>{const m=MONSTERS[k],same=names.filter(x=>x===k).length>1;n[k]=(n[k]||0)+1;return{...m,kind:k,max:m.hp,name:m.name+(same?' '+'ABC'[n[k]-1]:''),i}})}
+function makeFoes(names){const n={};return names.map((k,i)=>{const m0=MONSTERS[k],m={...m0,hp:Math.round(m0.hp*LEVELS[level()].hp)},same=names.filter(x=>x===k).length>1;n[k]=(n[k]||0)+1;return{...m,kind:k,max:m.hp,name:m.name+(same?' '+'ABC'[n[k]-1]:''),i}})}
 // Works out one action and returns the list of things that happened, in order
 // The fight is worked out first and shown second. seen() is the health to SHOW: it only changes when a hit lands on screen.
 const seen=u=>u.vhp??u.hp;
 function act(u,a,B){const ev=[];ev.push=e=>{if(e.t&&e.k!=='msg')e.hp=e.t.hp;return Array.prototype.push.call(ev,e)};for(const x of[...B.foes,...B.party])x.vhp=x.hp;
  const hurt=(t,n,o={})=>{if(t.shell)n=Math.max(1,Math.round(n*.2));const saved=isHero(t)&&has(t,14)&&t.hp-n<=0&&!B.lamb?.includes(t);if(saved)(B.lamb??=[]).push(t);t.hp=Math.max(saved?1:0,t.hp-n);if(t.asleep&&Math.random()<.6)t.asleep=0;ev.push({k:'hit',t,n,...o});if(saved)ev.push({k:'msg',s:`The Little Lamb Charm glows! ${t.name} hangs on!`});if(!t.hp){t.asleep=0;ev.push({k:'ko',t})}};
- const bonk=(t,mult=1)=>{if(!isHero(u)&&Math.random()<.06)return ev.push({k:'miss',t});let d=(S(u,'atk')*mult-S(t,'def')*.55)*rnd(.85,1.15);const arm=isHero(u)&&{ranger:'arrow',knight:'sword'}[u.job]||(isHero(u)?'bonk':0),sore=!!arm&&t.hates===arm;const dull=!!arm&&!!t.tough?.includes(arm);if(sore){d*=1.4;G.flags['hates:'+t.kind]=1}else if(dull)d*=.75;const crit=isHero(u)&&Math.random()<(u.job==='ranger'?.16:.08)+(perk('luck')?.08:0)+(has(u,7)?.12:0)+(has(u,22)?.2:0);if(crit)d*=1.7;if(t.guard)d*=.5;else if(isHero(t)&&B.shield>0)d*=.65;if(isHero(t)&&G.easy)d*=.6;if(t.zoom){ev.push({k:'miss',t});return}if(t.dizzy)d*=1.35;const sp=a.k==='spell'&&a.s;const poke=t.curl&&isHero(u)&&u.job!=='ranger';hurt(t,Math.max(1,Math.round(d)),{crit,weak:sore,dull,fx:!isHero(u)?{slam:u.kind==='cinder'?'fire':'slam',breath:'fire',gust:'none',snowball:'snowball'}[a.k]||'bonk':sp==='swing'?'bigslash':sp==='rain'?'rain':u.job==='ranger'?'arrow':u.job==='knight'?'slash':'bonk'});if(poke&&u.hp>0){const p=Math.max(1,Math.round(max(u)*.12));u.hp=Math.max(1,u.hp-p);ev.push({k:'poke',t:u,n:p})}};
+ const bonk=(t,mult=1)=>{if(!isHero(u)&&Math.random()<.06)return ev.push({k:'miss',t});let d=(S(u,'atk')*mult-S(t,'def')*.55)*rnd(.85,1.15);const arm=isHero(u)&&{ranger:'arrow',knight:'sword'}[u.job]||(isHero(u)?'bonk':0),sore=!!arm&&t.hates===arm;const dull=!!arm&&!!t.tough?.includes(arm);if(sore){d*=1.4;G.flags['hates:'+t.kind]=1}else if(dull)d*=.75;const crit=isHero(u)&&Math.random()<(u.job==='ranger'?.16:.08)+(perk('luck')?.08:0)+(has(u,7)?.12:0)+(has(u,22)?.2:0);if(crit)d*=1.7;if(t.guard)d*=.5;else if(isHero(t)&&B.shield>0)d*=.65;if(isHero(t))d*=LEVELS[level()].hit;if(t.zoom){ev.push({k:'miss',t});return}if(t.dizzy)d*=1.35;const sp=a.k==='spell'&&a.s;const poke=t.curl&&isHero(u)&&u.job!=='ranger';hurt(t,Math.max(1,Math.round(d)),{crit,weak:sore,dull,fx:!isHero(u)?{slam:u.kind==='cinder'?'fire':'slam',breath:'fire',gust:'none',snowball:'snowball'}[a.k]||'bonk':sp==='swing'?'bigslash':sp==='rain'?'rain':u.job==='ranger'?'arrow':u.job==='knight'?'slash':'bonk'});if(poke&&u.hp>0){const p=Math.max(1,Math.round(max(u)*.12));u.hp=Math.max(1,u.hp-p);ev.push({k:'poke',t:u,n:p})}};
  const side=isHero(u)?B.foes:B.party,retarget=t=>t&&t.hp>0?t:pickOne(alive(side));
  if(a.k==='fight'){const t=retarget(a.t);ev.push({k:'msg',s:isHero(u)?`${u.name} attacks!`:`${u.name} ${pickOne(['attacks','lunges at','bonks'])} ${t.name}!`,u});bonk(t)}
  if(a.k==='guard'){u.guard=1;ev.push({k:'msg',s:`${u.name} hunkers down.`,u});if(isHero(u)&&has(u,19)){const n=Math.min(max(u)-u.hp,Math.round(max(u)*.16));if(n>0){u.hp+=n;ev.push({k:'heal',t:u,n})}}}
@@ -2773,8 +2785,9 @@ function make(had){$('make').hidden=false;const js=Object.keys(JOBS),redraw=[];
  $('slots').replaceChildren(...draft.map((d,i)=>{const el=document.createElement('div');el.className='slot';el.innerHTML=`<canvas></canvas><div><input id="name${i}" maxlength="8" autocomplete="off" aria-label="Hero ${i+1} name"><button class="job" id="job${i}"></button></div><small></small>`;
   const inp=el.querySelector('input'),b=el.querySelector('button');inp.value=d[0];inp.oninput=()=>d[0]=inp.value;
   const show=()=>{b.textContent=JOBS[d[1]].name+' ⟳';b.setAttribute('aria-label','Job: '+JOBS[d[1]].name+'. Change job');el.querySelector('small').textContent=JOBS[d[1]].about;el.querySelector('canvas').replaceWith(face(d[1]))};b.onclick=()=>{audioOn();sfx('move');const old=d[1];d[1]=js[(js.indexOf(old)+1)%js.length];const other=draft.findIndex((o,n)=>n!==i&&o[1]===d[1]);if(other>=0){draft[other][1]=old;redraw[other]()}show()};redraw[i]=show;show();return el}));
- $('go').textContent=had?'Begin (replaces your saved game)':'Begin the adventure';
- $('go').onclick=async()=>{audioOn();sfx('ok');document.activeElement?.blur();$('make').hidden=true;await lit(1);G={party:draft.map((d,i)=>newHero(d[0].trim()||['Rowan','Wren','Pip'][i],d[1])),gold:40,items:{potion:2,ether:0,feather:1},flags:{},v:2,map:'town',x:16,y:19,dir:'up',steps:16};begin();save();run(async()=>{await say('','Night has fallen on Lanternbrook, and morning never came.\nTap where you want to walk, or use the arrows. Find Elder Bram. Follow the gold arrow!');if(touch)await say('','The A button talks to people, opens things and chooses.\nThe B button goes back. START opens the menu.')})}}
+ $('go').textContent='Next';
+ $('go').onclick=async()=>{audioOn();sfx('ok');document.activeElement?.blur();$('make').hidden=true;$('level').hidden=false;$('level').querySelector('p').textContent=(had?'This starts over, and replaces your saved game. ':'')+'You can change this any time in Settings.';
+  const lv=await choose($('level').querySelector('div'),LEVELS.map(l=>({t:l.name,sub:l.about})),{start:1});$('level').hidden=true;if(lv<0){$('make').hidden=false;return}await lit(1);G={easy:lv===0,hard:lv===2,party:draft.map((d,i)=>newHero(d[0].trim()||['Rowan','Wren','Pip'][i],d[1])),gold:40,items:{potion:2,ether:0,feather:1},flags:{},v:2,map:'town',x:16,y:19,dir:'up',steps:16};begin();save();run(async()=>{await say('','Night has fallen on Lanternbrook, and morning never came.\nTap where you want to walk, or use the arrows. Find Elder Bram. Follow the gold arrow!');if(touch)await say('','The A button talks to people, opens things and chooses.\nThe B button goes back. START opens the menu.')})}}
 const start=async d=>{navigator.storage?.persist?.().catch?.(()=>{});loadArt();loadHeroes();loadGround();nextPics();requestAnimationFrame(frame);await lit(d&&d.G?3:0);if(d&&d.G){store.set(KEY,JSON.stringify(d.G));G=load();if(G)begin();else title()}else title()};
 window.claude?.hot?.snapshot?.(()=>G?{G}:{});
 if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data);
