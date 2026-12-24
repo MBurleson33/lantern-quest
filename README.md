@@ -4,7 +4,7 @@ An old-school pixel-art RPG for kids, with a gentle Christian faith theme. Name 
 
 **Play: https://mburleson33.github.io/lantern-quest/**
 
-Plays in any modern browser, on a phone, tablet or computer. Best held sideways.
+Plays in any modern browser, on a phone, tablet or computer. The game always plays sideways, even if the phone is held upright.
 
 ## Play it on your computer
 
