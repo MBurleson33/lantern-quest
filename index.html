@@ -1644,7 +1644,7 @@ const DIZZY={knight:.53,lamplighter:.3,healer:.55,ranger:.61};
 function drawDizzy(job,x,foot){const im=ART['ko-'+job],st=ART['ko-star'];if(!im)return false;const w=im.naturalWidth/3,h=im.naturalHeight/3,X=x-w/2,Y=foot-h+2,hx=X+w*DIZZY[job],hy=Y-1,star=front=>{if(st)for(let i=0;i<3;i++){const a=(still?.6:tick/520)+i*Math.PI*2/3;if(Math.sin(a)>=0===front)cx.drawImage(st,hx+Math.cos(a)*9.5-2.5,hy+Math.sin(a)*3-2.5,5,5)}};
  cx.fillStyle='rgba(0,0,0,.22)';cx.beginPath();cx.ellipse(x,foot,w*.46,3.2,0,0,7);cx.fill();star(false);cx.drawImage(im,X,Y,w,h);star(true);return true}
 // Battle poses. The number is where the left edge of each picture goes, so the body stays in one place. Heroes without poses use their one battle picture.
-const POSES={healer:{windup:-14.7,swing:-28.1,guard:-17.2,ouch:-19.6,cheer:-15.8},knight:{windup:-10.7,swing:-26.4,guard:-15,ouch:-16,cheer:-12.1},lamplighter:{windup:-10.5,swing:-24.8,guard:-13.5,ouch:-15.8,cheer:-14.6}};
+const POSES={ranger:{windup:-12.1,swing:-17.5,guard:-12.4,ouch:-16.6,cheer:-11.9},healer:{windup:-14.7,swing:-28.1,guard:-17.2,ouch:-19.6,cheer:-15.8},knight:{windup:-10.7,swing:-26.4,guard:-15,ouch:-16,cheer:-12.1},lamplighter:{windup:-10.5,swing:-24.8,guard:-13.5,ouch:-15.8,cheer:-14.6}};
 // Which pose a hero is in right now
 function poseOf(h){if(!bt||!POSES[h.job]||seen(h)<=0)return'';const since=o=>o?.u===h?tick-o.t:1e9;
  if(bt.won)return Math.sin((tick-bt.won)/170+G.party.indexOf(h)*.9)>-.35||still?'cheer':'';
