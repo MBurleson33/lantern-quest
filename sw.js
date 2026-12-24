@@ -309,6 +309,7 @@ const FILES={
 "art/maeve.webp": "f2f4c6aa97e9",
 "art/marigold.webp": "15098ae39b9d",
 "art/marigold2.webp": "32fff233b15a",
+"art/mayor-walk.webp": "b1192c01ed74",
 "art/mayor.webp": "37ddd75cb238",
 "art/minnie.webp": "c79410ad2710",
 "art/moss.webp": "7a63dcd9212f",
