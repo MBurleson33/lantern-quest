@@ -1643,7 +1643,9 @@ function drawFighter(look,f,x,foot,down){if(down&&drawDizzy(Object.keys(JOBS).fi
  cx.fillStyle='rgba(0,0,0,.28)';cx.fillRect(x-10,foot-2,20,3);const y=foot-h+(a?1:2)-(f===1?1:0);if(a)cx.drawImage(im,x-w/2,y,w,h);else{cx.save();cx.translate(x+w/2,y);cx.scale(-1,1);cx.drawImage(im,0,0,w,h);cx.restore()}}
 const uw=i=>i.uw||i.width, uh=i=>i.uh||i.height;
 // Where battle things stand. ground() is the horizon, floor() is just above the menus.
-const floor=()=>H*.62, ground=()=>Math.max(W>H?H*.43:0,floor()-64), wide=()=>Math.max(0,Math.min(1,(W-240)/220));
+// deckTop is where the battle menus really start (phones with a notch push them up), so nobody's feet or health bar hides behind them.
+let deckTop=1e9;function measureDeck(){const b=boxOf($('bat')),s=boxOf($('scr'));if(b.height&&s.height)deckTop=(b.y-s.y)/s.height*H}
+const floor=()=>scene==='battle'?Math.min(H*.62,deckTop-6):H*.62, ground=()=>W>H?Math.max(Math.min(H*.43,floor()-32),floor()-64):floor()-64, wide=()=>Math.max(0,Math.min(1,(W-240)/220));
 const standY=f=>ground()+(f-84)/55*(floor()-ground());      // feet positions were planned for a 224-tall screen
 // Battle backgrounds cover any screen: scaled around the horizon, and mirrored at one side when the screen is very wide
 const WIDEBACK={amberwood:120,clockwork:130,clocktop:141,canyon:127,works:132,damtop:134,glass:101,choir:115,roosttop:113};
@@ -2495,7 +2497,7 @@ function update(dt){if(scene!=='map')return;if(!busy&&!stack.length)stroll(dt);i
  if(c==='Q')run(G.map==='nest'?hushBoss:G.map==='dam'?cinderBoss:G.map==='clocktop'?dashBoss:boss);else if(map().shops?.[c]&&d==='up'&&!map().room&&MAPS[map().shops[c]]?.room){held.up=false;run(interact)}
  else if(trip&&strollers.l.length&&(trip.again||0)<4){const n=(trip.again||0)+1;walkTo(trip.x,trip.y);if(trip)trip.again=n}}
 
-dark=canv(W,H);const dg=dark.getContext('2d');fit();addEventListener('resize',fit);new ResizeObserver(fit).observe($('scr'));
+dark=canv(W,H);const dg=dark.getContext('2d');fit();addEventListener('resize',fit);new ResizeObserver(fit).observe($('scr'));new ResizeObserver(measureDeck).observe($('bat'));
 const mended=m=>!!m.room2&&Q('bakers')===3;
 function drawRoom(m){const im=mended(m)&&ART[m.room2]||ART[m.room],w=m.rows[0].length*T,h=m.rows.length*T,k=w/1536;let px=G.x*T,py=G.y*T;if(move){px=(move.fx+(move.x-move.fx)*move.t)*T;py=(move.fy+(move.y-move.fy)*move.t)*T}
  const cam=(p,s,w)=>w<=s?(w-s)/2|0:Math.max(0,Math.min(w-s,p-s/2+8))|0,ox=cam(px,W,w),oy=cam(py,H,h);camX=ox;camY=oy;cx.fillStyle='#120c14';cx.fillRect(0,0,W,H);if(!im)return;cx.drawImage(im,-ox,-oy,w,h);
@@ -2637,7 +2639,7 @@ function reward(foes){const xp=foes.reduce((s,f)=>s+f.xp,0),gold=foes.reduce((s,
 
 function stats(on=-1){$('stat').innerHTML=G.party.map((h,i)=>`<div class="st${i===on?' on':''}${seen(h)<=0?' ko':''}"><img alt="" src="art/face-${h.job}.webp"><span>${esc(h.name)} <small>Lv ${h.lv}</small>${seen(h)<=0?' (KO)':h.asleep?' (Zzz)':''}</span><label class="hp">HP</label><div class="bar"><i style="width:${seen(h)/stat(h,'hp')*100}%;${seen(h)<stat(h,'hp')*.3?'background:#f0703c':''}"></i></div><u>${seen(h)}/${stat(h,'hp')}</u><label class="sp">SP</label><div class="bar"><i style="width:${h.mp/stat(h,'mp')*100}%"></i></div><u>${h.mp}/${stat(h,'mp')}</u></div>`).join('')}
 const spot=u=>{const t=wide();if(isHero(u)){const i=G.party.indexOf(u);return[186+(W*.76-186)*t+(W-240)*(1-t)*.5+(i-1)*25*(1+.45*t),standY(100+i*16.5)-14|0]}
- const at=x=>75+(W*.26-75)*t+(x-75)*(1+.5*t),n=bt.foes.length;if(u.boss)return[at(72),floor()-67|0];const[x,f]=n===1?[70,120]:n===2?[[44,110],[96,126]][u.i]:[[30,106],[76,118],[120,133]][u.i];return[at(x)|0,standY(f)-16|0]};
+ const at=x=>75+(W*.26-75)*t+(x-75)*(1+.5*t),n=bt.foes.length;if(u.boss)return[at(72),floor()-(deckTop<H?57:67)|0];const[x,f]=n===1?[70,120]:n===2?[[44,110],[96,126]][u.i]:[[30,106],[76,118],[120,133]][u.i];return[at(x)|0,standY(f)-16|0]};
 const team=()=>{const[x,y]=spot(G.party[1]);return[x,y-4]};
 function pop(u,txt,cls=''){const[x,y]=spot(u),s=document.createElement('span');s.className='pop '+cls;s.textContent=txt;s.style.left=x/W*100+'%';s.style.top=(y-(isHero(u)?14:16))/H*100+'%';$('ui').append(s);setTimeout(()=>s.remove(),820)}
 const logSay=async(t,ms=650)=>{$('cmd').hidden=true;$('log').hidden=false;$('log').textContent=t;await wait(ms)};
@@ -2734,7 +2736,7 @@ function victory(r){return new Promise(res=>{const el=$('victory');el.replaceChi
  const t0=tick,h=k=>{if(k!=='a'&&k!=='b'||tick-t0<350&&!quick)return;clearTimeout(ding);stack.splice(stack.indexOf(h),1);el.hidden=true;el.onclick=null;res()};stack.push(h);el.onclick=()=>{audioOn();h('a')}})}
 async function battle(names,place,tune){
  sfx('fight');play({hush:'owl',cinder:'dragon',dash:'dash'}[names[0]]||tune);if(!still){$('c').classList.add('dive');await wait(190)}await fade(true);$('c').classList.remove('dive');
- $('place').hidden=true;bt={fxs:[],foes:makeFoes(names),party:G.party,place,boss:tune==='boss',shield:perk('letter')?2:0};G.party.forEach(h=>{h.asleep=0;h.guard=0});scene='battle';$('bat').hidden=false;stats();$('cmd').innerHTML='';$('cmd').hidden=true;$('log').hidden=false;$('log').textContent='';await fade(false);
+ $('place').hidden=true;bt={fxs:[],foes:makeFoes(names),party:G.party,place,boss:tune==='boss',shield:perk('letter')?2:0};G.party.forEach(h=>{h.asleep=0;h.guard=0});scene='battle';$('bat').hidden=false;measureDeck();stats();$('cmd').innerHTML='';$('cmd').hidden=true;$('log').hidden=false;$('log').textContent='';await fade(false);
  await logSay(names.length>1?`${bt.foes.map(f=>f.name).join(', ').replace(/, ([^,]*)$/,' and $1')} appear!`:`${bt.foes[0].name}${names[0]==='dash'?' zooms in!':names[0]==='cinder'?' lands with a BOOM!':tune==='boss'?' swoops down!':' appears!'}`,1000);
  let res=null;
  while(!res){bt.round=(bt.round||0)+1;for(const f of bt.foes)if(f.dizzy&&f.dizzy<bt.round)f.dizzy=0;const plans=[];let i=0;while(i<3){const h=G.party[i];h.guard=0;if(h.hp<=0||h.asleep){plans[i]=null;i++;continue}const p=await plan(i);if(p==='back'){let j=i-1;while(j>=0&&(G.party[j].hp<=0||G.party[j].asleep))j--;if(j>=0)i=j;continue}if(p.k==='run'){plans.run=1;break}plans[i]=p;i++}
@@ -2756,10 +2758,10 @@ function drawBattle(){drawBack(bt.place,G.flags.won);if(bt.place==='snowpass'&&!
  if(bt.shake){const q=(tick-bt.shake.t)/280;if(q<1)cx.translate(Math.round(Math.sin(tick/17)*bt.shake.a*(1-q)),Math.round(Math.cos(tick/23)*bt.shake.a*.5*(1-q)))}
  const go=u=>{let x=0,y=0;const L=bt.lunge;if(L?.u===u){const q=(tick-L.t)/360;if(q<1){const k=Math.sin(q*Math.PI);x+=L.x*k;y+=L.y*k}}if(bt.flash===u){const q=(tick-bt.flashT)/240;if(q<1)x+=(isHero(u)?6:-6)*Math.sin(q*Math.PI)}if(bt.dodge?.u===u){const q=(tick-bt.dodge.t)/320;if(q<1){x+=9*Math.sin(q*Math.PI);y-=5*Math.sin(q*Math.PI)}}return[Math.round(x),Math.round(y)]};
  const sh=(x,y,w)=>{cx.fillStyle='rgba(10,8,30,.26)';cx.beginPath();cx.ellipse(x,y,w/2,Math.max(2.5,w*.075),0,0,7);cx.fill()};
- for(const f of bt.foes){const im=FOES[f.kind],[x,y]=spot(f);let iw=uw(im),ih=uh(im),X=x-iw/2|0,Y=(f.boss?y-ih/2-6:y+16-ih)|0;if(seen(f)<=0){f.gone=f.gone||tick;const q=(tick-f.gone)/500;if(q>1)continue;cx.globalAlpha=1-q;X-=q*24|0}else{if(f.kind==='bat'||f.boss&&!['cinder','dash'].includes(f.kind))Y+=Math.round(Math.sin(tick/200+f.i)*3)-(f.boss?0:8);if(f.curl)X+=(tick/70|0)%2;if(f.shell)Y+=4;if(f.charged)X+=(tick/45|0)%2*2-1;if(bt.actor===f)X+=Math.round(Math.sin(Math.min(1,(tick-bt.actT)/300)*Math.PI)*6);const[mx,my]=go(f);X+=mx;Y+=my;if(f.kind==='dash'&&!still)Y-=Math.abs(Math.sin(tick/(f.zoom?60:150)))*(f.dizzy?0:4);if(f.zoom&&!still)X+=Math.sin(tick/70)*26;sh(x+mx,f.kind==='dash'?y+44:f.kind==='cinder'?y+42:f.boss?y+50:y+16,iw*.75|0)}
+ for(const f of bt.foes){const im=FOES[f.kind],[x,y]=spot(f);let iw=uw(im),ih=uh(im);if(f.boss){const foot=y+ih/2-6,room=foot-5;if(ih>room&&room>60){const k=room/ih;iw*=k;ih*=k}}let X=x-iw/2|0,Y=(f.boss?y-ih/2-6:y+16-ih)|0;if(seen(f)<=0){f.gone=f.gone||tick;const q=(tick-f.gone)/500;if(q>1)continue;cx.globalAlpha=1-q;X-=q*24|0}else{if(f.kind==='bat'||f.boss&&!['cinder','dash'].includes(f.kind))Y+=Math.round(Math.sin(tick/200+f.i)*3)-(f.boss?0:8);if(f.curl)X+=(tick/70|0)%2;if(f.shell)Y+=4;if(f.charged)X+=(tick/45|0)%2*2-1;if(bt.actor===f)X+=Math.round(Math.sin(Math.min(1,(tick-bt.actT)/300)*Math.PI)*6);const[mx,my]=go(f);X+=mx;Y+=my;if(f.kind==='dash'&&!still)Y-=Math.abs(Math.sin(tick/(f.zoom?60:150)))*(f.dizzy?0:4);if(f.zoom&&!still)X+=Math.sin(tick/70)*26;sh(x+mx,f.kind==='dash'?y+44:f.kind==='cinder'?y+42:f.boss?y+50:y+16,iw*.75|0)}
   let sy=1;if(f.kind==='gloop'||f.kind==='shroom')sy=1+Math.sin(tick/260+f.i)*.04;const h=ih*sy;
   if(bt.flash===f&&tick-bt.flashT<110&&!still){cx.filter='brightness(2.2)';cx.drawImage(im,X,Y+ih-h,iw,h);cx.filter='none'}else{if(f.zoom&&seen(f)>0){for(let i=3;i;i--){cx.globalAlpha=.16;cx.drawImage(im,X-(still?i*14:(Math.sin(tick/70-i*.45)-Math.sin(tick/70))*-26),Y+ih-h,iw,h)}cx.globalAlpha=.6}cx.drawImage(im,X,Y+ih-h,iw,h)}cx.globalAlpha=1;
-  if(seen(f)>0&&seen(f)<f.max){const w=f.boss?60:26,by=Math.round(f.boss?y+56:y+19);cx.fillStyle='#fbeecb';cx.fillRect(x-w/2-2,by-2,w+4,7);cx.fillStyle='#1a1020';cx.fillRect(x-w/2-1,by-1,w+2,5);cx.fillStyle='#e0503c';cx.fillRect(x-w/2,by,w*seen(f)/f.max,3)}
+  if(seen(f)>0&&seen(f)<f.max){const w=f.boss?60:26,by=Math.round(f.boss?y+54:y+19);cx.fillStyle='#fbeecb';cx.fillRect(x-w/2-2,by-2,w+4,7);cx.fillStyle='#1a1020';cx.fillRect(x-w/2-1,by-1,w+2,5);cx.fillStyle='#e0503c';cx.fillRect(x-w/2,by,w*seen(f)/f.max,3)}
   if(bt.aim===f)arrow(x,Y-9)}
  G.party.forEach((h,i)=>{let[x,y]=spot(h);if(bt.turn===h)x-=9;if(bt.actor===h)x-=Math.round(Math.sin(Math.min(1,(tick-bt.actT)/350)*Math.PI)*8);const[mx,my]=go(h);x+=mx;y+=my;if(bt.won&&seen(h)>0&&!still)y-=Math.round(Math.abs(Math.sin((tick-bt.won)/170+i*.9))*7);
   drawFighter(JOBS[h.job].look,bt.turn===h&&seen(h)>0?(tick/220|0)%2+1:0,x,y+14,seen(h)<=0);
