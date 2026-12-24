@@ -36,3 +36,5 @@ Open it once with the internet on and give it a minute to save itself. After tha
 The game saves in the browser it is played in, so each device has its own save. On iPhone and iPad, the home screen app and Safari keep separate saves, so add it to the home screen first.
 
 Bible verses are from the World English Bible, which is in the public domain.
+
+After changing a picture in `art/`, run `python3 tools/make-sw.py` so devices know to download the new one.

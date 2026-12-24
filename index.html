@@ -127,6 +127,7 @@ canvas.art{image-rendering:auto!important}.slot canvas.art{width:2.7em;justify-s
 @keyframes bob3{50%{transform:translateY(-1.2cqh)}}
 #title .win{width:min(70%,17em);bottom:4%}
 /* the way out of any menu: always this button, always this corner */
+#load{position:absolute;inset:-60px;z-index:8;background:#081a1e;display:grid;place-content:center;gap:.8em;text-align:center}#load p{margin:0;color:var(--gold);font-size:1.35em}#load div{width:min(20em,60cqw);height:1em;border:2px solid var(--cream);border-radius:6px;padding:2px;margin:auto}#load i{display:block;height:100%;width:4%;background:var(--gold);border-radius:2px;transition:width .15s}
 #back{position:absolute;right:2%;top:2%;z-index:5;width:5.6em;min-height:46px;padding:.2em 0;background:var(--gold);color:#3d2106;border:2px solid #fff3cf;border-radius:7px;font-weight:700;line-height:1.1;box-shadow:0 3px 0 #8a5a12;touch-action:manipulation}#back:active{transform:translateY(2px);box-shadow:0 1px 0 #8a5a12}
 #back kbd{display:block;font:400 max(12px,.7em)/1.1 inherit;font-family:inherit}.touch #back kbd{display:none}
 #ui{--out:calc(5.6em + 3%)}
@@ -165,14 +166,14 @@ canvas.art{image-rendering:auto!important}.slot canvas.art{width:2.7em;justify-s
 <main id="shell">
  <div id="scr"><canvas id="c" width="1200" height="636" aria-label="Game screen"></canvas>
   <div id="ui">
-   <div id="title" hidden><h1><img src="art/logo.png" alt="Lantern Quest"></h1><div class="win list" id="tmenu"></div></div>
+   <div id="title" hidden><h1><img src="art/logo.webp" alt="Lantern Quest"></h1><div class="win list" id="tmenu"></div></div>
    <div id="make" class="win" hidden><h2>Who will save the light?</h2><div id="slots"></div><button id="go">Begin the adventure</button></div>
    <div id="bat" hidden><div class="win" id="cmd"></div><div class="win" id="log" hidden></div><div class="win" id="stat"></div></div>
    <div id="menu" hidden><div class="win"><div id="mlist" class="list"></div><p id="minfo"></p></div><div class="win" id="mside"></div></div>
    <div id="purse" class="win" hidden></div><div id="place" class="win" hidden></div>
    <div id="pick" class="win list" hidden></div>
    <div id="victory" class="win" hidden></div>
-   <div id="namer" class="win" hidden><img alt="" src="art/item-pup.png"><h2></h2><input maxlength="10" autocomplete="off" aria-label="Name"><button>That’s her name!</button></div>
+   <div id="namer" class="win" hidden><img alt="" src="art/item-pup.webp"><h2></h2><input maxlength="10" autocomplete="off" aria-label="Name"><button>That’s her name!</button></div>
    <div id="prize" hidden><i></i><img alt=""></div>
    <div id="say" class="win" hidden><img alt="" hidden><img alt="" class="lips" hidden><div><h4></h4><p></p></div></div>
    <button id="act" hidden>A</button>
@@ -182,6 +183,7 @@ canvas.art{image-rendering:auto!important}.slot canvas.art{width:2.7em;justify-s
    <div id="quest" class="win" hidden></div>
    <button id="back" tabindex="-1" hidden>◀ Back<kbd>Esc</kbd></button>
    <div id="fade"></div>
+   <div id="load"><p>Lighting the lanterns...</p><div><i></i></div></div>
   </div>
  </div>
 </main>
@@ -686,7 +688,7 @@ const MAPS={
   '###################'
  ],
   exits:{'<':{look:'down',to:'tower',at:'>',step:1}}},
- // Rooms are one painted picture (art/NAME.png, 1536x1024 before shrinking). The letters say what each square is: "." is floor,
+ // Rooms are one painted picture (art/NAME.webp, 1536x1024 before shrinking). The letters say what each square is: "." is floor,
  // "$" is the counter, and any other letter is something solid you can look at ("looks").
  // "front" lists things that hide you when you stand behind them: [where it touches the floor, x,y, x,y, ...], measured on the big picture.
  haveninn:{name:'The Warm Mug',room:'in-haveninn',edge:'#',ground:'.',song:'hush',thaw:'haven',rows:[
@@ -1221,16 +1223,29 @@ function sprite(w,h,draw,outline='#1a1020'){
 
 // Picture files in the art folder replace the built-in drawings. They have 3 pixels per game pixel.
 const ART={};
-function loadArt(){const pic=(n,then)=>{const i=new Image();i.onload=()=>then(i);i.src='art/'+n+'.png'};
+// Pictures come in three groups: the title screen first, then the game, then chapter three. A few at a time, so a phone can keep up.
+const LATE=new Set('bandit boulderback buzzbeak cactus canyon cinder damtop damwall drybush egg-hatch egg ezra hank in-sandgear in-sandinn in-sandstore item-basket item-crank item-cup item-egg-hatch item-egg item-flower item-lantern item-oil item-pup jars juno lamppost marigold pal-cinder pal-shimmy pilar pipe pup-back pup-front pup-hat pup-side rattler redcliff redrock reed roundcactus sad-cinder sand-gear-open sand-gear sand-inn-open sand-inn sand-store-open sand-store snips tobi twirl valve-off valve-on watergate-open watergate waterworks well-dry well-full works'.split(' '));
+const FIRST=new Set(['logo','valley-night','moth',...['knight','lamplighter','healer','ranger'].flatMap(j=>['front','back','side','battle'].map(v=>j+'-'+v))]);
+const waiting=[[],[],[]],asked=[0,0,0],here=[0,0,0],kept=[];let busyPics=0;
+function pull(n,then){const g=FIRST.has(n)?0:LATE.has(n)||/^face-(sad-|pal-)?(cinder|ezra|hank|juno|marigold|pilar|reed|shimmy|tobi)/.test(n)?2:1;asked[g]++;waiting[g].push({n,then,g,tries:0})}
+function nextPics(){while(busyPics<8){const p=waiting.find(l=>l.length)?.shift();if(!p)break;busyPics++;const i=new Image(),over=()=>{busyPics--;nextPics()};
+  i.onload=()=>{kept.push(i);try{p.then?.(i)}finally{here[p.g]++;over()}};
+  i.onerror=()=>{if(p.tries++<3){setTimeout(()=>{waiting[p.g].unshift(p);nextPics()},600*p.tries)}else here[p.g]++;over()};i.src=`art/${p.n}.webp`}
+ if(!busyPics&&here.every((h,g)=>h===asked[g]))keepCopy()}
+// Shows the loading screen until a group of pictures (and the ones before it) is ready
+const sum=(l,g)=>l.slice(0,g+1).reduce((a,b)=>a+b,0);
+function lit(g){return new Promise(res=>{const from=sum(here,g),el=$('load'),go=()=>{const h=sum(here,g),a=sum(asked,g);if(h>=a){el.hidden=true;return res()}el.hidden=false;el.querySelector('i').style.width=Math.max(4,(h-from)/(a-from)*100)+'%';setTimeout(go,60)};go()})}
+const groupFor=g=>g.flags.ch2won||g.flags.ch3?2:1;
+function loadArt(){const pic=pull;pull('logo');
  for(const k of['gloop','bat','shroom','bones','pebblor','swipes','goat','prickle','fuzzle','mumbles','clack','rattler','bandit','snips','twirl','buzzbeak','boulderback','cinder','hush','moth'])pic(k,i=>{i.uw=i.naturalWidth/3;i.uh=i.naturalHeight/3;FOES[k]=i});
  for(const k of['ko-knight','ko-lamplighter','ko-healer','ko-ranger','ko-star','lamb-front','lamb-side','lamb-run','lamb-back','valley-night','valley-morning','cave','den','fx-slash','fx-boom','fx-ice','fx-bolt','lamb','sand-inn','sand-store','sand-gear','sand-inn-open','sand-store-open','sand-gear-open','well-dry','well-full','redcliff','cactus','roundcactus','redrock','drybush','jars','pal-moth','pal-hush','pal-cinder','sad-cinder','egg','egg-hatch','pup-hat','pup-front','pup-side','pup-back','item-flower','item-charm18','item-lantern','pal-shimmy','snow-haveninn','snow-store','snow-bakery','snow-bakery2','snowpine','baretree','icepeak','ice-door','snowtown','roost','snowrock','icecrystal','bell','snowpass','canyon','works','damtop','valve-off','valve-on','watergate','watergate-open','waterworks','pipe','damwall','lamppost','glass','choir','roosttop','in-inn','in-items','in-gear','in-haveninn','in-store','in-sandinn','in-sandstore','in-sandgear','in-bakery','in-bakery2','penguin','item-mitten','fx-light','fx-heal','fx-puff','fx-hit','woods-night','woods-morning','sign','gate','stairs-up','stairs-down','pine','boulder','crystal','fence','bridge','lantern-off','lantern-on','tree','mountain','cave-door','village','chest','chest-open','spring','shop-inn','shop-items','shop-gear'])pic(k,i=>ART[k]=i)}
 // Hero pictures: four per job. The walking steps are made from the standing pictures.
 const HERO_ART=['knight','lamplighter','healer','ranger'], HEROES=new Map();
 function loadHeroes(){
- for(const f of Object.keys(VOICE))for(const t of['','-talk'])new Image().src=`art/face-${f}${t}.png`;
- for(const n of['hops','fish','soup','key','penny','ribbon','bell','flame','juice','tea','feather','coins','note-bell','note-snow','note-moon','hallkey','mitten','bread','penguin','letter','pin','quilt','basket','cup','flower','oil','crank','lantern','egg','egg-hatch','pup'])new Image().src=`art/item-${n}.png`;
- for(const m of Object.values(MAPS))for(const p of Object.values(m.people||{}))if(p.art){const i=new Image();i.onload=()=>{const c=p.route?steps(i,0,HEM[p.art]):[i,i,i,i,i];HEROES.set(p.look,{down:c,up:c,side:c})};i.src=`art/${p.art}.png`}
- for(const job of HERO_ART){const got={};for(const n of['front','back','side','battle']){const i=new Image();i.onload=()=>{got[n]=i;if(Object.keys(got).length===4)HEROES.set(JOBS[job].look,{down:steps(got.front,0,HEM[job+'-front']),up:steps(got.back,0,HEM[job+'-back']),side:steps(got.side,1,HEM[job+'-side']),battle:got.battle})};i.src=`art/${job}-${n}.png`}}}
+ for(const f of Object.keys(VOICE))for(const t of['','-talk'])pull(`face-${f}${t}`);
+ for(const n of['hops','fish','soup','key','penny','ribbon','bell','flame','juice','tea','feather','coins','note-bell','note-snow','note-moon','hallkey','mitten','bread','penguin','letter','pin','quilt','basket','cup','flower','oil','crank','lantern','egg','egg-hatch','pup'])pull('item-'+n);
+ for(const m of Object.values(MAPS))for(const p of Object.values(m.people||{}))if(p.art)pull(p.art,i=>{const c=p.route?steps(i,0,HEM[p.art]):[i,i,i,i,i];HEROES.set(p.look,{down:c,up:c,side:c})});
+ for(const job of HERO_ART){const got={};for(const n of['front','back','side','battle'])pull(`${job}-${n}`,i=>{got[n]=i;if(Object.keys(got).length===4)HEROES.set(JOBS[job].look,{down:steps(got.front,0,HEM[job+'-front']),up:steps(got.back,0,HEM[job+'-back']),side:steps(got.side,1,HEM[job+'-side']),battle:got.battle})})}}
 // Walking. Frames: 0 standing, then the four steps of a walk in STRIDE order: step, pass, step, pass.
 // The legs are drawn first and the body goes on top, so a leg always swings from under the clothes. HEM = the row where the clothes end, and the column between the two legs.
 const HEM={'knight-front':[70,20],'knight-back':[69,19],'knight-side':[69],'lamplighter-front':[71,22],'lamplighter-back':[71,19],'lamplighter-side':[71],'healer-front':[71,22],'healer-back':[73,20],'healer-side':[71],'ranger-front':[69,19],'ranger-back':[69,18],'ranger-side':[69],'bix':[79,20],'bo':[76,26],'bram':[74,23],'dot':[77,30],'hank':[85,34],'juniper':[68,23],'juno':[74,27],'maeve':[78,24],'moss':[80,24],'pilar':[83,22],'poppy':[59,26],'tobi':[55,16],'tuck':[70,24],'tumble':[66,29]};
@@ -1437,7 +1452,7 @@ const LOOKS={village:'village',cavemouth:'cave-door',up:'stairs-up',down:'stairs
 // The picture plus everything worth finding: places, treasure, people and the heroes themselves
 const outside=()=>{const m=map();if(!m.room)return[G.map,G.x,G.y];const e=m.exits.v,[x,y]=find(MAPS[e.to],e.at);return[e.to,x,y+1]};
 function mapPage(key,box){const[hereMap,hereX,hereY]=outside();const m=MAPS[key],w=m.rows[0].length*T+PAD*2,h=m.rows.length*T+PAD*2,cw=Math.ceil(m.rows[0].length/CELL),seen=new Set(G.seen?.[key]||[]),paper=document.createElement('div');paper.className='paper';paper.style.setProperty('--r',w/h);const br=boxOf(box);paper.append(mapPicture(key,Math.max(300,Math.min(br.width,br.height*w/h))*Math.min(3,devicePixelRatio||1)));
- const pin=(x,y,cls,src,label)=>{const e=document.createElement('span');e.className='pin '+cls;e.style.left=(x*T+8+PAD)/w*100+'%';e.style.top=(y*T+8+PAD)/h*100+'%';if(src){const i=new Image();i.alt='';i.src=`art/${src}.png`;e.append(i)}if(label){const b=document.createElement('b');b.textContent=label;e.append(b)}paper.append(e)};
+ const pin=(x,y,cls,src,label)=>{const e=document.createElement('span');e.className='pin '+cls;e.style.left=(x*T+8+PAD)/w*100+'%';e.style.top=(y*T+8+PAD)/h*100+'%';if(src){const i=new Image();i.alt='';i.src=`art/${src}.webp`;e.append(i)}if(label){const b=document.createElement('b');b.textContent=label;e.append(b)}paper.append(e)};
  const to=quest()[1],ch=quest()[2],hint=to&&(G.easy||!G.flags['met:E'])?(key===to?ch:key===G.map?doorTo(to):null):null;
  m.rows.forEach((r,y)=>[...r].forEach((c,x)=>{if(!seen.has((y/CELL|0)*cw+(x/CELL|0)))return;const e=m.exits[c],pr=who(m,c);
   if(e&&!(e.need&&shut(e)))pin(x,y,'door',LOOKS[e.look],e.to?G.flags['been:'+e.to]?MAPS[e.to].name:'?':'?');
@@ -1643,14 +1658,14 @@ async function fullScreen(){const was=isFull()||fullAsked,done=new Promise(r=>{d
 function choose(el,items,{cancel=true,start=0,cols=1,onMove}={}){return new Promise(res=>{
  el.hidden=false;const box=document.createElement('div');box.className=cols===3?'tiles':'list'+(cols===2?' c2':'');el.append(box);
  let i=Math.min(start,items.length-1);
- const bs=items.map((it,n)=>{const b=document.createElement('button');b.tabIndex=-1;if(it.pic){const i=new Image();i.alt='';i.src=`art/item-${it.pic}.png`;b.append(i)}else if(it.icon){const i=ICON[it.icon],c=canv(16,16);c.getContext('2d').drawImage(i,0,0);b.append(c)}const s=document.createElement('span');s.textContent=it.t;if(it.sub){const d=document.createElement('small');d.textContent=it.sub;s.append(d)}b.append(s);if(it.r!=null){const e=document.createElement('em');e.textContent=it.r;if(it.rc)e.className=it.rc;if(it.say)e.setAttribute('aria-label',it.say);b.append(e)}if(it.off)b.classList.add('off');
+ const bs=items.map((it,n)=>{const b=document.createElement('button');b.tabIndex=-1;if(it.pic){const i=new Image();i.alt='';i.src=`art/item-${it.pic}.webp`;b.append(i)}else if(it.icon){const i=ICON[it.icon],c=canv(16,16);c.getContext('2d').drawImage(i,0,0);b.append(c)}const s=document.createElement('span');s.textContent=it.t;if(it.sub){const d=document.createElement('small');d.textContent=it.sub;s.append(d)}b.append(s);if(it.r!=null){const e=document.createElement('em');e.textContent=it.r;if(it.rc)e.className=it.rc;if(it.say)e.setAttribute('aria-label',it.say);b.append(e)}if(it.off)b.classList.add('off');
   b.onclick=()=>{audioOn();i=n;show();done(n)};b.onpointerenter=e=>{if(e.pointerType==='mouse'&&i!==n){i=n;show()}};box.append(b);return b});
  const show=()=>{bs.forEach((b,n)=>b.classList.toggle('on',n===i));bs[i]?.scrollIntoView({block:'nearest'});onMove?.(i)};
  const end=v=>{stack.splice(stack.indexOf(h),1);box.remove();res(v)};
  const done=n=>{if(stack[stack.length-1]!==h)return;if(items[n].off){sfx('move');return}sfx('ok');end(n)};
  const h=k=>{if(k==='a')done(i);else if(k==='b'){if(cancel){sfx('move');end(-1)}}else{const d={up:-cols,down:cols,left:-1,right:1}[k];if(cols===1&&(k==='left'||k==='right'))return;const n=items.length;i=cols===3&&(k==='up'||k==='down')?(i<3?Math.min(i+3,n-1):i-3):(i+d+n)%n;sfx('move');show()}};
  h.pick=done;h.esc=cancel;stack.push(h);show()})}
-const setFace=who=>{const f=faceOf(who);$('say').querySelectorAll('img').forEach((im,i)=>{im.hidden=!f;if(f)im.src=`art/face-${f}${i?'-talk':''}.png`})};
+const setFace=who=>{const f=faceOf(who);$('say').querySelectorAll('img').forEach((im,i)=>{im.hidden=!f;if(f)im.src=`art/face-${f}${i?'-talk':''}.webp`})};
 // While words appear, the mouth opens and closes and each person has their own little voice (notes per second, pitch).
 const VOICE={shimmy:420,'sad-cinder':112,cinder:90,'pal-cinder':130,hank:100,pilar:350,juno:440,ezra:140,tobi:540,marigold:315,reed:185,'pal-moth':105,'pal-hush':120,maeve:310,tuck:400,hush:120,juniper:460,alder:170,bo:130,bix:260,bram:150,poppy:520,fenn:230,nell:330,moss:290,tumble:380,dot:210,moth:105,knight:300,lamplighter:350,healer:330,ranger:370};
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;let lips=0;
@@ -1661,7 +1676,7 @@ function say(who,text){return new Promise(res=>{const el=$('say'),p=el.querySele
  const h=k=>{if(k!=='a'&&k!=='b')return;hush();if(n<text.length){n=text.length;p.textContent=text;clearInterval(iv);return}clearInterval(iv);stack.splice(stack.indexOf(h),1);el.hidden=true;el.onclick=null;res()};
  el.onclick=()=>{audioOn();if(stack[stack.length-1]===h)h('a')};stack.push(h)})}
 // Shows a picture big in the middle of the screen while the words appear
-async function found(pic,text,sound='chest'){const im=$('prize').querySelector('img');im.src=`art/item-${pic}.png`;$('prize').hidden=true;await Promise.race([im.decode().catch(()=>{}),wait(500)]);$('prize').offsetWidth;$('prize').hidden=false;sfx(sound);await say('',text);$('prize').hidden=true}
+async function found(pic,text,sound='chest'){const im=$('prize').querySelector('img');im.src=`art/item-${pic}.webp`;$('prize').hidden=true;await Promise.race([im.decode().catch(()=>{}),wait(500)]);$('prize').offsetWidth;$('prize').hidden=false;sfx(sound);await say('',text);$('prize').hidden=true}
 async function ask(who,text,items,opts){const el=$('say');el.hidden=false;setFace(who);if(who!==ask.last)babble(who,900);ask.last=who;el.onclick=null;el.querySelector('h4').textContent=who;el.querySelector('h4').hidden=!who;el.querySelector('p').textContent=text;let first=true;const n=await choose($('pick'),items,{...opts,onMove:i=>{if(!first||opts?.start||opts?.now)opts?.onMove?.(i);first=false}});$('pick').hidden=true;el.hidden=true;return n}
 async function run(f){if(busy)return;busy=true;try{await f()}finally{busy=false}}
 const fade=async on=>{$('fade').classList.toggle('on',on);await wait(240)};
@@ -1715,7 +1730,7 @@ async function gearMenu(s){let hi=0;for(;;){s.replaceChildren();hi=await choose(
 async function openMenu(){
  sfx('ok');$('menu').hidden=false;let at=0;
  for(;;){heroList();$('minfo').textContent=G.gold+' gold';const n=await choose($('mlist'),[{t:'Items'},{t:'Gifts'},{t:'Heroes'},{t:'Gear',r:G.party.some(h=>['wpn','arm','chm'].some(k=>upgrade(h,k)))?'new!':null},{t:'Quests'},{t:'Save'},{t:'Easy mode',r:G.easy?'on':'off'},{t:'Sound',r:mute?'off':'on'},...(canFull()?[{t:'Full screen',r:isFull()?'on':'off'}]:[]),{t:'Close'}],{start:at});if(n<0||n===(canFull()?9:8))break;at=n;if(n===7){toggleSound();continue}if(n===8){$('minfo').textContent='One moment...';if(!await fullScreen()){$('minfo').textContent='Press the Esc key to leave full screen.';await wait(2600)}continue}
-  if(n===4){const el=$('mside'),row=(h,t,c,pic)=>{const d=document.createElement('div');d.className='q '+c+(pic?' pic':'');if(pic){const i=new Image();i.alt='';i.src=`art/item-${pic}.png`;d.append(i)}const b=document.createElement('b'),m=document.createElement('small');b.textContent=h;m.textContent=t;d.append(b,m);return d};const mine=Object.keys(SIDE).filter(k=>Q(k));el.replaceChildren(...(G.flags.won?[...(G.flags.ch3won?[row('The Thirsty River','You brought back the water!','fin')]:G.flags.ch2won?[row('The Thirsty River',quest()[0],'main')]:[]),G.flags.ch2won?row('The Quiet Snow','You brought back the songs!','fin'):row('The Quiet Snow',quest()[0],'main'),row('The Great Lantern','You brought back the light!','fin')]:[row('The Great Lantern',quest()[0],'main')]),...mine.map(k=>row(SIDE[k].name,Q(k)===3?SIDE[k].reward:SIDE[k].goal[Q(k)-1],Q(k)===3?'fin':'',Q(k)===3&&SIDE[k].pic)));if(mine.length<(G.flags.ch3?11:G.flags.ch2?8:4))el.append(row('More to do','Look for a gold ! over people in town who need help.','more'));await new Promise(r=>{const h=k=>{if(k==='a'||k==='b'){stack.pop();el.onclick=null;r()}};stack.push(h);el.onclick=()=>h('a')});continue}
+  if(n===4){const el=$('mside'),row=(h,t,c,pic)=>{const d=document.createElement('div');d.className='q '+c+(pic?' pic':'');if(pic){const i=new Image();i.alt='';i.src=`art/item-${pic}.webp`;d.append(i)}const b=document.createElement('b'),m=document.createElement('small');b.textContent=h;m.textContent=t;d.append(b,m);return d};const mine=Object.keys(SIDE).filter(k=>Q(k));el.replaceChildren(...(G.flags.won?[...(G.flags.ch3won?[row('The Thirsty River','You brought back the water!','fin')]:G.flags.ch2won?[row('The Thirsty River',quest()[0],'main')]:[]),G.flags.ch2won?row('The Quiet Snow','You brought back the songs!','fin'):row('The Quiet Snow',quest()[0],'main'),row('The Great Lantern','You brought back the light!','fin')]:[row('The Great Lantern',quest()[0],'main')]),...mine.map(k=>row(SIDE[k].name,Q(k)===3?SIDE[k].reward:SIDE[k].goal[Q(k)-1],Q(k)===3?'fin':'',Q(k)===3&&SIDE[k].pic)));if(mine.length<(G.flags.ch3?11:G.flags.ch2?8:4))el.append(row('More to do','Look for a gold ! over people in town who need help.','more'));await new Promise(r=>{const h=k=>{if(k==='a'||k==='b'){stack.pop();el.onclick=null;r()}};stack.push(h);el.onclick=()=>h('a')});continue}
   if(n===6){G.easy=!G.easy;save();continue}
   if(n===5){const ok=save();$('minfo').textContent=ok?'Saved!':'This browser would not save.';sfx('chest');await wait(900)}
   if(n===3){await gearMenu($('mside'));continue}
@@ -2097,7 +2112,7 @@ const foePlan=u=>u.charged?{k:'slam'}:u.tricks&&Math.random()<u.odds?{k:pickOne(
 function order(B,plans){const l=[];B.party.forEach((h,i)=>plans[i]&&l.push([h,plans[i]]));B.foes.forEach(f=>{for(let i=0;i<(f.turns||1);i++)l.push([f,null])});return l.map(x=>[...x,S(x[0],'spd')*rnd(.7,1.3)]).sort((a,b)=>b[2]-a[2])}
 function reward(foes){const xp=foes.reduce((s,f)=>s+f.xp,0),gold=foes.reduce((s,f)=>s+f.gold,0),ups=[],back=foes.reduce((s,f)=>s+(f.loot||0),0);G.gold+=gold+back;for(const h of alive(G.party)){h.xp+=xp;while(h.xp>=need(h.lv)&&h.lv<20){h.xp-=need(h.lv);const old=known(h);h.lv++;h.hp=stat(h,'hp');h.mp=stat(h,'mp');ups.push([h,known(h).filter(k=>!old.includes(k))])}}return{xp,gold,ups,back}}
 
-function stats(on=-1){$('stat').innerHTML=G.party.map((h,i)=>`<div class="st${i===on?' on':''}${seen(h)<=0?' ko':''}"><img alt="" src="art/face-${h.job}.png"><span>${esc(h.name)} <small>Lv ${h.lv}</small>${seen(h)<=0?' (KO)':h.asleep?' (Zzz)':''}</span><label class="hp">HP</label><div class="bar"><i style="width:${seen(h)/stat(h,'hp')*100}%;${seen(h)<stat(h,'hp')*.3?'background:#f0703c':''}"></i></div><u>${seen(h)}/${stat(h,'hp')}</u><label class="sp">SP</label><div class="bar"><i style="width:${h.mp/stat(h,'mp')*100}%"></i></div><u>${h.mp}/${stat(h,'mp')}</u></div>`).join('')}
+function stats(on=-1){$('stat').innerHTML=G.party.map((h,i)=>`<div class="st${i===on?' on':''}${seen(h)<=0?' ko':''}"><img alt="" src="art/face-${h.job}.webp"><span>${esc(h.name)} <small>Lv ${h.lv}</small>${seen(h)<=0?' (KO)':h.asleep?' (Zzz)':''}</span><label class="hp">HP</label><div class="bar"><i style="width:${seen(h)/stat(h,'hp')*100}%;${seen(h)<stat(h,'hp')*.3?'background:#f0703c':''}"></i></div><u>${seen(h)}/${stat(h,'hp')}</u><label class="sp">SP</label><div class="bar"><i style="width:${h.mp/stat(h,'mp')*100}%"></i></div><u>${h.mp}/${stat(h,'mp')}</u></div>`).join('')}
 const spot=u=>{const t=wide();if(isHero(u)){const i=G.party.indexOf(u);return[186+(W*.76-186)*t+(W-240)*(1-t)*.5+(i-1)*25*(1+.45*t),standY(100+i*16.5)-14|0]}
  const at=x=>75+(W*.26-75)*t+(x-75)*(1+.5*t),n=bt.foes.length;if(u.boss)return[at(72),floor()-67|0];const[x,f]=n===1?[70,120]:n===2?[[44,110],[96,126]][u.i]:[[30,106],[76,118],[120,133]][u.i];return[at(x)|0,standY(f)-16|0]};
 const team=()=>{const[x,y]=spot(G.party[1]);return[x,y-4]};
@@ -2174,7 +2189,7 @@ const FXDRAW={
  zzz(e,q){for(let i=0;i<3;i++){const p=q*1.4-i*.2;if(p<0||p>1)continue;const z=3+i,x=e.x+4+p*8+i*3,y=e.y+6-p*18;cx.fillStyle='#e8d8ff';cx.fillRect(Math.round(x),Math.round(y),z,1);for(let k=0;k<z;k++)cx.fillRect(Math.round(x+z-1-k),Math.round(y+k),1,1);cx.fillRect(Math.round(x),Math.round(y+z-1),z,1)}},
  charge(e,q){for(let i=0;i<12;i++){const a=i*.52+q*3,m=24*(1-q)+3;dot(e.x+Math.cos(a)*m,e.y+Math.sin(a)*m*.9,3,i%3?e.c:'#fff')}}};
 const plus=(x,y,z,c)=>{dot(x,y,z*3,c,z);dot(x,y,z,c,z*3)};
-// Picture effects: art/fx-NAME.png holds 4 square frames in a row. Without the picture, the built-in version above is used.
+// Picture effects: art/fx-NAME.webp holds 4 square frames in a row. Without the picture, the built-in version above is used.
 function strip(n,q,x,y,size=1,flip,turn=0){const im=ART['fx-'+n];if(!im)return false;if(q<0||q>=1)return true;const f=im.naturalHeight,w=f/3*size;cx.save();cx.translate(Math.round(x),Math.round(y));cx.rotate(turn);if(flip)cx.scale(-1,1);cx.drawImage(im,(q*4|0)*f,0,f,f,-w/2,-w/2,w,w);cx.restore();return true}
 const coded={...FXDRAW};
 FXDRAW.slash=(e,q)=>strip('slash',q,e.x,e.y,e.r/30,true)||coded.slash(e,q);
@@ -2190,7 +2205,7 @@ function drawFx(){bt.fxs=bt.fxs.filter(e=>tick-e.t<e.d);for(const e of bt.fxs){c
 // The results card after a win: the only thing on screen besides the heroes
 function victory(r){return new Promise(res=>{const el=$('victory');el.replaceChildren();const add=(tag,text,cls,to=el)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;to.append(e);return e};
  add('h2','You won!');add('p',`+${r.xp} experience   +${r.gold} gold`,'loot');if(r.back)add('p',`You got your ${r.back} stolen gold back, too!`);
- const row=add('div','','row');for(const h of G.party){const up=r.ups.filter(u=>u[0]===h),c=add('div','','who'+(up.length?' up':''),row),i=new Image();i.alt='';i.src=`art/face-${h.job}.png`;c.append(i);add('b',h.name,'',c);add('span',h.hp>0?'Level '+h.lv:'Knocked out',0,c);const bar=add('div','','bar',c),f=add('i','',0,bar);f.style.width='0';setTimeout(()=>f.style.width=Math.min(100,h.xp/need(h.lv)*100)+'%',250);
+ const row=add('div','','row');for(const h of G.party){const up=r.ups.filter(u=>u[0]===h),c=add('div','','who'+(up.length?' up':''),row),i=new Image();i.alt='';i.src=`art/face-${h.job}.webp`;c.append(i);add('b',h.name,'',c);add('span',h.hp>0?'Level '+h.lv:'Knocked out',0,c);const bar=add('div','','bar',c),f=add('i','',0,bar);f.style.width='0';setTimeout(()=>f.style.width=Math.min(100,h.xp/need(h.lv)*100)+'%',250);
   if(up.length)add('em','LEVEL UP!',0,c);for(const k of up.flatMap(u=>u[1]))add('small','New gift: '+SPELLS[k].name,0,c)}
  add('p','Tap to go on','next');el.hidden=false;const ding=r.ups.length&&setTimeout(()=>sfx('level'),mute?450:3900);
  const t0=tick,h=k=>{if(k!=='a'&&k!=='b'||tick-t0<350&&!quick)return;clearTimeout(ding);stack.splice(stack.indexOf(h),1);el.hidden=true;el.onclick=null;res()};stack.push(h);el.onclick=()=>{audioOn();h('a')}})}
@@ -2242,7 +2257,7 @@ const drawFighterRight=(look,x,y,left)=>{if(left)return drawFighter(look,0,x,y);
 let last=0;function frame(t){requestAnimationFrame(frame);tick=t;const dt=Math.min(50,t-last);last=t;update(dt);helpers();if(scene==='map')drawMap();else if(scene==='battle'&&bt)drawBattle();else drawTitle()}
 const PREVIEW=!!window.claude||/claude/.test(location.hostname)||location.hash==='#preview';   // the private test copy, never the kids' link
 function tryThree(){G={party:draft.map(d=>{const h=newHero(d[0],d[1]);h.lv=12;h.wpn=3;h.arm=3;return h}),gold:700,items:{potion:6,ether:3,feather:3},flags:{won:1,ch2:1,ch2won:1,songs:3,'met:E':1,'met:A':1,'met:X':1,'been:town':1,'been:world':1,'been:pass':1,'been:haven':1,'been:cave1':1,'song:snow':1,'song:bell':1,'song:moon':1,'told:snow':1,'told:bell':1},v:2,map:'haven',x:12,y:12,dir:'left',steps:20};healFull();begin();run(letter)}
-async function title(){scene='title';play('title');$('title').hidden=false;const s=load();const n=await choose($('tmenu'),[...(s?[{t:'Continue',r:'Lv '+s.party[0].lv}]:[]),{t:'New game'},...(PREVIEW?[{t:'Try chapter three'}]:[])],{cancel:false});if(PREVIEW&&n===(s?2:1)){$('title').hidden=true;return tryThree()}if(touch&&canFull()&&!isFull()&&innerWidth<1100)fullScreen();$('title').hidden=true;if(s&&n===0){G=s;begin()}else make(!!s)}
+async function title(){scene='title';play('title');$('title').hidden=false;const s=load();const n=await choose($('tmenu'),[...(s?[{t:'Continue',r:'Lv '+s.party[0].lv}]:[]),{t:'New game'},...(PREVIEW?[{t:'Try chapter three'}]:[])],{cancel:false});if(PREVIEW&&n===(s?2:1)){$('title').hidden=true;await lit(2);return tryThree()}if(touch&&canFull()&&!isFull()&&innerWidth<1100)fullScreen();$('title').hidden=true;if(s&&n===0){await lit(groupFor(s));G=s;begin()}else make(!!s)}
 function begin(){scene='map';busy=false;arrive();if(Object.keys(G.flags).some(k=>k.startsWith('chest:')))setTimeout(()=>{if(scene==='map'&&!stack.length)run(owed)},700)}
 const draft=[['Rowan','knight'],['Wren','lamplighter'],['Pip','healer']];
 function make(had){$('make').hidden=false;const js=Object.keys(JOBS),redraw=[];
@@ -2250,11 +2265,11 @@ function make(had){$('make').hidden=false;const js=Object.keys(JOBS),redraw=[];
   const inp=el.querySelector('input'),b=el.querySelector('button');inp.value=d[0];inp.oninput=()=>d[0]=inp.value;
   const show=()=>{b.textContent=JOBS[d[1]].name+' ⟳';b.setAttribute('aria-label','Job: '+JOBS[d[1]].name+'. Change job');el.querySelector('small').textContent=JOBS[d[1]].about;el.querySelector('canvas').replaceWith(face(d[1]))};b.onclick=()=>{audioOn();sfx('move');const old=d[1];d[1]=js[(js.indexOf(old)+1)%js.length];const other=draft.findIndex((o,n)=>n!==i&&o[1]===d[1]);if(other>=0){draft[other][1]=old;redraw[other]()}show()};redraw[i]=show;show();return el}));
  $('go').textContent=had?'Begin (replaces your saved game)':'Begin the adventure';
- $('go').onclick=()=>{audioOn();sfx('ok');document.activeElement?.blur();$('make').hidden=true;G={party:draft.map((d,i)=>newHero(d[0].trim()||['Rowan','Wren','Pip'][i],d[1])),gold:40,items:{potion:2,ether:0,feather:1},flags:{},v:2,map:'town',x:16,y:19,dir:'up',steps:16};begin();save();run(()=>say('','Night has fallen on Lanternbrook, and morning never came.\nTap where you want to walk, or use the arrows. Find Elder Bram. Follow the gold arrow!'))}}
-const start=d=>{loadArt();loadHeroes();loadGround();requestAnimationFrame(frame);if(d&&d.G){store.set(KEY,JSON.stringify(d.G));G=load();if(G)begin();else title()}else title()};
+ $('go').onclick=async()=>{audioOn();sfx('ok');document.activeElement?.blur();$('make').hidden=true;await lit(1);G={party:draft.map((d,i)=>newHero(d[0].trim()||['Rowan','Wren','Pip'][i],d[1])),gold:40,items:{potion:2,ether:0,feather:1},flags:{},v:2,map:'town',x:16,y:19,dir:'up',steps:16};begin();save();run(()=>say('','Night has fallen on Lanternbrook, and morning never came.\nTap where you want to walk, or use the arrows. Find Elder Bram. Follow the gold arrow!'))}}
+const start=async d=>{loadArt();loadHeroes();loadGround();nextPics();requestAnimationFrame(frame);await lit(d&&d.G?2:0);if(d&&d.G){store.set(KEY,JSON.stringify(d.G));G=load();if(G)begin();else title()}else title()};
 window.claude?.hot?.snapshot?.(()=>G?{G}:{});
 if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data);
-// Keeps a copy of the game on the device, so it opens without the internet (see sw.js)
-if('serviceWorker'in navigator&&!window.claude&&/^http/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+// Keeps a copy of the game on the device, so it opens without the internet (see sw.js). Only after the pictures are in, so the two don't compete.
+function keepCopy(){if('serviceWorker'in navigator&&!window.claude&&/^http/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{})}
 </script>
 </body></html>
