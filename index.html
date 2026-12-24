@@ -1628,7 +1628,7 @@ function loadHeroes(){
  for(const j in POSES)for(const n in POSES[j])pull(j+'-'+n,i=>ART[j+'-'+n]=i);
  for(const job of HERO_ART){const got={};for(const n of['front','back','side','battle'])pull(`${job}-${n}`,i=>{got[n]=i;if(Object.keys(got).length===4){HEROES.set(JOBS[job].look,{down:steps(got.front,0,HEM[job+'-front']),up:steps(got.back,0,HEM[job+'-back']),side:steps(got.side,1,HEM[job+'-side']),battle:got.battle});realSteps(job)}});if(WALKS.has(job))pull(job+'-walk',i=>{ART[job+'-walk']=i;realSteps(job)})}}
 // Heroes with a walking sheet use its drawn steps. Nine squares: down, side, up; each has a step, the middle, and the other step.
-const WALKS=new Set(['knight']);
+const WALKS=new Set(['lamplighter','knight']);
 function realSteps(job){const im=ART[job+'-walk'],h=HEROES.get(JOBS[job].look);if(!im||!h)return;const cell=(r,c,up=0)=>{const k=canv(72,96);k.getContext('2d').drawImage(im,c*72,r*96,72,96,0,-up,72,96);return k};
  ['down','side','up'].forEach((d,r)=>{const a=cell(r,0),b=cell(r,2),m=cell(r,1,2);h[d]=[h[d][0],a,b,m,m]})}
 // Walking. Frames: 0 standing, then the four steps of a walk in STRIDE order: step, pass, step, pass.
