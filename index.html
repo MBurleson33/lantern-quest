@@ -1651,7 +1651,7 @@ function drawDizzy(job,x,foot){const im=ART['ko-'+job],st=ART['ko-star'];if(!im)
 // Battle poses. The number is where the left edge of each picture goes, so the body stays in one place. Heroes without poses use their one battle picture.
 const POSES={ranger:{windup:-12.1,swing:-17.5,guard:-12.4,ouch:-16.6,cheer:-11.9},healer:{windup:-14.7,swing:-28.1,guard:-17.2,ouch:-19.6,cheer:-15.8},knight:{windup:-10.7,swing:-26.4,guard:-15,ouch:-16,cheer:-12.1},lamplighter:{windup:-10.5,swing:-24.8,guard:-13.5,ouch:-15.8,cheer:-14.6}};
 // Boss poses: how far to nudge each picture so the body stays put. special is for tricks that hit everybody.
-const BOSS_POSES={moth:{special: [14.3, 6.2], attack: [-10.9, 1.4], ouch: [12.8, 4.5]}};
+const BOSS_POSES={hush:{special: [-8.9, -4.0], attack: [-32.2, -11.8], ouch: [6.8, 0.2]},moth:{special: [14.3, 6.2], attack: [-10.9, 1.4], ouch: [12.8, 4.5]}};
 function bossPose(f){const l=BOSS_POSES[f.kind];if(!l||seen(f)<=0)return'';const has=n=>l[n]&&ART[f.kind+'-'+n]?n:'';if(bt.flash===f&&tick-bt.flashT<430||f.dizzy)return has('ouch');if(bt.lunge?.u===f&&tick-bt.lunge.t<460)return has('attack');
  const d=bt.doing;if(d?.u===f)return d.k==='fight'?'':['slam','flurry','toss','fling'].includes(d.k)?has('attack'):has('special');return f.charged||f.zoom?has('special'):''}
 // Which pose a hero is in right now
