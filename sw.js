@@ -191,7 +191,7 @@ const FILES={
 "art/in-tockstore.webp": "5c76b8919197",
 "art/item-basket.webp": "f188a22534c4",
 "art/item-bell.webp": "a4c47db736e4",
-"art/item-bird.webp": "d80ddd63ecf2",
+"art/item-bird.webp": "c15da1a4a882",
 "art/item-box.webp": "2660c9f563b7",
 "art/item-bread.webp": "058dbef16af3",
 "art/item-cake.webp": "a6706ea6fcd7",
