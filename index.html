@@ -921,20 +921,20 @@ const MAPS={
   '##############qqqqq##############',
   '#########l___i_____i___l#########',
   '#########_______________#########',
-  '#########_O__#_____#____#########',
+  '#########_O_____________#########',
   '#########_______________#########',
   '#########______________c#########',
   '##############ppppp##############',
   '##############ppppp##############',
   '#l____l#######ppppp#######l____l#',
-  '#______####li_______il####______#',
+  '#______####_i_______i_####______#',
   '#______####___________####______#',
   '#__7___####___________####___6__#',
   '#______PPPP_____5_____QQQQ______#',
   '#______PPPP___________QQQQ______#',
-  '#______####___________####______#',
-  '#_b____####__4________####____a_#',
-  '#i_____####___________####_____i#',
+  '#__b___####___________####___a__#',
+  '#______####__4________####______#',
+  '#i_____####l_________l####_____i#',
   '###############___###############',
   '###############___###############',
   '###############_<_###############',
@@ -2625,7 +2625,7 @@ function drawMap(){const m=map();if(m.room&&!painting)return drawRoom(m);let px=
  const town=m.shops&&ART['shop-inn']&&ART['shop-items']&&ART['shop-gear'];
  if(bare)drawGround(ox,oy);
  for(let y=Math.floor(oy/T);y<=(oy+H)/T+5;y++)for(let x=Math.floor(ox/T)-3;x<=(ox+W)/T+1;x++){const c=at(m,x,y),X=x*T-ox,Y=y*T-oy,v=((x*7+y*13)%4+4)%4,d=(k,n=v)=>{if(!(bare&&'.:~_#t'.includes(k)))cx.drawImage(tile(k,n),X,Y)};
-  const put=(n,drop=0,dx=0,front=0)=>{const im=ART[n];if(!im||!bare)return false;const w=im.naturalWidth/3,h=im.naturalHeight/3;const s=SWAY.has(n)&&m.rows[y+1]?.[x]!=='T'?lean(x,y):0;things.push([Y+drop*.01+front,s?()=>{cx.save();cx.transform(1,0,-s,1,Math.round(X+8-w/2+dx),Y+16+drop);cx.imageSmoothingEnabled=true;cx.drawImage(im,0,-h,w,h);cx.restore();cx.imageSmoothingEnabled=false}:()=>cx.drawImage(im,Math.round(X+8-w/2+dx),Y+16+drop-h,w,h)]);return true};
+  const put=(n,drop=0,dx=0,front=0,flip=0)=>{const im=ART[n];if(!im||!bare)return false;const w=im.naturalWidth/3,h=im.naturalHeight/3;const s=SWAY.has(n)&&m.rows[y+1]?.[x]!=='T'?lean(x,y):0;things.push([Y+drop*.01+front,s?()=>{cx.save();cx.transform(1,0,-s,1,Math.round(X+8-w/2+dx),Y+16+drop);cx.imageSmoothingEnabled=true;cx.drawImage(im,0,-h,w,h);cx.restore();cx.imageSmoothingEnabled=false}:flip?()=>{cx.save();cx.translate(Math.round(X+8-w/2+dx)+w,Y+16+drop-h);cx.scale(-1,1);cx.drawImage(im,0,0,w,h);cx.restore()}:()=>cx.drawImage(im,Math.round(X+8-w/2+dx),Y+16+drop-h,w,h)]);return true};
   if(bare&&!m.rows[y]?.[x])continue;
   if(c==='~'&&bare&&!painting&&!m.snow&&!dry(m)&&!m.dark)glint(X,Y,x,y);
   if(c==='T'&&put(treeAt(x,y),1,v%3-1)||c==='^'&&put(m.snow?'icepeak':m.sand?'redcliff':'mountain',1,v%3-1)||c==='w'&&(m.garden&&G.flags.ch3won&&x<11&&y>14&&y<22?(things.push([Y,()=>{const im=ART['item-flower'];if(im){cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';cx.drawImage(im,X-3,Y-7,22,22);cx.imageSmoothingEnabled=false}}]),true):put(m.sand?'drybush':m.fall?'rustbush':'baretree',1,v%3-1)))continue;
@@ -2639,7 +2639,8 @@ function drawMap(){const m=map();if(m.room&&!painting)return drawRoom(m);let px=
    if(c===','){for(let i=0;i<3;i++){const a=X+3+(v*5+i*5)%12,b=Y+3+(v*3+i*4)%11;cx.fillStyle=['#c8402a','#f0a030','#e06a28'][(v+i)%3];cx.fillRect(a,b,2,1.4);cx.fillRect(a+.6,b-.7,1,2.8)}continue}}
   if(m.works){if(POOLS[c]){if('PQ'.includes(c)&&POOLS[c](G.flags))cx.drawImage(tile('=',0),X,Y+(still?0:Math.round(Math.sin(tick/500+x)*.7)));continue}
    if('5678'.includes(c)){const on=c==='8'?G.flags['gate:dam']:G.flags['v'+'567'.indexOf(c)]||G.flags['v'+('567'.indexOf(c)+1)];const lit=c==='8'?on:G.flags['v'+('567'.indexOf(c)+1)];put(lit?'valve-on':'valve-off',2);lights.push([X+8,Y,lit?54:34]);continue}
-   if(c==='h'){put(G.flags.v3?'watergate-open':'watergate',1);lights.push([X+8,Y-4,40]);continue}if(c==='l'){put('lamppost',1);lights.push([X+18,Y-8,64]);continue}if(c==='i'){put('pipe',1);lights.push([X+8,Y,30]);continue}}
+   if(c==='h'){put(G.flags.v3?'watergate-open':'watergate',1);lights.push([X+8,Y-4,40]);continue}const mir=x>m.rows[0].length/2&&!(x>22&&'_'===at(m,x+1,y))||x<10&&at(m,x+1,y)==='#';          // things by a right-hand wall face into the room
+   if(c==='l'){put('lamppost',1,0,0,mir);lights.push([X+(mir?-2:18),Y-8,64]);continue}if(c==='i'){put('pipe',1,0,0,mir);lights.push([X+8,Y,30]);continue}}
   if(m.lake){if(c==='D'||c==='m'&&!G.flags.ch3won){put('damwall',1);continue}if(c==='m')continue;
    if(c==='N'){if(!G.flags.ch3won)things.push([Y,()=>{const im=ART[G.flags.hatching?'egg-hatch':'egg'];if(!im)return;const w=46,h=w*im.naturalHeight/im.naturalWidth,j=G.flags.hatching&&!still?Math.sin(tick/40)*1.2:0;cx.imageSmoothingEnabled=true;cx.drawImage(im,X+8-w/2+j,Y+16-h,w,h);cx.imageSmoothingEnabled=false}]);continue}
    if(c==='Q'){if(!G.flags.ch3won)things.push([Y+.5,()=>{if(sadCinder()&&ART['sad-cinder']){const im=ART['sad-cinder'],w=104,h=w*im.naturalHeight/im.naturalWidth;cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';cx.drawImage(im,X+8-w/2,Y+18-h+(still?0:Math.sin(tick/700)*.5),w,h);cx.imageSmoothingEnabled=false}else if(G.flags.cinder)drawPal('cinder',X+8,Y+17,84,Y+18+Math.sin(tick/600)*.6);else drawFoe('cinder',X-44,Y-64+Math.round(Math.sin(tick/420)),100)}]);continue}}
