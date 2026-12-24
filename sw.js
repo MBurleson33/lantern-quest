@@ -494,6 +494,7 @@ const FILES={
 "art/village.webp": "7099fa48c80c",
 "art/watergate-open.webp": "005859b89599",
 "art/watergate.webp": "2fab0e466f6e",
+"art/waterworks-shut.webp": "180f08349c6e",
 "art/waterworks.webp": "66ddeab4b741",
 "art/well-dry.webp": "184d41f31574",
 "art/well-full.webp": "aa037d3ccb59",
