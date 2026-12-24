@@ -1606,7 +1606,7 @@ const LATE=new Set('bandit boulderback buzzbeak cactus canyon cinder damtop damw
 const FIRST=new Set(['logo','valley-night','moth',...['knight','lamplighter','healer','ranger'].flatMap(j=>['front','back','side','battle'].map(v=>j+'-'+v))]);
 const LATER=new Set('amberwood basil birch cakes clara clocktop clocktower-off clocktower-on clockwork crates cuckoo dash ferris geardoor geardoor-open goldmaple gourdon gus hay hourglass hourglass-on in-tockgear in-tockinn in-tockstore leafpile mayor minnie mossrock nutso pal-dash peg peg-on redmaple rustbush sad-dash slowpour spiral strawly sundial ticktock tilly tock-gear tock-inn tock-store item-bird item-box item-gear item-goldgear item-oldletter item-cake item-rings item-windkey item-leaf'.split(' '));
 const waiting=[[],[],[],[]],asked=[0,0,0,0],here=[0,0,0,0],kept=[];let busyPics=0;
-function pull(n,then){const g=FIRST.has(n)?0:LATER.has(n)||/^face-(sad-|pal-)?(mayor|clara|gus|minnie|tilly|basil|ferris|dash|tick|snail)/.test(n)?3:LATE.has(n)||/^face-(sad-|pal-)?(cinder|ezra|hank|juno|marigold|pilar|reed|shimmy|tobi)|^(tobi|marigold)2/.test(n)?2:1;asked[g]++;waiting[g].push({n,then,g,tries:0})}
+function pull(n,then){const g=FIRST.has(n)?0:LATER.has(n)||/^dash-/.test(n)||/^face-(sad-|pal-)?(mayor|clara|gus|minnie|tilly|basil|ferris|dash|tick|snail)/.test(n)?3:LATE.has(n)||/^cinder-/.test(n)||/^face-(sad-|pal-)?(cinder|ezra|hank|juno|marigold|pilar|reed|shimmy|tobi)|^(tobi|marigold)2/.test(n)?2:1;asked[g]++;waiting[g].push({n,then,g,tries:0})}
 function nextPics(){while(busyPics<8){const p=waiting.find(l=>l.length)?.shift();if(!p)break;busyPics++;const i=new Image(),over=()=>{busyPics--;nextPics()};
   i.onload=()=>{kept.push(i);try{p.then?.(i)}finally{here[p.g]++;over()}};
   i.onerror=()=>{if(p.tries++<3){setTimeout(()=>{waiting[p.g].unshift(p);nextPics()},600*p.tries)}else here[p.g]++;over()};i.src=`art/${p.n}.webp`}
@@ -1625,6 +1625,7 @@ function loadHeroes(){
  for(const n of['hops','fish','soup','key','penny','ribbon','bell','flame','juice','tea','feather','coins','note-bell','note-snow','note-moon','hallkey','mitten','bread','penguin','letter','pin','quilt','basket','cup','flower','oil','crank','lantern','egg','egg-hatch','pup','bird','box','gear','goldgear','oldletter','cake','rings','windkey','leaf'])pull('item-'+n);
  for(const m of Object.values(MAPS))for(const p of Object.values(m.people||{}))if(p.art)pull(p.art,i=>{const c=p.route?steps(i,0,HEM[p.art]):[i,i,i,i,i];HEROES.set(p.look,{down:c,up:c,side:c})});
  for(const k in GAVE){const n=GAVE[k][1],base=Object.values(MAPS).flatMap(m=>Object.values(m.people||{})).find(p=>p.art===k);gaveLook[k]={...base.look};pull(n,i=>{const c=steps(i,0,HEM[n]);HEROES.set(gaveLook[k],{down:c,up:c,side:c})})}
+ for(const j in BOSS_POSES)for(const n in BOSS_POSES[j])pull(j+'-'+n,i=>ART[j+'-'+n]=i);
  for(const j in POSES)for(const n in POSES[j])pull(j+'-'+n,i=>ART[j+'-'+n]=i);
  for(const job of HERO_ART){const got={};for(const n of['front','back','side','battle'])pull(`${job}-${n}`,i=>{got[n]=i;if(Object.keys(got).length===4){HEROES.set(JOBS[job].look,{down:steps(got.front,0,HEM[job+'-front']),up:steps(got.back,0,HEM[job+'-back']),side:steps(got.side,1,HEM[job+'-side']),battle:got.battle});realSteps(job)}});if(WALKS.has(job))pull(job+'-walk',i=>{ART[job+'-walk']=i;realSteps(job)})}}
 // Heroes with a walking sheet use its drawn steps. Nine squares: down, side, up; each has a step, the middle, and the other step.
@@ -1649,6 +1650,10 @@ function drawDizzy(job,x,foot){const im=ART['ko-'+job],st=ART['ko-star'];if(!im)
  cx.fillStyle='rgba(0,0,0,.22)';cx.beginPath();cx.ellipse(x,foot,w*.46,3.2,0,0,7);cx.fill();star(false);cx.drawImage(im,X,Y,w,h);star(true);return true}
 // Battle poses. The number is where the left edge of each picture goes, so the body stays in one place. Heroes without poses use their one battle picture.
 const POSES={ranger:{windup:-12.1,swing:-17.5,guard:-12.4,ouch:-16.6,cheer:-11.9},healer:{windup:-14.7,swing:-28.1,guard:-17.2,ouch:-19.6,cheer:-15.8},knight:{windup:-10.7,swing:-26.4,guard:-15,ouch:-16,cheer:-12.1},lamplighter:{windup:-10.5,swing:-24.8,guard:-13.5,ouch:-15.8,cheer:-14.6}};
+// Boss poses: how far to nudge each picture so the body stays put. special is for tricks that hit everybody.
+const BOSS_POSES={moth:{special: [14.3, 6.2], attack: [-10.9, 1.4], ouch: [12.8, 4.5]}};
+function bossPose(f){const l=BOSS_POSES[f.kind];if(!l||seen(f)<=0)return'';const has=n=>l[n]&&ART[f.kind+'-'+n]?n:'';if(bt.flash===f&&tick-bt.flashT<430||f.dizzy)return has('ouch');if(bt.lunge?.u===f&&tick-bt.lunge.t<460)return has('attack');
+ const d=bt.doing;if(d?.u===f)return d.k==='fight'?'':['slam','flurry','toss','fling'].includes(d.k)?has('attack'):has('special');return f.charged||f.zoom?has('special'):''}
 // Which pose a hero is in right now
 function poseOf(h){if(!bt||!POSES[h.job]||seen(h)<=0)return'';const since=o=>o?.u===h?tick-o.t:1e9;
  if(bt.won)return Math.sin((tick-bt.won)/170+G.party.indexOf(h)*.9)>-.35||still?'cheer':'';
@@ -2787,7 +2792,7 @@ async function battle(names,place,tune){
   bt.turn=null;stats();
   if(plans.run){if(Math.random()<.7){sfx('stairs');await logSay('You ran away!',800);res='run';break}await logSay('Couldn\u2019t get away!',800);plans.length=0}
   plans.forEach((p,n)=>{if(p?.k==='guard')G.party[n].guard=1});
-  for(const[u,a]of order(bt,plans)){if(u.hp<=0)continue;if(u.asleep)continue;bt.doing=a?{u,k:a.k,s:a.s,t:tick}:null;await playEvents(act(u,a||foePlan(u),bt));bt.doing=null;if(!alive(bt.foes).length){res='win';break}if(!alive(G.party).length){res='lose';break}await wait(120)}
+  for(const[u,a]of order(bt,plans)){if(u.hp<=0)continue;if(u.asleep)continue;const p=a||foePlan(u);bt.doing={u,k:p.k,s:p.s,t:tick};await playEvents(act(u,p,bt));bt.doing=null;if(!alive(bt.foes).length){res='win';break}if(!alive(G.party).length){res='lose';break}await wait(120)}
   for(const h of G.party)if(h.asleep&&--h.asleep<=0&&h.hp>0&&!res)await logSay(`${h.name} wakes up!`,500);
   for(const f of bt.foes)if(f.asleep&&--f.asleep<=0&&f.hp>0&&!res&&!f.boss)await logSay(`${f.name} wakes up!`,450);
   for(const h of G.party)if(has(h,12)&&h.hp>0)h.mp=Math.min(stat(h,'mp'),h.mp+2);
@@ -2816,7 +2821,7 @@ function drawBattle(){drawBack(bt.place,G.flags.won);if(bt.place==='snowpass'&&!
  for(const f of bt.foes){const im=FOES[f.kind],[x,y]=spot(f);let iw=uw(im),ih=uh(im);if(f.boss){const foot=y+ih/2-6,room=foot-5;if(ih>room&&room>60){const k=room/ih;iw*=k;ih*=k}}let X=x-iw/2|0,Y=(f.boss?y-ih/2-6:y+16-ih)|0;if(seen(f)<=0){f.gone=f.gone||tick;const q=(tick-f.gone)/(f.boss?700:560);if(q>1)continue;X-=q*(f.boss?0:34)|0;if(still)cx.globalAlpha=1-q}else{if(f.kind==='bat'||f.boss&&!['cinder','dash'].includes(f.kind))Y+=Math.round(Math.sin(tick/200+f.i)*3)-(f.boss?0:8);if(f.curl)X+=(tick/70|0)%2;if(f.shell)Y+=4;if(f.charged)X+=(tick/45|0)%2*2-1;if(bt.actor===f)X+=Math.round(Math.sin(Math.min(1,(tick-bt.actT)/300)*Math.PI)*6);const[mx,my]=go(f);X+=mx;Y+=my;if(f.kind==='dash'&&!still)Y-=Math.abs(Math.sin(tick/(f.zoom?60:150)))*(f.dizzy?0:4);if(f.zoom&&!still)X+=Math.sin(tick/70)*26;sh(x+mx,f.kind==='dash'?y+44:f.kind==='cinder'?y+42:f.boss?y+50:y+16,iw*.75|0)}
   const out=seen(f)<=0,q=out?(tick-f.gone)/(f.boss?700:560):0;let[w,h,a]=wiggle(f);
   if(out&&!still){if(f.boss){h*=1-.22*Math.min(1,q*1.6);cx.globalAlpha=1-Math.max(0,q-.35)/.65}else{a=-q*4.2;w=h=1-q*.55;Y-=Math.sin(q*Math.PI*.8)*26;cx.globalAlpha=1-q*q}}
-  cx.save();cx.translate(X+iw/2,Y+(out&&!f.boss?ih/2:ih));cx.rotate(a);cx.scale(w,h);cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';const pic=(o=im,dx=0)=>cx.drawImage(o,-iw/2+dx,out&&!f.boss?-ih/2:-ih,iw,ih);
+  cx.save();cx.translate(X+iw/2,Y+(out&&!f.boss?ih/2:ih));cx.rotate(a);cx.scale(w,h);cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';const bp=f.boss?bossPose(f):'',pz=bp&&ART[f.kind+'-'+bp],sc=ih/uh(im),pic=(o=im,dx=0)=>pz?cx.drawImage(o===im?pz:ghost(pz),-iw/2+dx+BOSS_POSES[f.kind][bp][0]*sc,-ih+BOSS_POSES[f.kind][bp][1]*sc,pz.naturalWidth/3*sc,pz.naturalHeight/3*sc):cx.drawImage(o,-iw/2+dx,out&&!f.boss?-ih/2:-ih,iw,ih);
   if(f.zoom&&!out){for(let i=3;i;i--){cx.globalAlpha=.16;pic(im,-(still?i*14:(Math.sin(tick/70-i*.45)-Math.sin(tick/70))*-26))}cx.globalAlpha=.6}
   pic();if(bt.flash===f&&tick-bt.flashT<110&&!still)pic(ghost(im));cx.restore();cx.imageSmoothingEnabled=false;cx.globalAlpha=1;
   f.bar=f.bar==null||still?seen(f):Math.abs(f.bar-seen(f))<.5?seen(f):f.bar+(seen(f)-f.bar)*.11;
