@@ -122,6 +122,7 @@ canvas.art{image-rendering:auto!important}.slot canvas.art{width:2.7em;justify-s
 .slot small{color:var(--dim);font-size:max(13px,.85em)}
 #go{background:var(--gold);color:#4a2308;font-weight:700;min-height:44px}
 #c.dive{transform:scale(1.35);transition:transform .42s ease-in}
+#say.lit{z-index:9}
 #fade{position:absolute;inset:-80px;background:#000;opacity:0;pointer-events:none;transition:opacity .22s}
 #fade.on{opacity:1}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s;transition:none!important}.pop{animation:pop .8s steps(1) forwards}}
@@ -2123,7 +2124,8 @@ async function ask(who,text,items,opts){const el=$('say');el.hidden=false;setFac
 async function run(f){if(busy)return;busy=true;try{await f()}finally{busy=false}}
 // Goes to black and back. Coming back, it waits until the new place has really been drawn, so nothing pops.
 const drawn=()=>Promise.race([new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))),wait(400)]);
-const fade=async on=>{if(!on)await drawn();$('fade').classList.toggle('on',on);await wait(240)};
+// Words said while the screen is dark show on top of the dark
+const fade=async on=>{if(!on)await drawn();$('say').classList.toggle('lit',on);$('fade').classList.toggle('on',on);await wait(240)};
 const purse=on=>{$('purse').hidden=!on;if(on)$('purse').textContent=G.gold+' gold'};
 
 // Hero numbers
@@ -2247,7 +2249,7 @@ async function side(id){const d=SIDE[id],q=Q(id);if(q===3)return false;
  if(q===0){if(!sideMark(id))return false;for(const t of d.offer)await say(d.who,t);const n=await ask(d.who,d.ask,[{t:'Yes, we\u2019ll help!'},{t:'Not right now'}]);if(n!==0){await say(d.who,'That\u2019s all right. Come back if you change your mind.');return true}G.quests[id]=1;sfx('chest');await say(d.who,d.yes);await(id==='soup'?t=>found('soup',t):t=>say('',t))(`New quest: ${d.name}\nCheck your Quests page in the menu any time.`);save();return true}
  for(const t of d.done)await say(d.who,t);
  // The brothers scrub away the line together, and the room changes while the screen is dark
- if(id==='bakers'){await fade(true);G.quests[id]=3;sfx('shine');await say('','Two brothers. Two brushes. One big bucket of soapy water.');await fade(false);await say('Bix','Is the oven supposed to be THAT warm?');await say('Bo','I forgot how nice it is.')}
+ if(id==='bakers'){await say('','Two brothers. Two brushes. One big bucket of soapy water.');await fade(true);G.quests[id]=3;sfx('shine');await wait(350);await fade(false);await say('Bix','Is the oven supposed to be THAT warm?');await say('Bo','I forgot how nice it is.')}
  G.quests[id]=3;if(d.perk)(G.perks??={})[d.perk]=1;if(d.perk==='sp')G.party.forEach(h=>h.mp+=6);if(d.perk==='bread')G.party.forEach(h=>h.hp+=12);if(d.charm){await getCharm(d.charm)}else await found(d.pic,`You got ${d.reward.startsWith("Juno’s")?"":"the "}${d.reward.startsWith("Free")?'best thanks of all':d.reward.split('!')[0]}!\n${d.reward.startsWith('Free')?d.reward:d.reward.split('! ')[1]}`,'level');
  if(!d.ch3&&!d.ch4&&Object.keys(SIDE).filter(k=>chapterOf(SIDE[k])===chapterOf(d)).every(k=>Q(k)===3)){G.gold+=300;await found('coins','You helped everyone who asked!\nThe '+(d.ch2?'folks in Bellhaven':'town')+' put together 300 gold to say thank you.','level')}save();return true}
 const EVENTS={
