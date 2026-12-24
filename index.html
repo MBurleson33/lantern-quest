@@ -136,7 +136,8 @@ canvas.art{image-rendering:auto!important}.slot canvas.art{width:2.7em;justify-s
 #make{inset:50% auto auto 50%;transform:translate(-50%,-50%);width:min(96%,46em);max-height:96%}
 #bat{height:min(38%,15em);grid-template-columns:min(49%,24em) min(49%,22em);grid-template-rows:minmax(0,1fr);justify-content:space-between;align-items:stretch;left:1.5%;right:1.5%;bottom:1.5%}
 #bat>.win{height:100%;min-height:0}#stat{padding-block:.5em}
-#top{position:absolute;inset:2%;pointer-events:none}#top button{position:absolute;top:0;pointer-events:auto}#mapb{right:0}#top #menub{left:50%;transform:translateX(-50%);border-radius:99px;padding-inline:1.5em;letter-spacing:.06em;opacity:.8}
+#top{position:absolute;inset:2%;pointer-events:none}#top #menub{transition:opacity .25s}#top #menub.dim{opacity:.22}
+#top button{position:absolute;top:0;pointer-events:auto}#mapb{right:0}#top #menub{left:50%;transform:translateX(-50%);border-radius:99px;padding-inline:1.5em;letter-spacing:.06em;opacity:.8}
 #top button{background:var(--win);color:var(--cream);border:2px solid var(--cream);border-radius:7px;padding:.3em .8em;min-height:42px;font-weight:600}
 #quest{max-width:min(56%,26em)}
 #chart{width:min(96%,60em);inset:2% auto 2% 50%;transform:translateX(-50%)}
@@ -786,9 +787,9 @@ const MAPS={
   looks:{w:'A sword as blue as the lake. A star that hums. A bell with a handle. They\u2019re almost too pretty to bonk things with.',k:'Sweaters, hats, mittens and boots. Every single one is a tiny bit crooked, and very warm.',b:'Backpacks and bedrolls. You could live out of one of these for a week. Maybe two, with cookies.',h:'A little iron stove, ticking as it warms up. Tick. Tick. Tick.',n:'A cloak with a fur collar. You put it on and immediately feel like somebody important.',o:'A small stool, for tall shelves.',x:'Firewood for the stove. It smells like a whole forest.',p:{text:'Snowshoes and walking poles. You give the barrel a shake... clink! There\u2019s gold at the bottom.',gold:35,then:'Snowshoes and walking poles. One snowshoe is chewed. By a penguin, you\u2019re pretty sure.'}}},
  // Chapter three, being built. Nothing in the game leads here yet.
  wells:{name:'Dusty Wells',ground:'.',edge:'^',song:'wells',sand:1,garden:1,rows:[
-  '^^^^^^^^^^^^^^^v^^^^^^^~~~~^^^^^^^^^^^^^^^',
-  '^^^^^^^^^^^^^^^:^^^^^^^^~~~~^^^^^^^^^^^^^^',
-  '^^^^^......^^^^:......^^~~~~....^^^^^..^^^',
+  '^^^^^^^^^^^^^^vvv^^^^^^~~~~^^^^^^^^^^^^^^^',
+  '^^^^^^^^^^^^^^:::^^^^^^^~~~~^^^^^^^^^^^^^^',
+  '^^^^^......^^^::......^^~~~~....^^^^^..^^^',
   '^^^............:.........~~~~...........^^',
   '^^^............:.4........~~~~...........^',
   '^^^..RRRR......:::..o.....~~~~..T........^',
@@ -821,9 +822,9 @@ const MAPS={
   '^.......::::::.....~~~~..........:.......^',
   '^..................~~~~..........:.T....^^',
   '^...T...............~~~~.........:......^^',
-  '^^^^.......^^^^^^...~~~~^^^^^^...:...^^^^^',
-  '^^^^^^^^^^^^^^^^^^^^^~~~~^^^^^^^^:^^^^^^^^',
-  '^^^^^^^^^^^^^^^^^^^^^^~~~~^^^^^^^x^^^^^^^^'],
+  '^^^^.......^^^^^^...~~~~^^^^^^..:::..^^^^^',
+  '^^^^^^^^^^^^^^^^^^^^^~~~~^^^^^^^:::^^^^^^^',
+  '^^^^^^^^^^^^^^^^^^^^^^~~~~^^^^^^xxx^^^^^^^'],
   exits:{v:{look:':',to:'world',at:'Z',top:1},x:{look:':',to:'canyon',at:'n',step:1},a:{look:':',to:'amber',at:'e',dir:'right',need:'ch4',hide:'redrock',wait:'A pile of red rocks, taller than you are. The old road east is somewhere underneath.'}},shops:{1:'sandinn',2:'sandstore',3:'sandgear'},
   extras:[{x:21,y:19,art:'lamppost',light:10,when:f=>f.ch3won},{x:34,y:8,when:f=>f.ch3won},{x:32,y:8,when:f=>f.ch3won},{x:10,y:21,art:'fence',when:f=>f.ch3won,say:'The last fence post. It\u2019s brand new, and it\u2019s perfectly straight.'}],
   // Locked doors: what each shopkeeper says through theirs, first time and after
@@ -850,11 +851,11 @@ const MAPS={
     lines:["You can walk right up the riverbed now. Never thought I'd see the day.","Something big flew over a month ago. It had a shadow like a barn."],later:[['crank',["You've got the crank! The Old Waterworks is up the side canyon, on the east side. Follow the path.","I'd come with you, but... somebody has to watch the bridge. In case it gets lonely."]],['gate:dam',["The big gate opened? Then you can climb right up to the dam.","Drink from the spring first. It's in the canyon, off to the west. And bring juice. Lots of juice."]],['ch3won',["I give dragon tours now. Two coins. She does the roar and everything.","I was never scared, by the way."]]]}
   }},
  canyon:{name:'Sunfall Canyon',ground:'.',edge:'^',song:'canyon',sand:1,rate:1,scene:'canyon',rows:[
-  '^^^^^^^^^^^^^^^^^^^^^^^^^^^~~~:n^^^^^^^^^^^^^^^^^^^^^^^^^^',
-  '^^^^^^^^^^^^^^^^^^^^^^^^^^^~~~^:^^^^^^^^^^^^^^^^^^^^^^^^^^',
-  '^^^^^^^^^^^^^^^^^^^^^^^^^..~~~.:^^^^^^^^^^^^^^^^^^^^^^^^^^',
-  '^^^^^^^^^^^^^^^^^^^^^^^^^..~~~.:^^^^^^^^^^^^^^^^^^^^^^^^^^',
-  '^^^^^^^^^^^^^^^^^^^^^^^^^..~~~.:^^^^^^^^^^^^^^^^^^^^^^^^^^',
+  '^^^^^^^^^^^^^^^^^^^^^^^^^^^~~~nnn^^^^^^^^^^^^^^^^^^^^^^^^^',
+  '^^^^^^^^^^^^^^^^^^^^^^^^^^^~~~:::^^^^^^^^^^^^^^^^^^^^^^^^^',
+  '^^^^^^^^^^^^^^^^^^^^^^^^^..~~~:::^^^^^^^^^^^^^^^^^^^^^^^^^',
+  '^^^^^^^^^^^^^^^^^^^^^^^^^..~~~:::^^^^^^^^^^^^^^^^^^^^^^^^^',
+  '^^^^^^^^^^^^^^^^^^^^^^^^^..~~~:::^^^^^^^^^^^^^^^^^^^^^^^^^',
   '^^^^^^^^^^^^^^^^^^^^^^^^...~~~..^^^^^^^^^^^^^^^^^^^^^^^^^^',
   '^^^^^^^^^^^^^^^^^^^^^^^...~~~~.4..........^^^^.....^^^^^^^',
   '^^^^^^^^^^^^......^^^^...~~~~~.......................^^^^^',
@@ -967,9 +968,9 @@ const MAPS={
   '^^^^........:......j..^.^^',
   '^^^^^.......:.........^^^^',
   '^^^^^^......:.......^^^^^^',
-  '^^^^^^^^^^^^:^^^^^^^^^^^^^',
-  '^^^^^^^^^^^^:^^^^^^^^^^^^^',
-  '^^^^^^^^^^^^v^^^^^^^^^^^^^'],
+  '^^^^^^^^^^^:::^^^^^^^^^^^^',
+  '^^^^^^^^^^^:::^^^^^^^^^^^^',
+  '^^^^^^^^^^^vvv^^^^^^^^^^^^'],
   exits:{v:{look:':',to:'canyon',at:'u'}},
   people:{a:{name:'Tobi',art:'tobi',look:PEOPLE3.tobi,when:f=>f.helpers&&!f.ch3won},b:{name:'Ezra',art:'ezra',look:PEOPLE3.ezra,when:f=>f.helpers&&!f.ch3won},c:{name:'Marigold',art:'marigold',look:PEOPLE3.marigold,when:f=>f.helpers&&!f.ch3won},d:{name:'Hank',art:'hank',look:PEOPLE3.hank,when:f=>f.helpers&&!f.ch3won},e:{name:'Pilar',art:'pilar',look:PEOPLE3.pilar,when:f=>f.helpers&&!f.ch3won},f:{name:'Juno',art:'juno',look:PEOPLE3.juno,when:f=>f.helpers&&!f.ch3won},k:{name:'Reed',art:'reed',look:PEOPLE3.reed,when:f=>f.helpers&&!f.ch3won}}},
  sandinn:{name:'The Snoozing Lizard',room:'in-sandinn',edge:'#',ground:'.',song:'wells',rows:[
@@ -1883,7 +1884,7 @@ function mapPage(key,box){const[hereMap,hereX,hereY]=outside();const m=MAPS[key]
  const pin=(x,y,cls,src,label)=>{const e=document.createElement('span');e.className='pin '+cls;e.style.left=(x*T+8+PAD)/w*100+'%';e.style.top=(y*T+8+PAD)/h*100+'%';if(src){const i=new Image();i.alt='';i.src=`art/${src}.webp`;e.append(i)}if(label){const b=document.createElement('b');b.textContent=label;e.append(b)}paper.append(e)};
  const to=quest()[1],ch=quest()[2],hint=to&&(G.easy||!G.flags['met:E'])?(key===to?ch:key===G.map?doorTo(to):null):null;
  m.rows.forEach((r,y)=>[...r].forEach((c,x)=>{if(!seen.has((y/CELL|0)*cw+(x/CELL|0)))return;const e=m.exits[c],pr=who(m,c);
-  if(e&&!(e.need&&shut(e)))pin(x,y,'door',LOOKS[e.look],e.to?G.flags['been:'+e.to]?MAPS[e.to].name:'?':'?');
+  if(e&&(r[x-1]===c&&r[x+1]!==c||r[x-1]!==c&&r[x+1]===c)){}else if(e&&!(e.need&&shut(e)))pin(x,y,'door',LOOKS[e.look],e.to?G.flags['been:'+e.to]?MAPS[e.to].name:'?':'?');
   else if(m.chests?.[c]&&!opened(c,key))pin(x,y,'chest','chest');
   else if(pr){const f=!pr.shy&&faceOf(pr.name);if(f)pin(x,y,'face','face-'+f,G.flags[metKey(c,key)]?pr.name:'')}
   else if(c==='O')pin(x,y,'spr','spring');
@@ -2229,7 +2230,7 @@ function stroll(dt){const m=map();if(strollers.key!==G.map)strollers={key:G.map,
   const gift=GAVE[m.people[w.c].art];if(gift&&!G.flags[gift[0]])continue;          // Tobi stays put until he has given his basket away
   if((w.rest-=dt)>0)continue;const route=m.people[w.c].route,d=WAY[route[w.i%route.length]],x=w.x+DIRS[d][0],y=w.y+DIRS[d][1];if(blocked(x,y)||m.exits[at(m,x,y)]||x===G.x&&y===G.y||move&&move.x===x&&move.y===y){w.rest=400;continue}
   w.fx=w.x;w.fy=w.y;w.x=x;w.y=y;w.t=0;w.dir=d;w.i++;w.rest=m.people[w.c].fly||m.people[w.c].run&&!G.flags.ch4won?0:route[w.i%route.length]===route[(w.i-1)%route.length]?0:500+Math.random()*1600}}
-const find=(m,ch)=>{const s=strolling(m)&&strollers.l.find(w=>w.c===ch);if(s)return[s.x,s.y];for(let y=0;y<m.rows.length;y++){const x=m.rows[y].indexOf(ch);if(x>=0)return[x,y]}};
+const find=(m,ch)=>{const s=strolling(m)&&strollers.l.find(w=>w.c===ch);if(s)return[s.x,s.y];for(let y=0;y<m.rows.length;y++){const x=m.rows[y].indexOf(ch);if(x>=0)return[m.exits?.[ch]&&m.rows[y].startsWith(ch+ch,x+1)?x+1:x,y]}};
 const findAt=(m,c)=>{const f=m.finds?.[c];return f&&Q(f.q)===1&&!G.flags['find:'+G.map+c]?f:null};
 const SOLID='T^~FRHWisgK#123OoywUj';
 const extraAt=(m,x,y)=>m.extras?.find(e=>e.x===x&&e.y===y&&(!e.when||e.when(G.flags)));      // things that only show up later in the story
@@ -2590,6 +2591,11 @@ const hopping=c=>{const q=(tick-hop.t)/300;return hop.c===c&&q<1&&!still?Math.si
 // Near a boss the camera looks up, so START and the sign never cover him. The number is how far down the screen he stands.
 const LOOKUP={nest:94,dam:106,clocktop:98,den:86};let peek=0,peekOn='';
 function lookUp(py,oy){let want=0;const d=LOOKUP[G.map],q=d&&!painting&&find(map(),'Q');if(q&&!lift&&(giving||blocked(...q))){const far=py-q[1]*T;if(far>-T&&far<T*10)want=Math.max(0,Math.min(oy-q[1]*T+d,H-46-py+oy))}if(peekOn!==G.map){peekOn=G.map;peek=want}peek+=(want-peek)*(still?1:.07);if(Math.abs(want-peek)<.4)peek=want;return Math.round(peek)}
+// A gold arrow bobs at every way out along the edge of a map. It fades in as you come near and out as you walk through.
+const WAYS=new Map();
+function waysOut(m){let l=WAYS.get(m);if(!l){const h=m.rows.length,w=m.rows[0].length;l=[];for(const c in m.exits){const e=m.exits[c],p=e.look===':'&&find(m,c);if(!p)continue;const[x,y]=p,d=y<=2?'up':y>=h-3?'down':x<=2?'left':x>=w-3?'right':'';if(d)l.push({e,x,y,d})}WAYS.set(m,l)}return l}
+function drawWays(m,ox,oy){for(const{e,x,y,d}of waysOut(m)){if(shut(e))continue;const far=Math.hypot(x-G.x,y-G.y),a=Math.min(1,(far-1.4)/1.2,(10-far)/2.5);if(a<=0)continue;const[dx,dy]=DIRS[d],b=still?0:Math.sin(tick/230)*2.2,X=(x-dx*1.6)*T+8+dx*b-ox,Y=(y-dy*(d==='up'?1:1.6))*T+8+dy*b-oy;
+ cx.save();cx.translate(X,Y);cx.rotate(Math.atan2(dy,dx));cx.globalAlpha=a;const tip=(k,c)=>{cx.fillStyle=c;cx.beginPath();cx.moveTo(8+k,0);cx.lineTo(-1-k*.4,-8-k*1.2);cx.lineTo(-1-k*.4,-3.2-k);cx.lineTo(-7-k,-3.2-k);cx.lineTo(-7-k,3.2+k);cx.lineTo(-1-k*.4,3.2+k);cx.lineTo(-1-k*.4,8+k*1.2);cx.closePath();cx.fill()};tip(1.8,'#3a1a12');tip(0,'#ffd45a');cx.fillStyle='#fff3b8';cx.fillRect(-6,-2.2,8,1.6);cx.restore()}}
 function drawMap(){const m=map();if(m.room&&!painting)return drawRoom(m);let px=G.x*T,py=G.y*T;if(move){px=(move.fx+(move.x-move.fx)*move.t)*T;py=(move.fy+(move.y-move.fy)*move.t)*T}
  const mw=m.rows[0].length*T,mh=m.rows.length*T;const cam=(p,s,w)=>w<=s?(w-s)/2|0:Math.max(0,Math.min(w-s,p-s/2+8))|0;const ox=cam(px,W,mw);gaze+=(lift-gaze)*(still?1:.05);if(Math.abs(lift-gaze)<.4)gaze=lift;const oy=Math.max(0,cam(py,H,mh)-Math.round(painting?0:gaze))-(painting?0:lookUp(py,cam(py,H,mh)));camX=ox;camY=oy;
  const lights=[],things=[];const wf=(tick/500|0)%3;
@@ -2646,6 +2652,7 @@ function drawMap(){const m=map();if(m.room&&!painting)return drawRoom(m);let px=
  if(!painting&&follower()&&tail?.map===G.map){const k=move?move.t:1,lx=(tail.fx+(tail.x-tail.fx)*k)*T-ox,ly=(tail.fy+(tail.y-tail.fy)*k)*T-oy;if(tail.x!==G.x||tail.y!==G.y||move)things.push([ly+.3,()=>follower()==='pup'?drawPup(Math.round(lx),Math.round(ly)):drawLamb(Math.round(lx),Math.round(ly),move?1:0,tail.flip,tail.dir||'down')])}
  const inDoor=doorAt(G.x,G.y)?1:move&&doorAt(move.x,move.y)?move.t:0;          // stepping through a doorway: fade away in front of it
  if(!painting&&inDoor<.62)things.push([(inDoor?Math.max(py,(move?move.y:G.y)*T):py)-oy+.6,()=>{cx.globalAlpha=1-inDoor/.62;const f=walkFrame();drawPerson(cx,JOBS[G.party[0].job].look,G.dir,f,Math.round(px-ox),Math.round(py-oy));cx.globalAlpha=1}]);
+ if(!painting){drawWays(m,ox,oy);const up=py-oy<74&&Math.abs(px-ox+8-W/2)<62;if($('menub').classList.contains('dim')!==up)$('menub').classList.toggle('dim',up)}
  if(!painting)drawDust(ox,oy);things.sort((a,b)=>a[0]-b[0]).forEach(t=>t[1]());if(painting)return;
  if(m.dark||!G.flags.won){const icy=m.dark&&m.snow,a=icy?.5:m.works?.42:m.clock?.4:m.dark?.86:.46;dg.globalCompositeOperation='source-over';dg.clearRect(0,0,W,H);dg.fillStyle=icy?`rgba(10,18,70,${a})`:m.dark?`rgba(8,8,34,${a})`:`rgba(16,20,74,${a})`;dg.fillRect(0,0,W,H);dg.globalCompositeOperation='destination-out';
   lights.push([px-ox+8,py-oy+6,m.dark?74:36]);for(const[x,y,r]of lights){const q=r+Math.sin(tick/180+x)*1.2,g=dg.createRadialGradient(x,y,q*.25,x,y,q);g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(1,'rgba(0,0,0,0)');dg.fillStyle=g;dg.fillRect(x-q,y-q,q*2,q*2)}cx.drawImage(dark,0,0)}
