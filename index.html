@@ -2536,7 +2536,7 @@ function drawMap(){const m=map();if(m.room&&!painting)return drawRoom(m);let px=
   if(e&&ART[e.look]&&put(e.look,e.look==='roost'?3:1,0,e.look==='waterworks'?.5:e.look==='watergate-open'?17:0))continue;
   if(e){if(e.look==='cavemouth'&&put('cave-door',1)||e.look==='village'&&put('village',2)){lights.push([X+8,Y+8,30]);continue}if((e.look==='up'||e.look==='down')&&put('stairs-'+e.look,1,0,-20)){lights.push([X+8,Y+8,30]);continue}d(e.look,e.look===':'?v:0);if(e.look!==':')lights.push([X+8,Y+8,30]);continue}
   if(m.people?.[c]&&!who(m,c)){d(m.ground);continue}
-  if(m.people?.[c]){d(m.ground);if(!painting){const[ax,ay,mv]=awayBy(c),px=X+ax*T,py=Y+ay*T,f=mv&&!still?STRIDE[(tick/130|0)%4]:0;things.push([py,()=>m.people[c].foe?drawPal(m.people[c].foe,px+8,py+15,m.people[c].w||40,m.people[c].w?py+17+Math.sin(tick/600)*.6:py+6-Math.round(Math.sin(tick/420)*2)):drawPerson(cx,artOf(m.people[c]),'down',f,px,py)])}lights.push([X+8,Y+2,26]);continue}
+  if(m.people?.[c]){d(m.ground);if(!painting){const[ax,ay,mv]=awayBy(c),px=X+ax*T,py=Y+ay*T,f=mv&&!still?STRIDE[(tick/130|0)%4]:0;things.push([py,()=>m.people[c].foe?drawPal(m.people[c].foe,px+8,py+15,m.people[c].w||40,m.people[c].w?py+17+Math.sin(tick/600)*.6:py+6-Math.round(Math.sin(tick/420)*2)):drawPerson(cx,artOf(m.people[c]),'down',f,px,py)])}{const[ax,ay]=awayBy(c);lights.push([X+ax*T+8,Y+ay*T+2,26])}continue}
   if(c==='L'){if(!painting&&Q('lamb')===1){things.push([Y,()=>drawLamb(X,Y,(tick/900|0)%3?0:1,(tick/2600|0)%2)]);lights.push([X+8,Y+6,24])}continue}
   if(m.signs?.[c]){d(m.ground);if(!put('sign'))d('sign',0);continue}
   if(c==='o'){put(m.snow?'snowrock':m.sand?'redrock':'boulder');continue}
