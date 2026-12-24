@@ -1644,12 +1644,12 @@ const DIZZY={knight:.53,lamplighter:.3,healer:.55,ranger:.61};
 function drawDizzy(job,x,foot){const im=ART['ko-'+job],st=ART['ko-star'];if(!im)return false;const w=im.naturalWidth/3,h=im.naturalHeight/3,X=x-w/2,Y=foot-h+2,hx=X+w*DIZZY[job],hy=Y-1,star=front=>{if(st)for(let i=0;i<3;i++){const a=(still?.6:tick/520)+i*Math.PI*2/3;if(Math.sin(a)>=0===front)cx.drawImage(st,hx+Math.cos(a)*9.5-2.5,hy+Math.sin(a)*3-2.5,5,5)}};
  cx.fillStyle='rgba(0,0,0,.22)';cx.beginPath();cx.ellipse(x,foot,w*.46,3.2,0,0,7);cx.fill();star(false);cx.drawImage(im,X,Y,w,h);star(true);return true}
 // Battle poses. The number is where the left edge of each picture goes, so the body stays in one place. Heroes without poses use their one battle picture.
-const POSES={knight:{windup:-10.7,swing:-26.4,guard:-15,ouch:-16,cheer:-12.1},lamplighter:{windup:-10.5,swing:-24.8,guard:-13.5,ouch:-15.8,cheer:-14.6}};
+const POSES={healer:{windup:-14.7,swing:-28.1,guard:-17.2,ouch:-19.6,cheer:-15.8},knight:{windup:-10.7,swing:-26.4,guard:-15,ouch:-16,cheer:-12.1},lamplighter:{windup:-10.5,swing:-24.8,guard:-13.5,ouch:-15.8,cheer:-14.6}};
 // Which pose a hero is in right now
 function poseOf(h){if(!bt||!POSES[h.job]||seen(h)<=0)return'';const since=o=>o?.u===h?tick-o.t:1e9;
  if(bt.won)return Math.sin((tick-bt.won)/170+G.party.indexOf(h)*.9)>-.35||still?'cheer':'';
  if(bt.flash===h&&tick-bt.flashT<430)return h.guard?'guard':'ouch';if(since(bt.strike)<400)return'swing';
- const d=bt.doing;if(d?.u===h){const p=d.k==='spell'&&SPELLS[d.s];if(p?.guard)return'guard';if(d.k==='fight'||p&&(p.mult||p.el))return bt.strike?.u===h&&bt.strike.t>=d.t?'':'windup';if(p||['mothew','lull','blaze'].includes(d.k))return tick-d.t<260?'windup':'cheer'}
+ const d=bt.doing;if(d?.u===h){const p=d.k==='spell'&&SPELLS[d.s];if(p?.guard)return'guard';if(d.k==='fight'||p&&(p.mult||p.el))return bt.strike?.u===h&&bt.strike.t>=d.t?'':'windup';if(p||['mothew','lull','blaze'].includes(d.k))return'cheer'}
  return h.guard?'guard':''}
 function drawFighter(look,f,x,foot,down,pose){if(pose){const j=Object.keys(JOBS).find(j=>JOBS[j].look===look),im=ART[j+'-'+pose];if(im&&!down){cx.fillStyle='rgba(0,0,0,.28)';cx.fillRect(x-10,foot-2,20,3);return cx.drawImage(im,x+POSES[j][pose],foot-im.naturalHeight/3+1,im.naturalWidth/3,im.naturalHeight/3)}}if(down&&drawDizzy(Object.keys(JOBS).find(j=>JOBS[j].look===look),x,foot))return;const a=HEROES.get(look),im=a?a.battle:walker(look).side[f],k=a?1/3:4/3,w=im.width*k,h=im.height*k;
  if(down){cx.save();cx.translate(x,foot-(a?13:6));cx.rotate(Math.PI/2*(a?1:-1));cx.drawImage(im,-w/2,-h/2,w,h);cx.restore();return}
