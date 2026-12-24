@@ -333,6 +333,7 @@ const FILES={
 "art/pilar.webp": "31cec841b1fd",
 "art/pine.webp": "1acead37674a",
 "art/pipe.webp": "db0ccdef84c3",
+"art/poppy-walk.webp": "2da67d7381b2",
 "art/poppy.webp": "4ee5ba28075c",
 "art/prickle.webp": "88b508c3df0a",
 "art/pup-back.webp": "31d4738ec09b",

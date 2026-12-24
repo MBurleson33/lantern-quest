@@ -1629,7 +1629,7 @@ function loadHeroes(){
  for(const j in POSES)for(const n in POSES[j])pull(j+'-'+n,i=>ART[j+'-'+n]=i);
  for(const job of HERO_ART){const got={};for(const n of['front','back','side','battle'])pull(`${job}-${n}`,i=>{got[n]=i;if(Object.keys(got).length===4){HEROES.set(JOBS[job].look,{down:steps(got.front,0,HEM[job+'-front']),up:steps(got.back,0,HEM[job+'-back']),side:steps(got.side,1,HEM[job+'-side']),battle:got.battle});realSteps(job)}});if(WALKS.has(job))pull(job+'-walk',i=>{ART[job+'-walk']=i;realSteps(job)})}}
 // Townsfolk. Everybody gets steps, and the ones with a walking sheet use its drawn ones: 3 = down, side and up, 1 = side only.
-const FOLK={juniper:3,bram:3};
+const FOLK={juniper:3,bram:3,poppy:3};
 function folk(art,look){let front,sheet;const go=()=>{if(!front)return;const c=steps(front,0,HEM[art]),h={down:c,up:c,side:c};HEROES.set(look,h);if(!sheet)return;const w=sheet.naturalWidth/3,H=sheet.naturalHeight/FOLK[art],cell=(r,c,up=0)=>{const k=canv(w,H);k.getContext('2d').drawImage(sheet,c*w,r*H,w,H,0,-up,w,H);return k},row=r=>{const m=cell(r,1,2);return[cell(r,1),cell(r,0),cell(r,2),m,m]};h.turns=1;if(FOLK[art]===3){h.down=row(0);h.side=row(1);h.up=row(2)}else h.side=row(0)};
  pull(art,i=>{front=i;go()});if(FOLK[art])pull(art+'-walk',i=>{sheet=i;go()})}
 // Walking folk look where they are going. Anybody you talk to turns around to look at you.
@@ -2209,6 +2209,7 @@ const WAY={U:'up',D:'down',L:'left',R:'right'};
 function stroll(dt){const m=map();if(strollers.key!==G.map)strollers={key:G.map,l:Object.keys(m.people||{}).filter(c=>m.people[c].route&&who(m,c)).map(c=>{let p;m.rows.forEach((r,y)=>{if(r.includes(c))p=[r.indexOf(c),y]});return{c,x:p[0],y:p[1],fx:p[0],fy:p[1],t:1,i:0,rest:600+Math.random()*1200,dir:'down'}})};
  for(const w of strollers.l){if(w.t<1){w.t=Math.min(1,w.t+dt/(m.people[w.c].fly?800:m.people[w.c].run&&!G.flags.ch4won?230:520));continue}
   if(Math.max(Math.abs(w.x-G.x),Math.abs(w.y-G.y))<2||trip?.npc===w.c){w.rest=Math.max(w.rest,700);w.dir='down';continue}
+  const gift=GAVE[m.people[w.c].art];if(gift&&!G.flags[gift[0]])continue;          // Tobi stays put until he has given his basket away
   if((w.rest-=dt)>0)continue;const route=m.people[w.c].route,d=WAY[route[w.i%route.length]],x=w.x+DIRS[d][0],y=w.y+DIRS[d][1];if(blocked(x,y)||m.exits[at(m,x,y)]||x===G.x&&y===G.y||move&&move.x===x&&move.y===y){w.rest=400;continue}
   w.fx=w.x;w.fy=w.y;w.x=x;w.y=y;w.t=0;w.dir=d;w.i++;w.rest=m.people[w.c].fly||m.people[w.c].run&&!G.flags.ch4won?0:route[w.i%route.length]===route[(w.i-1)%route.length]?0:500+Math.random()*1600}}
 const find=(m,ch)=>{const s=strolling(m)&&strollers.l.find(w=>w.c===ch);if(s)return[s.x,s.y];for(let y=0;y<m.rows.length;y++){const x=m.rows[y].indexOf(ch);if(x>=0)return[x,y]}};
