@@ -267,6 +267,7 @@ const FILES={
 "art/item-tea.webp": "cbb6c19092da",
 "art/item-windkey.webp": "7148ba908185",
 "art/jars.webp": "f60d88f76fc8",
+"art/juniper-walk.webp": "8af032d416ef",
 "art/juniper.webp": "9f99c7eb32d7",
 "art/juno.webp": "428d9569eb66",
 "art/knight-back.webp": "aff0d012e5b9",
