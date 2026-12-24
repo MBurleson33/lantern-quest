@@ -894,13 +894,13 @@ const MAPS={
   '^^^^^^^^^^^^^^^^^^^^^^^..~~~..^^^^^^^^^^^^^^...........^^^',
   '^^^^^^^^^^^^^^^^^^^^^^^..~~~~..^^^^^^^^^^^^^.....T.d...^^^',
   '^^^^^^^^^^^^^^^^^^^^^^^..~~~~..^^^^^^^^^^^^^^....7....^^^^',
-  '^^^^^^^^^^^^^^^^^^^^^^^...~~~..^^^^^^^^^^^^^^^.......^^^^^',
-  '^^^^^^^^^^^^^^^^^^^^^^^^..~~~.6:^^^^^^^^^^^^^^^^^^^^^^^^^^',
-  '^^^^^^^^^^^^^^^^^^^^^^^^..~~~..:^^^^^^^^^^^^^^^^^^^^^^^^^^',
-  '^^^^^^^^^^^^^^^^^^^^^^^^..~~~~^u^^^^^^^^^^^^^^^^^^^^^^^^^^',
-  '^^^^^^^^^^^^^^^^^^^^^^^^..~~~~^:^^^^^^^^^^^^^^^^^^^^^^^^^^',
-  '^^^^^^^^^^^^^^^^^^^^^^^^^^^~~~^:^^^^^^^^^^^^^^^^^^^^^^^^^^',
-  '^^^^^^^^^^^^^^^^^^^^^^^^^^^~~~^:^^^^^^^^^^^^^^^^^^^^^^^^^^'],
+  '^^^^^^^^^^^^^^^^^^^^^^^...~~~..^^^^^u^^^^^^^^^.......^^^^^',
+  '^^^^^^^^^^^^^^^^^^^^^^^^..~~~.....6.:....^^^^^^^^^^^^^^^^^',
+  '^^^^^^^^^^^^^^^^^^^^^^^^..~~~.:::::::..w.^^^^^^^^^^^^^^^^^',
+  '^^^^^^^^^^^^^^^^^^^^^^^^..~~~~...........^^^^^^^^^^^^^^^^^',
+  '^^^^^^^^^^^^^^^^^^^^^^^^..~~~~^^.......^^^^^^^^^^^^^^^^^^^',
+  '^^^^^^^^^^^^^^^^^^^^^^^^^^^~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^',
+  '^^^^^^^^^^^^^^^^^^^^^^^^^^^~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^'],
   zone:(x,y)=>y>26||x>40?'ridge':'canyon',
   exits:{n:{look:':',to:'wells',at:'x',top:1},C:{look:'waterworks',to:'works',at:'<',need:'crank',hide:'waterworks',wait:'A stone door, shut tight. Beside it is a square hole, just the right size for some kind of handle.\nYou can hear dripping, a long way down.'},u:{look:'watergate-open',to:'dam',at:'v',need:'gate:dam',hide:'watergate',wait:'A heavy iron gate, with a water drop carved over it. It won\u2019t budge. There\u2019s no keyhole, either.\nSomething else must open it.'}},
   signs:{4:'SUNFALL CANYON\nWatch your step. Watch your hat. Watch out for vultures.',6:'TO THE GREAT DAM\nGate opens from the OLD WATERWORKS, up the side canyon to the northeast.'},
@@ -971,7 +971,7 @@ const MAPS={
   '^^^^^^^^^^^:::^^^^^^^^^^^^',
   '^^^^^^^^^^^:::^^^^^^^^^^^^',
   '^^^^^^^^^^^vvv^^^^^^^^^^^^'],
-  exits:{v:{look:':',to:'canyon',at:'u'}},
+  exits:{v:{look:':',to:'canyon',at:'u',step:1}},
   people:{a:{name:'Tobi',art:'tobi',look:PEOPLE3.tobi,when:f=>f.helpers&&!f.ch3won},b:{name:'Ezra',art:'ezra',look:PEOPLE3.ezra,when:f=>f.helpers&&!f.ch3won},c:{name:'Marigold',art:'marigold',look:PEOPLE3.marigold,when:f=>f.helpers&&!f.ch3won},d:{name:'Hank',art:'hank',look:PEOPLE3.hank,when:f=>f.helpers&&!f.ch3won},e:{name:'Pilar',art:'pilar',look:PEOPLE3.pilar,when:f=>f.helpers&&!f.ch3won},f:{name:'Juno',art:'juno',look:PEOPLE3.juno,when:f=>f.helpers&&!f.ch3won},k:{name:'Reed',art:'reed',look:PEOPLE3.reed,when:f=>f.helpers&&!f.ch3won}}},
  sandinn:{name:'The Snoozing Lizard',room:'in-sandinn',edge:'#',ground:'.',song:'wells',rows:[
   '###############',
@@ -2216,7 +2216,7 @@ function heroList(full){const s=$('mside');s.replaceChildren(...G.party.map(h=>{
    ===================================================================== */
 const map=()=>MAPS[G.map];
 // Townsfolk with a route walk around. While they are away from their own square, it counts as plain ground.
-const DOORWAY=new Set(['clocktower','waterworks','village','cavemouth','snowtown','roost','ice-door']);
+const DOORWAY=new Set(['clocktower','waterworks','watergate-open','village','cavemouth','snowtown','roost','ice-door']);
 const doorAt=(x,y)=>{const e=map().exits[at(map(),x,y)];return!!e&&DOORWAY.has(e.look)};
 let strollers={key:'',l:[]};
 const strolling=m=>strollers.l.length&&strollers.key===G?.map&&m===MAPS[G.map];
@@ -2620,8 +2620,8 @@ function drawMap(){const m=map();if(m.room&&!painting)return drawRoom(m);let px=
   if(m.lake){if(c==='D'||c==='m'&&!G.flags.ch3won){put('damwall',1);continue}if(c==='m')continue;
    if(c==='N'){if(!G.flags.ch3won)things.push([Y,()=>{const im=ART[G.flags.hatching?'egg-hatch':'egg'];if(!im)return;const w=46,h=w*im.naturalHeight/im.naturalWidth,j=G.flags.hatching&&!still?Math.sin(tick/40)*1.2:0;cx.imageSmoothingEnabled=true;cx.drawImage(im,X+8-w/2+j,Y+16-h,w,h);cx.imageSmoothingEnabled=false}]);continue}
    if(c==='Q'){if(!G.flags.ch3won)things.push([Y+.5,()=>{if(sadCinder()&&ART['sad-cinder']){const im=ART['sad-cinder'],w=104,h=w*im.naturalHeight/im.naturalWidth;cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';cx.drawImage(im,X+8-w/2,Y+18-h+(still?0:Math.sin(tick/700)*.5),w,h);cx.imageSmoothingEnabled=false}else if(G.flags.cinder)drawPal('cinder',X+8,Y+17,84,Y+18+Math.sin(tick/600)*.6);else drawFoe('cinder',X-44,Y-64+Math.round(Math.sin(tick/420)),100)}]);continue}}
-  const e=m.exits[c];if(e?.need&&shut(e)){if(!put(e.hide,1,0,{watergate:17,waterworks:.5}[e.hide]||0))d('^');continue}
-  if(e&&ART[e.look]&&put(e.look,e.look==='roost'?3:1,0,e.look==='waterworks'?.5:e.look==='watergate-open'?17:0))continue;
+  const e=m.exits[c];if(e?.need&&shut(e)){if(!put(e.hide,1,0,{watergate:.5,waterworks:.5}[e.hide]||0))d('^');continue}
+  if(e&&ART[e.look]&&put(e.look,e.look==='roost'?3:1,0,e.look==='waterworks'||e.look==='watergate-open'?.5:0))continue;
   if(e){if(e.look==='cavemouth'&&put('cave-door',1)||e.look==='village'&&put('village',2)){lights.push([X+8,Y+8,30]);continue}if((e.look==='up'||e.look==='down')&&put('stairs-'+e.look,1,0,-20)){lights.push([X+8,Y+8,30]);continue}d(e.look,e.look===':'?v:0);if(e.look!==':')lights.push([X+8,Y+8,30]);continue}
   if(m.people?.[c]&&!who(m,c)){d(m.ground);continue}
   if(m.people?.[c]){d(m.ground);if(!painting){const[ax,ay,mv,wd]=awayBy(c),look=artOf(m.people[c]),px=X+ax*T,py=Y+ay*T,f=mv&&!still?STRIDE[(tick/130|0)%4]:0;things.push([py,()=>m.people[c].foe?drawPal(m.people[c].foe,px+8,py+15,m.people[c].w||40,m.people[c].w?py+17+Math.sin(tick/600)*.6:py+6-Math.round(Math.sin(tick/420)*2)):drawPerson(cx,look,facing(look,mv,wd,c),f,px,py-hopping(c))])}{const[ax,ay]=awayBy(c);lights.push([X+ax*T+8,Y+ay*T+2,26])}continue}
