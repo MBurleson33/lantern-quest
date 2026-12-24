@@ -23,13 +23,14 @@ button{cursor:pointer}
 /* The game is always wide. A tall window gets a wide picture in the middle; a phone held upright gets the whole game turned on its side. */
 @media (max-aspect-ratio:5/4){#scr{inset:auto;left:0;top:50%;width:100%;height:80vw;transform:translateY(-50%)}}
 @media (pointer:coarse) and (orientation:portrait){#scr{left:50%;width:100vh;width:100dvh;height:min(100vw,80vh);transform:translate(-50%,-50%) rotate(90deg)}
+ #scr{--sl:env(safe-area-inset-top,0px);--sr:env(safe-area-inset-bottom,0px)}
  #scr #ui{inset:env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left) env(safe-area-inset-top)}}
 #typer{position:fixed;z-index:9;inset:0;padding:calc(env(safe-area-inset-top) + 18px) 16px;background:rgba(8,26,30,.93)}#typer form{display:grid;grid-template-columns:1fr auto;gap:.6em;font-size:20px;max-width:30em;margin:auto}#typer label{grid-column:1/-1;color:var(--gold)}#typer input{background:#081a1e;border:2px solid var(--cream);border-radius:6px;padding:.4em .6em;user-select:text;-webkit-user-select:text}#typer button{background:var(--win2);border:2px solid var(--gold);border-radius:6px;padding:.4em 1em}
 canvas#c{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
 #ui{position:absolute;inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);font-size:clamp(15px,3cqmin,25px)}
 .win{background:var(--win);border:2px solid var(--cream);border-radius:7px;box-shadow:inset 0 0 0 2px var(--win),inset 0 0 0 3px var(--win2);padding:.5em .6em}
 /* see-through walking pad, for touch screens */
-#dp{position:absolute;left:14px;bottom:14px;width:150px;height:150px;touch-action:none;opacity:.62;border-radius:50%;background:rgba(8,26,30,.45)}
+#dp{position:absolute;left:calc(8px - var(--sl)*.6);bottom:14px;width:150px;height:150px;z-index:7;transform-origin:0 100%;transform:scale(var(--k));touch-action:none;opacity:.62;border-radius:50%;background:rgba(8,26,30,.45)}
 #dp i{position:absolute;background:#fbeecb;border-radius:9px}
 #dp i:first-child{left:52px;top:8px;width:46px;height:134px}#dp i:nth-child(2){top:52px;left:8px;height:46px;width:134px}
 #dp span{position:absolute;color:#12343b;font-size:18px;width:46px;height:46px;display:grid;place-items:center}
@@ -50,7 +51,12 @@ canvas#c{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixela
 #say p{margin:0;white-space:pre-line}
 #say::after{content:"";position:absolute;right:.7em;bottom:.6em;border:.35em solid transparent;border-top:.5em solid var(--gold);animation:bob .7s steps(2) infinite}
 @keyframes bob{50%{transform:translateY(.2em)}}
-#act{position:absolute;right:26px;bottom:52px;width:72px;height:72px;border-radius:50%;background:rgba(8,26,30,.45);color:#fbeecb;border:3px solid rgba(251,238,203,.6);font-weight:700;font-size:1.5em;opacity:.62;touch-action:manipulation}#act.lit{background:var(--gold);color:#4a2308;border-color:#fff3cf;opacity:1}
+/* A and B, like a handheld. On touch screens the pad and the two buttons are always there, on top of everything, and the windows sit between them. */
+#act,#bbt{position:absolute;width:66px;height:66px;border-radius:50%;background:rgba(8,26,30,.5);color:#fbeecb;border:3px solid rgba(251,238,203,.7);font-weight:700;font-size:26px;line-height:1;padding:0;opacity:.7;touch-action:none;z-index:7;transform-origin:100% 100%;transform:scale(var(--k))}
+#act{right:calc(6px - var(--sr)*.6);bottom:calc(14px + 70px*var(--k))}#bbt{right:calc(6px - var(--sr)*.6 + 62px*var(--k));bottom:14px}
+#act.lit{background:var(--gold);color:#4a2308;border-color:#fff3cf;opacity:1}#bbt.lit{background:#d8452e;border-color:#ffd9c9;opacity:1}#act.down,#bbt.down{filter:brightness(1.35)}
+#scr{--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--k:1}
+@container (max-width:740px){#ui{--k:.8}}
 @keyframes bob2{50%{transform:translate(-50%,-.25em)}}
 
 #chart{position:absolute;inset:2%;display:grid;grid-template-rows:auto 1fr auto;gap:.3em;text-align:center;cursor:pointer}
@@ -131,6 +137,7 @@ canvas.art{image-rendering:auto!important}.slot canvas.art{width:2.7em;justify-s
 #back{position:absolute;right:2%;top:2%;z-index:5;width:5.6em;min-height:46px;padding:.2em 0;background:var(--gold);color:#3d2106;border:2px solid #fff3cf;border-radius:7px;font-weight:700;line-height:1.1;box-shadow:0 3px 0 #8a5a12;touch-action:manipulation}#back:active{transform:translateY(2px);box-shadow:0 1px 0 #8a5a12}
 #back kbd{display:block;font:400 max(12px,.7em)/1.1 inherit;font-family:inherit}.touch #back kbd{display:none}
 #ui{--out:calc(5.6em + 3%)}
+.touch #back{display:none}
 @media all{
  #slots{grid-template-columns:repeat(3,1fr)}
  .slot{grid-template-columns:1fr;justify-items:center;text-align:center;gap:.35em;background:#0e2a30;border-radius:8px;padding:.6em}
@@ -161,6 +168,13 @@ canvas.art{image-rendering:auto!important}.slot canvas.art{width:2.7em;justify-s
 .list em.up{color:#8df07a}.list em.dn{color:#ff7a66}.list em.up,.list em.dn{font-size:1.15em;line-height:1}
 #cmd:not([hidden]):has(.tiles){display:flex;flex-direction:column}#cmd .tiles{flex:1;grid-auto-rows:1fr}
 #stat .st{grid-template-columns:auto auto 1fr auto;gap:0 .4em}#stat .st>span{grid-column:2/-1;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#stat .st label,#stat .st u{font-size:max(11px,.76em);line-height:1.12}#stat .st label{font-weight:700;color:#7bd66a}#stat .st label.sp{color:#7cc8f8}#stat .st u{min-width:4.3em;text-align:right;font-variant-numeric:tabular-nums}#stat .bar{grid-column:auto;height:.42em}#stat .sp+.bar i{background:#5fb8f0}#stat .st.ko label{color:inherit}
+/* touch screens: windows go between the pad and the buttons */
+.touch #ui{--pl:calc(150px*var(--k) + 18px - var(--sl)*.6);--pr:calc(132px*var(--k) + 14px - var(--sr)*.6);--mid:calc(100% - var(--pl) - var(--pr))}
+.touch #ui.pads :is(#say,#menu,#chart,#victory){left:calc(var(--pl) + var(--mid)/2);right:auto;transform:translateX(-50%);width:min(var(--mid),46em)}
+.touch #ui.pads #chart{width:var(--mid)}
+.touch #ui.pads #victory{width:min(var(--mid),34em);animation-name:drop}
+.touch #ui.pads #pick{right:max(var(--pr),calc(var(--pr) + var(--mid)/2 - 23em));width:min(var(--mid),25em)}
+.touch #ui.pads #bat{left:var(--pl);right:var(--pr);font-size:min(1em,1.95cqw)}
 </style></head>
 <body>
 <main id="shell">
@@ -176,7 +190,7 @@ canvas.art{image-rendering:auto!important}.slot canvas.art{width:2.7em;justify-s
    <div id="namer" class="win" hidden><img alt="" src="art/item-pup.webp"><h2></h2><input maxlength="10" autocomplete="off" aria-label="Name"><button>That’s her name!</button></div>
    <div id="prize" hidden><i></i><img alt=""></div>
    <div id="say" class="win" hidden><img alt="" hidden><img alt="" class="lips" hidden><div><h4></h4><p></p></div></div>
-   <button id="act" hidden>A</button>
+   <button id="bbt" tabindex="-1" aria-label="B: back" hidden>B</button><button id="act" tabindex="-1" hidden>A</button>
    <div id="top" hidden><button id="mapb">Map</button><button id="menub">Menu</button></div>
    <div id="dp" hidden><i></i><i></i><span style="left:52px;top:8px">▲</span><span style="left:52px;top:96px">▼</span><span style="left:8px;top:52px">◀</span><span style="left:96px;top:52px">▶</span></div>
    <div id="chart" class="win" hidden><h2><button tabindex="-1" aria-label="Map before">◀</button><span></span><button tabindex="-1" aria-label="Next map">▶</button></h2><div></div><p></p></div>
@@ -1500,14 +1514,14 @@ const rnd=(a,b)=>a+Math.random()*(b-a),pickOne=a=>a[Math.random()*a.length|0];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 
 const held={},stack=[];
-function press(k){audioOn();held[k]=true;const h=stack[stack.length-1];if(h)h(k);else if(scene==='map'&&!busy&&!move){if(k==='a')run(interact);if(k==='b')run(openMenu);if(k==='map')run(mapScreen)}}
+function press(k){audioOn();held[k]=true;const h=stack[stack.length-1];if(h)h(k);else if(scene==='map'&&!busy&&!move){if(k==='a')run(interact);if(k==='menu')run(openMenu);if(k==='map')run(mapScreen)}}
 const release=k=>{held[k]=false};
-const KEYS={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'up',s:'down',a:'left',d:'right',Enter:'a',' ':'a',z:'a',Escape:'b',x:'b',Backspace:'b',m:'map'};
+const KEYS={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'up',s:'down',a:'left',d:'right',Enter:'a',' ':'a',z:'a',Escape:'esc',x:'b',Backspace:'b',m:'map'};
 const keyOf=e=>KEYS[e.key.length===1?e.key.toLowerCase():e.key];
-addEventListener('keydown',e=>{const k=keyOf(e);if(!k||k==='map'&&stack.length||e.target.tagName==='INPUT'||e.ctrlKey||e.metaKey)return;if(!$('make').hidden)return;e.preventDefault();if(e.repeat&&(k==='a'||k==='b'))return;if(e.repeat&&!stack.length)return;press(k)});
+addEventListener('keydown',e=>{let k=keyOf(e);if(k==='esc')k=stack.length?'b':'menu';if(!k||k==='map'&&stack.length||e.target.tagName==='INPUT'||e.ctrlKey||e.metaKey)return;if(!$('make').hidden)return;e.preventDefault();if(e.repeat&&(k==='a'||k==='b'))return;if(e.repeat&&!stack.length)return;press(k)});
 addEventListener('keyup',e=>{const k=keyOf(e);if(k)release(k)});
 addEventListener('blur',()=>{for(const k in held)held[k]=false});
-{let cur='',on=false;const dp=$('dp'),set=l=>{const n=l.join();if(n===cur)return;const was=cur?cur.split(','):[];cur=n;was.filter(d=>!l.includes(d)).forEach(release);l.filter(d=>!was.includes(d)).forEach(press)};
+{let cur='',on=false;const dp=$('dp'),set=l=>{const n=l.join();if(n===cur)return;const was=cur?cur.split(','):[];cur=n;was.filter(d=>!l.includes(d)).forEach(release);l.filter(d=>!was.includes(d)).forEach(press);clearInterval(rep);const from=Date.now();if(l.length)rep=setInterval(()=>{if(stack.length&&Date.now()-from>380)l.forEach(d=>stack[stack.length-1]?.(d))},130)};let rep=0;
  // eight directions: the corners of the pad press two at once
  const at=e=>{const b=boxOf(dp),[px,py]=glass(e),x=px-b.x-b.width/2,y=py-b.y-b.height/2;if(Math.hypot(x,y)<12)return cur?cur.split(','):[];const a=Math.abs(x),c=Math.abs(y),l=[];if(c>a*.45)l.push(y<0?'up':'down');if(a>c*.45)l.push(x<0?'left':'right');return l};
  dp.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();dp.setPointerCapture(e.pointerId);on=true;set(at(e))});
@@ -1729,7 +1743,7 @@ async function gearMenu(s){let hi=0;for(;;){s.replaceChildren();hi=await choose(
 
 async function openMenu(){
  sfx('ok');$('menu').hidden=false;let at=0;
- for(;;){heroList();$('minfo').textContent=G.gold+' gold';const n=await choose($('mlist'),[{t:'Items'},{t:'Gifts'},{t:'Heroes'},{t:'Gear',r:G.party.some(h=>['wpn','arm','chm'].some(k=>upgrade(h,k)))?'new!':null},{t:'Quests'},{t:'Save'},{t:'Easy mode',r:G.easy?'on':'off'},{t:'Sound',r:mute?'off':'on'},...(canFull()?[{t:'Full screen',r:isFull()?'on':'off'}]:[]),{t:'Close'}],{start:at});if(n<0||n===(canFull()?9:8))break;at=n;if(n===7){toggleSound();continue}if(n===8){$('minfo').textContent='One moment...';if(!await fullScreen()){$('minfo').textContent='Press the Esc key to leave full screen.';await wait(2600)}continue}
+ for(;;){heroList();$('minfo').textContent=G.gold+' gold';const n=await choose($('mlist'),[{t:'Items'},{t:'Gifts'},{t:'Heroes'},{t:'Gear',r:G.party.some(h=>['wpn','arm','chm'].some(k=>upgrade(h,k)))?'new!':null},{t:'Quests'},{t:'Save'},{t:'Easy mode',r:G.easy?'on':'off'},{t:'Sound',r:mute?'off':'on'},...(canFull()?[{t:'Full screen',r:isFull()?'on':'off'}]:[])],{start:at});if(n<0)break;at=n;if(n===7){toggleSound();continue}if(n===8){$('minfo').textContent='One moment...';if(!await fullScreen()){$('minfo').textContent='Press the Esc key to leave full screen.';await wait(2600)}continue}
   if(n===4){const el=$('mside'),row=(h,t,c,pic)=>{const d=document.createElement('div');d.className='q '+c+(pic?' pic':'');if(pic){const i=new Image();i.alt='';i.src=`art/item-${pic}.webp`;d.append(i)}const b=document.createElement('b'),m=document.createElement('small');b.textContent=h;m.textContent=t;d.append(b,m);return d};const mine=Object.keys(SIDE).filter(k=>Q(k));el.replaceChildren(...(G.flags.won?[...(G.flags.ch3won?[row('The Thirsty River','You brought back the water!','fin')]:G.flags.ch2won?[row('The Thirsty River',quest()[0],'main')]:[]),G.flags.ch2won?row('The Quiet Snow','You brought back the songs!','fin'):row('The Quiet Snow',quest()[0],'main'),row('The Great Lantern','You brought back the light!','fin')]:[row('The Great Lantern',quest()[0],'main')]),...mine.map(k=>row(SIDE[k].name,Q(k)===3?SIDE[k].reward:SIDE[k].goal[Q(k)-1],Q(k)===3?'fin':'',Q(k)===3&&SIDE[k].pic)));if(mine.length<(G.flags.ch3?11:G.flags.ch2?8:4))el.append(row('More to do','Look for a gold ! over people in town who need help.','more'));await new Promise(r=>{const h=k=>{if(k==='a'||k==='b'){stack.pop();el.onclick=null;r()}};stack.push(h);el.onclick=()=>h('a')});continue}
   if(n===6){G.easy=!G.easy;save();continue}
   if(n===5){const ok=save();$('minfo').textContent=ok?'Saved!':'This browser would not save.';sfx('chest');await wait(900)}
@@ -1965,7 +1979,7 @@ function walkTo(tx,ty){const m=map();
  while(q.length){const[x,y]=q.shift();if(goalBlocked?Math.abs(x-tx)+Math.abs(y-ty)===1:x===tx&&y===ty){end=[x,y];break}for(const d of STEPS){const X=x+d.x,Y=y+d.y,k=key(X,Y);if(k in from||d.two&&!corner(x,y,d)||isIce(X,Y)&&!(X===tx&&Y===ty)||at(m,X,Y)==='t'&&at(m,G.x,G.y)!=='t'&&!(X===tx&&Y===ty)||!m.rows[Y]?.[X]||blocked(X,Y)||(m.exits[at(m,X,Y)]&&!(X===tx&&Y===ty)))continue;from[k]=[x,y,d.go];q.push([X,Y])}}
  if(!end)return;const path=[];let k=key(...end);while(from[k]){path.unshift(from[k][2]);k=key(from[k][0],from[k][1])}
  trip={map:G.map,npc,path,x:tx,y:ty,face:goalBlocked?Object.keys(DIRS).find(d=>end[0]+DIRS[d][0]===tx&&end[1]+DIRS[d][1]===ty):null}}
-$('scr').addEventListener('pointerdown',e=>{if(e.target.closest('.win,button,input,#dp'))return;audioOn();if(!$('say').hidden&&$('pick').hidden&&$('say').onclick)return $('say').onclick();const b=boxOf($('scr')),[px,py]=glass(e),x=(px-b.x)/b.width*W,y=(py-b.y)/b.height*H;
+$('scr').addEventListener('pointerdown',e=>{if(e.target.closest('.win,button,input,#dp'))return;audioOn();{const top=stack[stack.length-1];if(!$('say').hidden&&$('pick').hidden&&$('say').onclick)return $('say').onclick();if(!$('victory').hidden&&$('victory').onclick)return $('victory').onclick();if(top?.esc&&!bt?.picking)return top('b')}const b=boxOf($('scr')),[px,py]=glass(e),x=(px-b.x)/b.width*W,y=(py-b.y)/b.height*H;
  if(scene==='battle'&&bt?.picking&&bt.picking.length>1){const l=bt.picking,d=l.map(f=>{const[a,c]=spot(f);return Math.hypot(a-x,c-y)}),n=d.indexOf(Math.min(...d));if(d[n]<34)stack[stack.length-1]?.pick?.(n);return}
  if(scene==='map'&&!busy&&!stack.length)walkTo(Math.floor((x+camX)/T),Math.floor((y+camY)/T))});
 const actWord=()=>{const m=map(),x=G.x+DIRS[G.dir][0],y=G.y+DIRS[G.dir][1],c=at(m,x,y);if(who(m,c))return'Talk to '+m.people[c].name;if(m.knock?.[c]&&!G.flags['open:'+m.shops[c]])return'Knock on the door';if(m.exits[c]?.closed||m.exits[c]?.wait&&shut(m.exits[c]))return'Look closer';if(findAt(m,c))return findAt(m,c).q!=='penguins'?'Pick it up':'Hello, little penguin!';if(m.works&&'5678'.includes(c))return'Turn the wheel';if(m.works&&(POOLS[c]||'hli'.includes(c)))return'Look closer';if(c==='Q'&&G.map==='dam')return'Face the dragon';if(extraAt(m,x,y)?.art)return'Look at the lantern';if(m.bells?.[c])return'Ring the bell';if(m.bells&&c==='4')return'Look at the music stand';if(c==='Q'&&G.map==='nest')return G.flags.ch2won?'':'Talk to Hush';if(m.snow&&c==='K')return G.flags.ch2won?'Talk to Hush':'Look at the bell';if(m.chests?.[c])return opened(c)?'':'Open the chest';if(m.shops?.[c])return m.room?'Ring the bell':'Go inside';if(m.room)return m.looks[c]!=null?G.map==='haveninn'&&c==='t'?'Play the piano':'Look closer':'';if(m.signs?.[c])return'Read the sign';if(c==='L'&&Q('lamb')===1)return'Hello, little lamb!';if(m.sand&&'KjTyw'.includes(c))return{K:'Look in the well',j:'Look in the jars',T:'Look at the cactus',y:'Look at the cactus',w:'Look closer'}[c];return{U:'Look at the big crystal',K:'Look at the lantern',O:'Drink from the spring',G:G.flags.gate?'':G.flags.key?'Use the key':'Look at the gate',Q:G.flags.won?'':'Face the Moth King'}[c]||''};
@@ -1976,8 +1990,13 @@ $('back').onclick=()=>{audioOn();const h=stack[stack.length-1];if(h?.esc)h('b')}
 $('menub').onclick=()=>{audioOn();if(!stack.length&&!busy&&!move)run(openMenu)};
 let actNow='',questNow='',mapNow=false;
 $('mapb').onclick=()=>{audioOn();if(!stack.length&&!busy&&!move)run(mapScreen)};
-function helpers(){const out=!stack[stack.length-1]?.esc;if($('back').hidden!==out)$('back').hidden=out;const on=scene==='map'&&!busy&&!stack.length&&G,w=on&&!move&&!trip?actWord():'',q='';if(w!==actNow){actNow=w;$('act').classList.toggle('lit',!!w);$('act').setAttribute('aria-label',w||'Action')}if(!!on!==mapNow){mapNow=!!on;$('top').hidden=!on;$('dp').hidden=$('act').hidden=!on||!touch}if(q!==questNow){questNow=q;$('quest').hidden=!q;$('quest').textContent=q}}
-$('act').onclick=()=>{audioOn();if(!stack.length&&!busy&&!move)run(interact)};
+function helpers(){const out=!stack[stack.length-1]?.esc;if($('back').hidden!==out)$('back').hidden=out;const on=scene==='map'&&!busy&&!stack.length&&G,w=on&&!move&&!trip?actWord():'',q='';if(w!==actNow){actNow=w;$('act').setAttribute('aria-label',w||'Action')}if(!!on!==mapNow){mapNow=!!on;$('top').hidden=!on;}const pads=touch&&$('make').hidden&&$('namer').hidden,top=stack[stack.length-1],talk=!!top&&(!$('say').hidden&&$('pick').hidden||!$('victory').hidden);if($('dp').hidden===pads){$('dp').hidden=$('act').hidden=$('bbt').hidden=!pads;$('ui').classList.toggle('pads',pads)}if(pads){$('act').classList.toggle('lit',!!w||!!top);$('bbt').classList.toggle('lit',!!top?.esc||talk)}if(q!==questNow){questNow=q;$('quest').hidden=!q;$('quest').textContent=q}}
+// A chooses, talks and opens things. B only closes menus and turns the page. They answer the moment a finger lands.
+// (On the title screen they wait for the finger to lift, because browsers only allow full screen then.)
+for(const[id,k]of[['act','a'],['bbt','b']]){const b=$(id),off=()=>{b.classList.remove('down');release(k)};let done=false;
+ b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);b.classList.add('down');done=scene!=='title';if(done)press(k)});
+ for(const n of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(n,off);
+ b.onclick=e=>{audioOn();if(e.detail&&done)return;press(k);release(k)}}
 // The eight ways to step. Diagonals need both sides clear, so nobody squeezes through a corner, and never start on ice.
 const STEPS=[...Object.keys(DIRS).map(d=>({x:DIRS[d][0],y:DIRS[d][1],go:[d]})),...['up','down'].flatMap(v=>['left','right'].map(h=>({x:DIRS[h][0],y:DIRS[v][1],go:[v,h],two:true})))];
 const corner=(x,y,d)=>!blocked(x+d.x,y)&&!blocked(x,y+d.y)&&!isIce(x,y)&&!isIce(x+d.x,y+d.y)&&!isIce(x+d.x,y)&&!isIce(x,y+d.y);
@@ -2265,7 +2284,7 @@ function make(had){$('make').hidden=false;const js=Object.keys(JOBS),redraw=[];
   const inp=el.querySelector('input'),b=el.querySelector('button');inp.value=d[0];inp.oninput=()=>d[0]=inp.value;
   const show=()=>{b.textContent=JOBS[d[1]].name+' ⟳';b.setAttribute('aria-label','Job: '+JOBS[d[1]].name+'. Change job');el.querySelector('small').textContent=JOBS[d[1]].about;el.querySelector('canvas').replaceWith(face(d[1]))};b.onclick=()=>{audioOn();sfx('move');const old=d[1];d[1]=js[(js.indexOf(old)+1)%js.length];const other=draft.findIndex((o,n)=>n!==i&&o[1]===d[1]);if(other>=0){draft[other][1]=old;redraw[other]()}show()};redraw[i]=show;show();return el}));
  $('go').textContent=had?'Begin (replaces your saved game)':'Begin the adventure';
- $('go').onclick=async()=>{audioOn();sfx('ok');document.activeElement?.blur();$('make').hidden=true;await lit(1);G={party:draft.map((d,i)=>newHero(d[0].trim()||['Rowan','Wren','Pip'][i],d[1])),gold:40,items:{potion:2,ether:0,feather:1},flags:{},v:2,map:'town',x:16,y:19,dir:'up',steps:16};begin();save();run(()=>say('','Night has fallen on Lanternbrook, and morning never came.\nTap where you want to walk, or use the arrows. Find Elder Bram. Follow the gold arrow!'))}}
+ $('go').onclick=async()=>{audioOn();sfx('ok');document.activeElement?.blur();$('make').hidden=true;await lit(1);G={party:draft.map((d,i)=>newHero(d[0].trim()||['Rowan','Wren','Pip'][i],d[1])),gold:40,items:{potion:2,ether:0,feather:1},flags:{},v:2,map:'town',x:16,y:19,dir:'up',steps:16};begin();save();run(async()=>{await say('','Night has fallen on Lanternbrook, and morning never came.\nTap where you want to walk, or use the arrows. Find Elder Bram. Follow the gold arrow!');if(touch)await say('','The A button talks to people, opens things and chooses.\nThe B button goes back and closes menus.')})}}
 const start=async d=>{loadArt();loadHeroes();loadGround();nextPics();requestAnimationFrame(frame);await lit(d&&d.G?2:0);if(d&&d.G){store.set(KEY,JSON.stringify(d.G));G=load();if(G)begin();else title()}else title()};
 window.claude?.hot?.snapshot?.(()=>G?{G}:{});
 if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data);
