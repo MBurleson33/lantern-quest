@@ -114,8 +114,8 @@ canvas.art{image-rendering:auto!important}.slot canvas.art{width:2.7em;justify-s
 /* wide-screen layout */
 #say{left:50%;right:auto;transform:translateX(-50%);width:min(96%,40em);bottom:2%;min-height:0;grid-template-rows:minmax(5.8em,auto)}
 #say img[hidden]+img+div{padding-left:.3em}
-#menu{inset:2% auto 2% 50%;transform:translateX(-50%);width:min(96%,46em)}
-#pick{width:min(66%,25em);max-height:calc(96% - 8.4em)}
+#menu{inset:2% calc(2% + var(--out)) 2% auto;width:min(96% - var(--out),46em)}
+#pick{right:calc(2% + var(--out));width:min(66%,25em);max-height:calc(96% - 8.4em)}
 #make{inset:2% auto auto 50%;transform:translateX(-50%);width:min(96%,46em);max-height:96%}
 #bat{height:min(38%,15em);grid-template-columns:min(49%,24em) min(49%,22em);grid-template-rows:minmax(0,1fr);justify-content:space-between;align-items:stretch;left:1.5%;right:1.5%;bottom:1.5%}
 #bat>.win{height:100%;min-height:0}#stat{padding-block:.5em}
@@ -126,7 +126,10 @@ canvas.art{image-rendering:auto!important}.slot canvas.art{width:2.7em;justify-s
 #title h1{margin:2.5cqh 0 0;line-height:0}#title h1 img{width:min(54cqw,82cqh);animation:bob3 3.2s ease-in-out infinite}
 @keyframes bob3{50%{transform:translateY(-1.2cqh)}}
 #title .win{width:min(70%,17em);bottom:4%}
-.back{grid-column:1/-1;color:var(--dim)!important;padding-left:.5em!important}
+/* the way out of any menu: always this button, always this corner */
+#back{position:absolute;right:2%;top:2%;z-index:5;width:5.6em;min-height:46px;padding:.2em 0;background:var(--gold);color:#3d2106;border:2px solid #fff3cf;border-radius:7px;font-weight:700;line-height:1.1;box-shadow:0 3px 0 #8a5a12;touch-action:manipulation}#back:active{transform:translateY(2px);box-shadow:0 1px 0 #8a5a12}
+#back kbd{display:block;font:400 max(12px,.7em)/1.1 inherit;font-family:inherit}.touch #back kbd{display:none}
+#ui{--out:calc(5.6em + 3%)}
 @media all{
  #slots{grid-template-columns:repeat(3,1fr)}
  .slot{grid-template-columns:1fr;justify-items:center;text-align:center;gap:.35em;background:#0e2a30;border-radius:8px;padding:.6em}
@@ -177,6 +180,7 @@ canvas.art{image-rendering:auto!important}.slot canvas.art{width:2.7em;justify-s
    <div id="dp" hidden><i></i><i></i><span style="left:52px;top:8px">▲</span><span style="left:52px;top:96px">▼</span><span style="left:8px;top:52px">◀</span><span style="left:96px;top:52px">▶</span></div>
    <div id="chart" class="win" hidden><h2><button tabindex="-1" aria-label="Map before">◀</button><span></span><button tabindex="-1" aria-label="Next map">▶</button></h2><div></div><p></p></div>
    <div id="quest" class="win" hidden></div>
+   <button id="back" tabindex="-1" hidden>◀ Back<kbd>Esc</kbd></button>
    <div id="fade"></div>
   </div>
  </div>
@@ -1452,7 +1456,7 @@ function tidyLabels(paper){const box=boxOf,P=box(paper),taken=[...paper.querySel
 function mapScreen(){return new Promise(res=>{const el=$('chart'),box=el.querySelector('div'),all=Object.keys(MAPS).filter(k=>!MAPS[k].room&&(G.flags['been:'+k]||k===G.map));let i=Math.max(0,all.indexOf(outside()[0]));
  const show=()=>{const k=all[i],m=MAPS[k],n=Object.keys(m.chests||{}),got=n.filter(c=>opened(c,k)).length;el.querySelector('h2 span').textContent=m.name;box.replaceChildren(mapPage(k,box));{const p=box.firstChild;tidyLabels(p);Promise.allSettled([...p.querySelectorAll('img')].map(x=>x.decode())).then(()=>p.isConnected&&tidyLabels(p))}el.querySelector('p').textContent=(n.length?got===n.length?'\u2714 All the treasure here is found!':`Treasure found here: ${got} of ${n.length}`:k===outside()[0]?'You are here':'')};
  const turn=d=>{i=(i+d+all.length)%all.length;sfx('move');show()};el.querySelectorAll('h2 button').forEach((b,n)=>{b.hidden=all.length<2;b.onclick=e=>{e.stopPropagation();turn(n?1:-1)}});
- el.hidden=false;show();const h=k=>{if(k==='left'||k==='right')return all.length>1&&turn(k==='left'?-1:1);if(k!=='a'&&k!=='b')return;stack.splice(stack.indexOf(h),1);el.hidden=true;box.replaceChildren();el.onclick=null;sfx('move');res()};stack.push(h);el.onclick=()=>h('a')})}
+ el.hidden=false;show();const h=k=>{if(k==='left'||k==='right')return all.length>1&&turn(k==='left'?-1:1);if(k!=='a'&&k!=='b')return;stack.splice(stack.indexOf(h),1);el.hidden=true;box.replaceChildren();el.onclick=null;sfx('move');res()};h.esc=true;stack.push(h);el.onclick=()=>h('a')})}
 const lantern=[0,1].map(lit=>sprite(24,40,p=>{p.r(9,28,6,8,'#5a5f70');p.r(5,35,14,4,'#777d90');p.r(3,37,18,3,'#5a5f70');p.r(5,10,14,18,lit?'#ffd45a':'#2a3a4c');if(lit){p.e(12,20,5,7,'#fff6c8',1);p.e(12,22,3,4,'#ff9a30',1)}p.r(4,26,16,3,'#8a6420');p.r(4,8,16,3,'#c89a3c');p.r(7,5,10,3,'#c89a3c');p.r(10,1,4,4,'#8a6420');p.r(5,10,1,17,'#8a6420');p.r(18,10,1,17,'#8a6420')}));
 
 for(const k of['swipes','goat','prickle','fuzzle','mumbles','clack','rattler','bandit','snips','twirl','buzzbeak','boulderback','cinder','hush'])FOES[k]=FOES.gloop;                          // until their pictures load
@@ -1641,12 +1645,11 @@ function choose(el,items,{cancel=true,start=0,cols=1,onMove}={}){return new Prom
  let i=Math.min(start,items.length-1);
  const bs=items.map((it,n)=>{const b=document.createElement('button');b.tabIndex=-1;if(it.pic){const i=new Image();i.alt='';i.src=`art/item-${it.pic}.png`;b.append(i)}else if(it.icon){const i=ICON[it.icon],c=canv(16,16);c.getContext('2d').drawImage(i,0,0);b.append(c)}const s=document.createElement('span');s.textContent=it.t;if(it.sub){const d=document.createElement('small');d.textContent=it.sub;s.append(d)}b.append(s);if(it.r!=null){const e=document.createElement('em');e.textContent=it.r;if(it.rc)e.className=it.rc;if(it.say)e.setAttribute('aria-label',it.say);b.append(e)}if(it.off)b.classList.add('off');
   b.onclick=()=>{audioOn();i=n;show();done(n)};b.onpointerenter=e=>{if(e.pointerType==='mouse'&&i!==n){i=n;show()}};box.append(b);return b});
- if(cancel&&cols!==3&&!/^(Done|Close|No thanks|Not right now)$/.test(items[items.length-1]?.t)){const b=document.createElement('button');b.className='back';b.tabIndex=-1;b.textContent='◀ Back';b.onclick=()=>{if(stack[stack.length-1]===h){sfx('move');end(-1)}};box.append(b)}
  const show=()=>{bs.forEach((b,n)=>b.classList.toggle('on',n===i));bs[i]?.scrollIntoView({block:'nearest'});onMove?.(i)};
  const end=v=>{stack.splice(stack.indexOf(h),1);box.remove();res(v)};
  const done=n=>{if(stack[stack.length-1]!==h)return;if(items[n].off){sfx('move');return}sfx('ok');end(n)};
  const h=k=>{if(k==='a')done(i);else if(k==='b'){if(cancel){sfx('move');end(-1)}}else{const d={up:-cols,down:cols,left:-1,right:1}[k];if(cols===1&&(k==='left'||k==='right'))return;const n=items.length;i=cols===3&&(k==='up'||k==='down')?(i<3?Math.min(i+3,n-1):i-3):(i+d+n)%n;sfx('move');show()}};
- h.pick=done;stack.push(h);show()})}
+ h.pick=done;h.esc=cancel;stack.push(h);show()})}
 const setFace=who=>{const f=faceOf(who);$('say').querySelectorAll('img').forEach((im,i)=>{im.hidden=!f;if(f)im.src=`art/face-${f}${i?'-talk':''}.png`})};
 // While words appear, the mouth opens and closes and each person has their own little voice (notes per second, pitch).
 const VOICE={shimmy:420,'sad-cinder':112,cinder:90,'pal-cinder':130,hank:100,pilar:350,juno:440,ezra:140,tobi:540,marigold:315,reed:185,'pal-moth':105,'pal-hush':120,maeve:310,tuck:400,hush:120,juniper:460,alder:170,bo:130,bix:260,bram:150,poppy:520,fenn:230,nell:330,moss:290,tumble:380,dot:210,moth:105,knight:300,lamplighter:350,healer:330,ranger:370};
@@ -1716,7 +1719,7 @@ async function openMenu(){
   if(n===6){G.easy=!G.easy;save();continue}
   if(n===5){const ok=save();$('minfo').textContent=ok?'Saved!':'This browser would not save.';sfx('chest');await wait(900)}
   if(n===3){await gearMenu($('mside'));continue}
-  if(n===2){heroList(true);await new Promise(r=>{const h=k=>{if(k==='a'||k==='b'){stack.pop();$('mside').onclick=null;r()}};stack.push(h);$('mside').onclick=()=>h('a')})}
+  if(n===2){heroList(true);await new Promise(r=>{const h=k=>{if(k==='a'||k==='b'){stack.pop();$('mside').onclick=null;r()}};h.esc=true;stack.push(h);$('mside').onclick=()=>h('a')})}
   if(n===0)for(;;){const s=$('mside'),k=Object.keys(ITEMS).filter(i=>G.items[i]>0);s.replaceChildren();if(!k.length){s.textContent='The bag is empty.';await wait(900);break}
    const i=await choose(s,k.map(x=>({t:ITEMS[x].name,sub:ITEMS[x].about,pic:ITEMS[x].pic,r:'×'+G.items[x]})));if(i<0)break;const it=ITEMS[k[i]],t=await friend(s,it.to);if(t<0)continue;if(useOn(it,G.party[t],0)){G.items[k[i]]--;sfx('heal')}else{s.textContent='That would not do anything right now.';await wait(900)}}
   if(n===1)for(;;){const s=$('mside');s.replaceChildren();const l=[];G.party.forEach(h=>{if(h.hp>0)known(h).forEach(k=>{const p=SPELLS[k];if(p.heal||p.raise)l.push({t:h.name+': '+p.name,sub:p.about,r:p.mp+' SP',h,p,off:h.mp<p.mp})})});if(!l.length){s.textContent='Nobody has a healing gift yet.';await wait(1100);break}
@@ -1947,15 +1950,18 @@ function walkTo(tx,ty){const m=map();
  while(q.length){const[x,y]=q.shift();if(goalBlocked?Math.abs(x-tx)+Math.abs(y-ty)===1:x===tx&&y===ty){end=[x,y];break}for(const d of STEPS){const X=x+d.x,Y=y+d.y,k=key(X,Y);if(k in from||d.two&&!corner(x,y,d)||isIce(X,Y)&&!(X===tx&&Y===ty)||at(m,X,Y)==='t'&&at(m,G.x,G.y)!=='t'&&!(X===tx&&Y===ty)||!m.rows[Y]?.[X]||blocked(X,Y)||(m.exits[at(m,X,Y)]&&!(X===tx&&Y===ty)))continue;from[k]=[x,y,d.go];q.push([X,Y])}}
  if(!end)return;const path=[];let k=key(...end);while(from[k]){path.unshift(from[k][2]);k=key(from[k][0],from[k][1])}
  trip={map:G.map,npc,path,x:tx,y:ty,face:goalBlocked?Object.keys(DIRS).find(d=>end[0]+DIRS[d][0]===tx&&end[1]+DIRS[d][1]===ty):null}}
-$('scr').addEventListener('pointerdown',e=>{if(e.target.closest('.win,button,input,#dp'))return;audioOn();const b=boxOf($('scr')),[px,py]=glass(e),x=(px-b.x)/b.width*W,y=(py-b.y)/b.height*H;
+$('scr').addEventListener('pointerdown',e=>{if(e.target.closest('.win,button,input,#dp'))return;audioOn();if(!$('say').hidden&&$('pick').hidden&&$('say').onclick)return $('say').onclick();const b=boxOf($('scr')),[px,py]=glass(e),x=(px-b.x)/b.width*W,y=(py-b.y)/b.height*H;
  if(scene==='battle'&&bt?.picking&&bt.picking.length>1){const l=bt.picking,d=l.map(f=>{const[a,c]=spot(f);return Math.hypot(a-x,c-y)}),n=d.indexOf(Math.min(...d));if(d[n]<34)stack[stack.length-1]?.pick?.(n);return}
  if(scene==='map'&&!busy&&!stack.length)walkTo(Math.floor((x+camX)/T),Math.floor((y+camY)/T))});
 const actWord=()=>{const m=map(),x=G.x+DIRS[G.dir][0],y=G.y+DIRS[G.dir][1],c=at(m,x,y);if(who(m,c))return'Talk to '+m.people[c].name;if(m.knock?.[c]&&!G.flags['open:'+m.shops[c]])return'Knock on the door';if(m.exits[c]?.closed||m.exits[c]?.wait&&shut(m.exits[c]))return'Look closer';if(findAt(m,c))return findAt(m,c).q!=='penguins'?'Pick it up':'Hello, little penguin!';if(m.works&&'5678'.includes(c))return'Turn the wheel';if(m.works&&(POOLS[c]||'hli'.includes(c)))return'Look closer';if(c==='Q'&&G.map==='dam')return'Face the dragon';if(extraAt(m,x,y)?.art)return'Look at the lantern';if(m.bells?.[c])return'Ring the bell';if(m.bells&&c==='4')return'Look at the music stand';if(c==='Q'&&G.map==='nest')return G.flags.ch2won?'':'Talk to Hush';if(m.snow&&c==='K')return G.flags.ch2won?'Talk to Hush':'Look at the bell';if(m.chests?.[c])return opened(c)?'':'Open the chest';if(m.shops?.[c])return m.room?'Ring the bell':'Go inside';if(m.room)return m.looks[c]!=null?G.map==='haveninn'&&c==='t'?'Play the piano':'Look closer':'';if(m.signs?.[c])return'Read the sign';if(c==='L'&&Q('lamb')===1)return'Hello, little lamb!';if(m.sand&&'KjTyw'.includes(c))return{K:'Look in the well',j:'Look in the jars',T:'Look at the cactus',y:'Look at the cactus',w:'Look closer'}[c];return{U:'Look at the big crystal',K:'Look at the lantern',O:'Drink from the spring',G:G.flags.gate?'':G.flags.key?'Use the key':'Look at the gate',Q:G.flags.won?'':'Face the Moth King'}[c]||''};
-const touch=matchMedia('(pointer:coarse)').matches;
+// Touch screens get the walking pad and the A button. A laptop or tablet that also has a mouse gets them at the first touch.
+let touch=matchMedia('(pointer:coarse)').matches;document.documentElement.classList.toggle('touch',touch);
+addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&!touch){touch=true;mapNow=null;document.documentElement.classList.add('touch')}},true);
+$('back').onclick=()=>{audioOn();const h=stack[stack.length-1];if(h?.esc)h('b')};
 $('menub').onclick=()=>{audioOn();if(!stack.length&&!busy&&!move)run(openMenu)};
 let actNow='',questNow='',mapNow=false;
 $('mapb').onclick=()=>{audioOn();if(!stack.length&&!busy&&!move)run(mapScreen)};
-function helpers(){const on=scene==='map'&&!busy&&!stack.length&&G,w=on&&!move&&!trip?actWord():'',q='';if(w!==actNow){actNow=w;$('act').classList.toggle('lit',!!w);$('act').setAttribute('aria-label',w||'Action')}if(!!on!==mapNow){mapNow=!!on;$('top').hidden=!on;$('dp').hidden=$('act').hidden=!on||!touch}if(q!==questNow){questNow=q;$('quest').hidden=!q;$('quest').textContent=q}}
+function helpers(){const out=!stack[stack.length-1]?.esc;if($('back').hidden!==out)$('back').hidden=out;const on=scene==='map'&&!busy&&!stack.length&&G,w=on&&!move&&!trip?actWord():'',q='';if(w!==actNow){actNow=w;$('act').classList.toggle('lit',!!w);$('act').setAttribute('aria-label',w||'Action')}if(!!on!==mapNow){mapNow=!!on;$('top').hidden=!on;$('dp').hidden=$('act').hidden=!on||!touch}if(q!==questNow){questNow=q;$('quest').hidden=!q;$('quest').textContent=q}}
 $('act').onclick=()=>{audioOn();if(!stack.length&&!busy&&!move)run(interact)};
 // The eight ways to step. Diagonals need both sides clear, so nobody squeezes through a corner, and never start on ice.
 const STEPS=[...Object.keys(DIRS).map(d=>({x:DIRS[d][0],y:DIRS[d][1],go:[d]})),...['up','down'].flatMap(v=>['left','right'].map(h=>({x:DIRS[h][0],y:DIRS[v][1],go:[v,h],two:true})))];
