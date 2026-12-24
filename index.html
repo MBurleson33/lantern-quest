@@ -11,6 +11,8 @@
 <style>
 @font-face{font-family:"Pixelify Sans";src:url(fonts/pixelify-sans-ext.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1EFF,U+20A0-20C0}
 @font-face{font-family:"Pixelify Sans";src:url(fonts/pixelify-sans.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* Clearer numbers: in the lettering font, 2 looks like 8, 5 looks like S and 7 looks like 1 */
+@font-face{font-family:"Pixelify Sans";src:url(fonts/numbers.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+30-39;size-adjust:115%}
 :root{color-scheme:dark;--win:#12343b;--win2:#1d4d55;--cream:#fbeecb;--gold:#ffc145;--dim:#9fc0b8}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -2137,7 +2139,7 @@ async function settings(el){let at=0;const bars=v=>v?'\u25a0'.repeat(v)+'\u25a1'
   else if(full&&n===3){el.textContent='One moment...';if(!await fullScreen()){el.textContent='Press the Esc key to leave full screen.';await wait(2600)}}
   else{if(!save()){el.textContent='This browser would not save, so let\u2019s stay here.';await wait(2200);continue}await fade(true);$('menu').hidden=true;setTimeout(()=>{G=null;move=null;trip=null;title();fade(false)});return true}}}
 async function openMenu(){
- sfx('ok');$('menu').hidden=false;let at=0;
+ sfx('ok');$('place').hidden=true;$('menu').hidden=false;let at=0;
  for(;;){heroList();$('minfo').textContent=G.gold+' gold';const n=await choose($('mlist'),[{t:'Items'},{t:'Gifts'},{t:'Heroes'},{t:'Gear',r:G.party.some(h=>['wpn','arm','chm'].some(k=>upgrade(h,k)))?'new!':null},{t:'Quests'},{t:'Save'},{t:'Settings'}],{start:at});if(n<0)break;at=n;
   if(n===4){const el=$('mside'),row=(h,t,c,pic)=>{const d=document.createElement('div');d.className='q '+c+(pic?' pic':'');if(pic){const i=new Image();i.alt='';i.src=`art/item-${pic}.webp`;d.append(i)}const b=document.createElement('b'),m=document.createElement('small');b.textContent=h;m.textContent=t;d.append(b,m);return d};const mine=Object.keys(SIDE).filter(k=>Q(k));el.replaceChildren(...(G.flags.won?[...(G.flags.ch3won?[row('The Town With No Time',G.flags.ch4won?'You brought back three o\u2019clock!':quest()[0],G.flags.ch4won?'fin':'main'),row('The Thirsty River','You brought back the water!','fin')]:G.flags.ch2won?[row('The Thirsty River',quest()[0],'main')]:[]),G.flags.ch2won?row('The Quiet Snow','You brought back the songs!','fin'):row('The Quiet Snow',quest()[0],'main'),row('The Great Lantern','You brought back the light!','fin')]:[row('The Great Lantern',quest()[0],'main')]),...mine.map(k=>row(SIDE[k].name,Q(k)===3?SIDE[k].reward:SIDE[k].goal[Q(k)-1],Q(k)===3?'fin':'',Q(k)===3&&SIDE[k].pic)));if(mine.length<(G.flags.ch4?14:G.flags.ch3?11:G.flags.ch2?8:4))el.append(row('More to do','Look for a gold ! over people in town who need help.','more'));await new Promise(r=>{el.scrollTop=0;const h=k=>{if(k==='up'||k==='down')el.scrollBy({top:k==='up'?-70:70});if(k==='a'||k==='b'){stack.pop();el.onclick=null;r()}};h.esc=true;stack.push(h);el.onclick=()=>h('a')});continue}
   if(n===6){if(await settings($('mside')))return;continue}
