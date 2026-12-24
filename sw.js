@@ -179,6 +179,8 @@ const FILES={
 "art/fx-hit.webp": "7f2f9dcb2e0a",
 "art/fx-ice.webp": "a9142aef8867",
 "art/fx-light.webp": "43f9f825676a",
+"art/fx-lion.webp": "7107e43e28cd",
+"art/fx-lionleap.webp": "2bf81f0425f7",
 "art/fx-puff.webp": "6ccbc2e07e3a",
 "art/fx-slash.webp": "3fc3cbc507e4",
 "art/gate.webp": "2e7432dc38db",
