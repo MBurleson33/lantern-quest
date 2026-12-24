@@ -1651,9 +1651,9 @@ function drawDizzy(job,x,foot){const im=ART['ko-'+job],st=ART['ko-star'];if(!im)
 // Battle poses. The number is where the left edge of each picture goes, so the body stays in one place. Heroes without poses use their one battle picture.
 const POSES={ranger:{windup:-12.1,swing:-17.5,guard:-12.4,ouch:-16.6,cheer:-11.9},healer:{windup:-14.7,swing:-28.1,guard:-17.2,ouch:-19.6,cheer:-15.8},knight:{windup:-10.7,swing:-26.4,guard:-15,ouch:-16,cheer:-12.1},lamplighter:{windup:-10.5,swing:-24.8,guard:-13.5,ouch:-15.8,cheer:-14.6}};
 // Boss poses: how far to nudge each picture so the body stays put. special is for tricks that hit everybody.
-const BOSS_POSES={hush:{special: [-8.9, -4.0], attack: [-32.2, -11.8], ouch: [6.8, 0.2]},moth:{special: [14.3, 6.2], attack: [-10.9, 1.4], ouch: [12.8, 4.5]}};
+const BOSS_POSES={cinder:{special: [2.8, -3.5], attack: [8.7, 5.2], ouch: [-1.2, -5.9]},hush:{special: [-8.9, -4.0], attack: [-32.2, -11.8], ouch: [6.8, 0.2]},moth:{special: [14.3, 6.2], attack: [-10.9, 1.4], ouch: [12.8, 4.5]}};
 function bossPose(f){const l=BOSS_POSES[f.kind];if(!l||seen(f)<=0)return'';const has=n=>l[n]&&ART[f.kind+'-'+n]?n:'';if(bt.flash===f&&tick-bt.flashT<430||f.dizzy)return has('ouch');if(bt.lunge?.u===f&&tick-bt.lunge.t<460)return has('attack');
- const d=bt.doing;if(d?.u===f)return d.k==='fight'?'':['slam','flurry','toss','fling'].includes(d.k)?has('attack'):has('special');return f.charged||f.zoom?has('special'):''}
+ const d=bt.doing;if(d?.u===f)return d.k==='fight'?'':['slam','flurry','toss','fling'].includes(d.k)?has('attack'):f.kind==='cinder'&&d.k!=='breath'?d.k==='windup'?'':has('attack'):has('special');return f.kind!=='cinder'&&(f.charged||f.zoom)?has('special'):''}
 // Which pose a hero is in right now
 function poseOf(h){if(!bt||!POSES[h.job]||seen(h)<=0)return'';const since=o=>o?.u===h?tick-o.t:1e9;
  if(bt.won)return Math.sin((tick-bt.won)/170+G.party.indexOf(h)*.9)>-.35||still?'cheer':'';
@@ -2709,7 +2709,7 @@ const FXD={mothew:2300,snowball:260,slash:260,bigslash:340,arrow:200,fireball:26
 const fx=(k,x,y,o={})=>bt?.fxs.push({k,x,y,t:tick,d:FXD[k],n:Math.random()*99|0,...o});
 const shake=a=>{if(!still&&bt)bt.shake={a,t:tick}},glow=c=>{if(!still&&bt)bt.glow={c,t:tick}};
 const mid=u=>{const[x,y]=spot(u);return isHero(u)?[x,y-1]:u.boss?[x,y-2]:[x,y-3]};
-const lunge=(u,x,y,f=.55)=>{const[a,b]=mid(u);bt.lunge={u,t:tick,x:(x-a)*f,y:(y-b)*f}};
+const lunge=(u,x,y,f=.55)=>{const[a,b]=mid(u);if(u.boss&&BOSS_POSES[u.kind])f*=u.kind==='cinder'?.5:.85;bt.lunge={u,t:tick,x:(x-a)*f,y:(y-b)*f}};
 async function strike(e){const[x,y]=mid(e.t),u=bt.actor||e.t;if(isHero(u)&&!isHero(e.t))bt.strike={u,t:tick};const [a,b]=mid(u),big=e.t.boss?1.5:1;
  switch(e.fx){
   case'slash':lunge(u,x,y);await wait(110);sfx('swoosh');fx('slash',x,y,{r:27*big});await wait(90);break;
