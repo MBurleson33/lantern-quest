@@ -16,6 +16,7 @@ const FILES={
 "art/bones.webp": "83c95a4f6ba8",
 "art/boulder.webp": "e02237f0fa3e",
 "art/boulderback.webp": "9b12100d1733",
+"art/bram-walk.webp": "ed7d764d6340",
 "art/bram.webp": "822dc8515284",
 "art/bridge.webp": "839b2408a6b5",
 "art/buzzbeak.webp": "2c2f98756471",
