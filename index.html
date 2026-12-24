@@ -30,7 +30,7 @@ canvas#c{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixela
 #ui{position:absolute;inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);font-size:clamp(15px,3cqmin,25px)}
 .win{background:var(--win);border:2px solid var(--cream);border-radius:7px;box-shadow:inset 0 0 0 2px var(--win),inset 0 0 0 3px var(--win2);padding:.5em .6em}
 /* see-through walking pad, for touch screens */
-#dp{position:absolute;left:calc(8px - var(--sl)*.6);bottom:14px;width:150px;height:150px;z-index:7;transform-origin:0 100%;transform:scale(var(--k));touch-action:none;opacity:.62;border-radius:50%;background:rgba(8,26,30,.45)}
+#dp{position:absolute;left:calc(8px - var(--sl)*.6);bottom:14px;width:150px;height:150px;z-index:7;transform-origin:0 100%;transform:scale(var(--k));touch-action:none;opacity:.32;border-radius:50%;background:rgba(8,26,30,.45)}#dp:active{opacity:.5}
 #dp i{position:absolute;background:#fbeecb;border-radius:9px}
 #dp i:first-child{left:52px;top:8px;width:46px;height:134px}#dp i:nth-child(2){top:52px;left:8px;height:46px;width:134px}
 #dp span{position:absolute;color:#12343b;font-size:18px;width:46px;height:46px;display:grid;place-items:center}
@@ -52,9 +52,9 @@ canvas#c{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixela
 #say::after{content:"";position:absolute;right:.7em;bottom:.6em;border:.35em solid transparent;border-top:.5em solid var(--gold);animation:bob .7s steps(2) infinite}
 @keyframes bob{50%{transform:translateY(.2em)}}
 /* A and B, like a handheld. On touch screens the pad and the two buttons are always there, on top of everything, and the windows sit between them. */
-#act,#bbt{position:absolute;width:66px;height:66px;border-radius:50%;background:rgba(8,26,30,.5);color:#fbeecb;border:3px solid rgba(251,238,203,.7);font-weight:700;font-size:26px;line-height:1;padding:0;opacity:.7;touch-action:none;z-index:7;transform-origin:100% 100%;transform:scale(var(--k))}
+#act,#bbt{position:absolute;width:66px;height:66px;border-radius:50%;background:rgba(8,26,30,.5);color:#fbeecb;border:3px solid rgba(251,238,203,.7);font-weight:700;font-size:26px;line-height:1;padding:0;opacity:.3;touch-action:none;z-index:7;transform-origin:100% 100%;transform:scale(var(--k))}
 #act{right:calc(6px - var(--sr)*.6);bottom:calc(14px + 70px*var(--k))}#bbt{right:calc(6px - var(--sr)*.6 + 62px*var(--k));bottom:14px}
-#act.lit{background:var(--gold);color:#4a2308;border-color:#fff3cf;opacity:1}#bbt.lit{background:#d8452e;border-color:#ffd9c9;opacity:1}#act.down,#bbt.down{filter:brightness(1.35)}
+#act.lit{background:var(--gold);color:#4a2308;border-color:#fff3cf;opacity:.5}#bbt.lit{background:#d8452e;border-color:#ffd9c9;opacity:.5}#act.down,#bbt.down{opacity:.85}
 #scr{--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--k:1}
 @container (max-width:740px){#ui{--k:.8}}
 @keyframes bob2{50%{transform:translate(-50%,-.25em)}}
@@ -122,10 +122,10 @@ canvas.art{image-rendering:auto!important}.slot canvas.art{width:2.7em;justify-s
 #say img[hidden]+img+div{padding-left:.3em}
 #menu{inset:2% calc(2% + var(--out)) 2% auto;width:min(96% - var(--out),46em)}
 #pick{right:calc(2% + var(--out));width:min(66%,25em);max-height:calc(96% - 8.4em)}
-#make{inset:2% auto auto 50%;transform:translateX(-50%);width:min(96%,46em);max-height:96%}
+#make{inset:50% auto auto 50%;transform:translate(-50%,-50%);width:min(96%,46em);max-height:96%}
 #bat{height:min(38%,15em);grid-template-columns:min(49%,24em) min(49%,22em);grid-template-rows:minmax(0,1fr);justify-content:space-between;align-items:stretch;left:1.5%;right:1.5%;bottom:1.5%}
 #bat>.win{height:100%;min-height:0}#stat{padding-block:.5em}
-#top{position:absolute;right:2%;top:2%;display:flex;gap:.5em}
+#top{position:absolute;inset:2%;pointer-events:none}#top button{position:absolute;top:0;pointer-events:auto}#mapb{right:0}#top #menub{left:50%;transform:translateX(-50%);border-radius:99px;padding-inline:1.5em;letter-spacing:.06em;opacity:.8}
 #top button{background:var(--win);color:var(--cream);border:2px solid var(--cream);border-radius:7px;padding:.3em .8em;min-height:42px;font-weight:600}
 #quest{max-width:min(56%,26em)}
 #chart{width:min(96%,60em);inset:2% auto 2% 50%;transform:translateX(-50%)}
@@ -141,7 +141,8 @@ canvas.art{image-rendering:auto!important}.slot canvas.art{width:2.7em;justify-s
 @media all{
  #slots{grid-template-columns:repeat(3,1fr)}
  .slot{grid-template-columns:1fr;justify-items:center;text-align:center;gap:.35em;background:#0e2a30;border-radius:8px;padding:.6em}
- .slot canvas,.slot canvas.art{grid-row:auto;width:min(4.4em,17cqh)}.slot div{flex-direction:column;width:100%}.slot input{width:100%;text-align:center}
+ .slot{grid-template-rows:auto auto minmax(2.8em,auto)}.slot small{line-height:1.3}
+ .slot canvas,.slot canvas.art{grid-row:auto;height:min(6.6em,25cqh);width:auto}.slot div{flex-direction:column;width:100%}.slot input{width:100%;text-align:center}
 }
 @media (pointer:coarse){#say{width:min(96%,44em)}}
 /* descriptions, levels and the victory card */
@@ -191,7 +192,7 @@ canvas.art{image-rendering:auto!important}.slot canvas.art{width:2.7em;justify-s
    <div id="prize" hidden><i></i><img alt=""></div>
    <div id="say" class="win" hidden><img alt="" hidden><img alt="" class="lips" hidden><div><h4></h4><p></p></div></div>
    <button id="bbt" tabindex="-1" aria-label="B: back" hidden>B</button><button id="act" tabindex="-1" hidden>A</button>
-   <div id="top" hidden><button id="mapb">Map</button><button id="menub">Menu</button></div>
+   <div id="top" hidden><button id="mapb">Map</button><button id="menub">START</button></div>
    <div id="dp" hidden><i></i><i></i><span style="left:52px;top:8px">▲</span><span style="left:52px;top:96px">▼</span><span style="left:8px;top:52px">◀</span><span style="left:96px;top:52px">▶</span></div>
    <div id="chart" class="win" hidden><h2><button tabindex="-1" aria-label="Map before">◀</button><span></span><button tabindex="-1" aria-label="Next map">▶</button></h2><div></div><p></p></div>
    <div id="quest" class="win" hidden></div>
@@ -1529,7 +1530,7 @@ addEventListener('blur',()=>{for(const k in held)held[k]=false});
  for(const n of['pointerup','pointercancel'])dp.addEventListener(n,()=>{on=false;set([])})}
 
 // Sound: a tiny two-voice chip player. Each note is one eighth; - holds, . rests
-let ac=null,mute=store.get('lanternquest.mute')==='1',song=null,timer=0,pos=0,next=0;
+let ac=null,mute=false,loud=(store.get('lanternquest.loud')||(store.get('lanternquest.mute')==='1'?'00':'33')).split('').map(Number),song=null,timer=0,pos=0,next=0;
 /* ---- The music. Every song is written out here and played live, the way an old game console did it: two melody voices, a bass and drums.
    beat = speed. bar = eighth notes in a bar (8, or 6 for a waltz). Each part has chords ("ch", one per bar, or two with a comma)
    and a tune ("m", bars split by |, "-" holds a note, "." rests). bass, arp and drum pick the backing pattern. ---- */
@@ -1636,16 +1637,16 @@ const hisses=new WeakMap();function hissFor(c){let b=hisses.get(c);if(!b){b=c.cr
 // In chapter two the music comes back one voice at a time: tune and bass first, then harmony, then everything
 const muffled=(e,k)=>{if(!['snow','haven','icy'].includes(k))return false;const n=G?.flags.songs||0;return n<2&&!['lead','bass'].includes(e.v)||n<3&&(e.v==='t'||e.v==='harm')};
 let musicOut=null,spots={};
-let hiss=null;function noise(f,t,d,v,to){if(!hiss){hiss=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const b=hiss.getChannelData(0);for(let i=0;i<b.length;i++)b[i]=Math.random()*2-1}const o=ac.createBufferSource(),l=ac.createBiquadFilter(),g=ac.createGain();o.buffer=hiss;o.loop=true;l.type='bandpass';l.Q.value=.8;l.frequency.setValueAtTime(f,t);l.frequency.exponentialRampToValueAtTime(to||f,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0006,t+d);o.connect(l).connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.02)}
-function tone(f,t,d,type,v,to){if(type==='noise')return noise(f,t,d,v,to);const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0006,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.02)}
+let hiss=null;function noise(f,t,d,v,to){if(!hiss){hiss=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const b=hiss.getChannelData(0);for(let i=0;i<b.length;i++)b[i]=Math.random()*2-1}const o=ac.createBufferSource(),l=ac.createBiquadFilter(),g=ac.createGain();o.buffer=hiss;o.loop=true;l.type='bandpass';l.Q.value=.8;l.frequency.setValueAtTime(f,t);l.frequency.exponentialRampToValueAtTime(to||f,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0006,t+d);o.connect(l).connect(g).connect(speaker());o.start(t);o.stop(t+d+.02)}
+function tone(f,t,d,type,v,to){if(type==='noise')return noise(f,t,d,v,to);const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0006,t+d);o.connect(g).connect(speaker());o.start(t);o.stop(t+d+.02)}
 function audioOn(){if(mute)return;try{if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();next=ac.currentTime+.05}if(ac.state==='suspended')ac.resume();if(!timer)timer=setInterval(seq,60)}catch{mute=true}}
 // Chapter two: with one song found the music is barely there above the wind, with two it grows, and with all three it is back in full.
 // For a few seconds after finding a song it swells right up, then settles.
 const SNOWY=new Set(['snow','haven','icy','hall','tower']);let swell=0,gust=0;
 const loudness=()=>{const n=G?.flags.songs||0;return !SNOWY.has(song)||n>2||Date.now()<swell?.9:n===2?.52:.24};
 const windiness=()=>{const n=G?.flags.songs||0;return G?.flags.ch2won?0:song==='hush'?.045:SNOWY.has(song)?[.045,.04,.02,0][n]:0};
-function seq(){if(!song||!ac||ac.state!=='running'||document.hidden)return;const S=arrange(song),step=15/S.beat;if(!musicOut){musicOut=ac.createGain();musicOut.gain.value=loudness();musicOut.connect(ac.destination)}
- const vol=loudness();if(vol!==musicOut.want){musicOut.want=vol;musicOut.gain.setTargetAtTime(vol,ac.currentTime,SNOWY.has(song)?.9:.05)}
+function seq(){if(!song||!ac||ac.state!=='running'||document.hidden)return;const S=arrange(song),step=15/S.beat;if(!musicOut){musicOut=ac.createGain();musicOut.gain.value=loudness()*loud[0]/3;musicOut.connect(ac.destination)}
+ const vol=loudness()*loud[0]/3;if(vol!==musicOut.want){musicOut.want=vol;musicOut.gain.setTargetAtTime(vol,ac.currentTime,SNOWY.has(song)?.9:.05)}
  const wind=windiness();if(wind&&ac.currentTime>=gust){noise(320,ac.currentTime+.02,3.6,wind,620);gust=ac.currentTime+3.4}
  if(next<ac.currentTime)next=ac.currentTime+.03;
  while(next<ac.currentTime+.18){if(!S.quiet)for(const e of S.ev[pos]||[])if(!muffled(e,song))voice(ac,musicOut,e,next,step,S);if(++pos>=S.len)pos=S.from;next+=step}}
@@ -1655,7 +1656,9 @@ const play=s=>{if(s==='hush'&&G?.flags.songs>0)s='snow';if(song===s)return;if(KE
 const songHere=()=>{const m=map();return G.map==='world'&&inWoods(G.x,G.y)?'woods':m.thaw&&G.flags.songs>0?m.thaw:m.song};
 const SFX={key:[[1400,.04,'square',.07],[900,.05,'square',.07],[420,.14,'noise',.32,900]],swoosh:[[700,.16,'noise',.3,3200]],bigswoosh:[[400,.12,'noise',.35,1800],[1200,.22,'noise',.45,300]],arrow:[[2400,.12,'noise',.22,900]],fireball:[[500,.26,'noise',.25,1100]],boom:[[260,.42,'noise',.7,60]],zap:[[1800,.05,'square',.06,300],[2600,.06,'square',.06,200],[900,.2,'noise',.45,120]],ice:[[1568,.06,'triangle',.1],[2093,.06,'triangle',.1],[2637,.06,'triangle',.1],[3136,.16,'triangle',.08]],shine:[[784,.08,'triangle',.1],[1047,.08,'triangle',.1],[1319,.08,'triangle',.1],[1568,.3,'triangle',.1]],wind:[[300,.5,'noise',.35,1300]],coins:[[1760,.06,'square',.04],[2349,.06,'square',.04],[1976,.06,'square',.04],[2637,.12,'square',.04]],baa:[[430,.1,'sawtooth',.05,470],[450,.1,'sawtooth',.05,400],[430,.1,'sawtooth',.05,450],[430,.2,'sawtooth',.05,340]],guard:[[392,.1,'triangle',.12],[587,.1,'triangle',.12],[784,.25,'triangle',.12]],move:[[520,.04,'square',.02]],ok:[[660,.05,'square',.03],[990,.07,'square',.03]],hit:[[220,.12,'sawtooth',.08,60]],crit:[[500,.08,'square',.07,200],[180,.2,'sawtooth',.1,50]],ouch:[[140,.18,'square',.07,55]],heal:[[523,.09,'triangle',.12],[659,.09,'triangle',.12],[784,.16,'triangle',.12]],magic:[[300,.25,'sawtooth',.05,1400]],chest:[[523,.08,'square',.04],[659,.08,'square',.04],[784,.08,'square',.04],[1047,.2,'square',.04]],fight:[[200,.12,'square',.06,800],[200,.12,'square',.06,800],[200,.2,'square',.06,1200]],level:[[523,.1,'square',.05],[523,.1,'square',.05],[784,.1,'square',.05],[1047,.3,'square',.05]],ko:[[400,.35,'square',.05,70]],stairs:[[300,.07,'square',.04],[240,.07,'square',.04],[180,.09,'square',.04]]};
 function sfx(n){if(mute||!ac||ac.state!=='running'||quick)return;let t=ac.currentTime;for(const[f,d,ty,v,to]of SFX[n]){tone(f,t,d,ty,v,to);t+=d*.9}}
-function toggleSound(){mute=!mute;store.set('lanternquest.mute',mute?'1':'0');if(mute){clearInterval(timer);timer=0;ac?.suspend()}else audioOn()}
+// Settings has a level for the music and one for the sounds: 0 is off, 3 is full
+function setLoud(i){loud[i]=(loud[i]+3)%4;store.set('lanternquest.loud',loud.join(''));audioOn();if(soundOut)soundOut.gain.value=loud[1]/3}
+let soundOut=null;const speaker=()=>{if(!soundOut){soundOut=ac.createGain();soundOut.gain.value=loud[1]/3;soundOut.connect(ac.destination)}return soundOut};
 const installed=['standalone','fullscreen'].some(m=>matchMedia(`(display-mode:${m})`).matches)&&!document.fullscreenElement||navigator.standalone===true;   // opened from its own icon
 const canFull=()=>!installed&&!!document.fullscreenEnabled;
 // Full screen can take a moment to switch, and some apps don't report it properly, so we also remember what was asked for
@@ -1741,11 +1744,17 @@ async function gearMenu(s){let hi=0;for(;;){s.replaceChildren();hi=await choose(
    s.replaceChildren(top);if(!l.length){const p=document.createElement('p');p.textContent=`There is no other ${slot==='wpn'?'weapon':'armor'} for ${h.name} in the bag. Shops sell more!`;s.append(p);await wait(1700);continue}
    const n=await choose(s,l.map(g=>({t:g.name,sub:diffs(h,g)||'No change',r:'put on'})));if(n>=0){wear(h,l[n]);save()}}}}
 
+// Settings. Answers true when the player goes back to the title screen
+async function settings(el){let at=0;const bars=v=>v?'\u25a0'.repeat(v)+'\u25a1'.repeat(3-v):'off',full=canFull();
+ for(;;){el.replaceChildren();const n=await choose(el,[{t:'Music',r:bars(loud[0])},{t:'Sounds',r:bars(loud[1])},{t:'Easy mode',sub:'Monsters don\u2019t hit as hard',r:G.easy?'on':'off'},...(full?[{t:'Full screen',r:isFull()?'on':'off'}]:[]),{t:'Title screen',sub:'Saves your game first'}],{start:at});if(n<0)return false;at=n;
+  if(n<2){setLoud(n);sfx('ok')}else if(n===2){G.easy=!G.easy;save()}
+  else if(full&&n===3){el.textContent='One moment...';if(!await fullScreen()){el.textContent='Press the Esc key to leave full screen.';await wait(2600)}}
+  else{if(!save()){el.textContent='This browser would not save, so let\u2019s stay here.';await wait(2200);continue}await fade(true);$('menu').hidden=true;setTimeout(()=>{G=null;move=null;trip=null;title();fade(false)});return true}}}
 async function openMenu(){
  sfx('ok');$('menu').hidden=false;let at=0;
- for(;;){heroList();$('minfo').textContent=G.gold+' gold';const n=await choose($('mlist'),[{t:'Items'},{t:'Gifts'},{t:'Heroes'},{t:'Gear',r:G.party.some(h=>['wpn','arm','chm'].some(k=>upgrade(h,k)))?'new!':null},{t:'Quests'},{t:'Save'},{t:'Easy mode',r:G.easy?'on':'off'},{t:'Sound',r:mute?'off':'on'},...(canFull()?[{t:'Full screen',r:isFull()?'on':'off'}]:[])],{start:at});if(n<0)break;at=n;if(n===7){toggleSound();continue}if(n===8){$('minfo').textContent='One moment...';if(!await fullScreen()){$('minfo').textContent='Press the Esc key to leave full screen.';await wait(2600)}continue}
+ for(;;){heroList();$('minfo').textContent=G.gold+' gold';const n=await choose($('mlist'),[{t:'Items'},{t:'Gifts'},{t:'Heroes'},{t:'Gear',r:G.party.some(h=>['wpn','arm','chm'].some(k=>upgrade(h,k)))?'new!':null},{t:'Quests'},{t:'Save'},{t:'Settings'}],{start:at});if(n<0)break;at=n;
   if(n===4){const el=$('mside'),row=(h,t,c,pic)=>{const d=document.createElement('div');d.className='q '+c+(pic?' pic':'');if(pic){const i=new Image();i.alt='';i.src=`art/item-${pic}.webp`;d.append(i)}const b=document.createElement('b'),m=document.createElement('small');b.textContent=h;m.textContent=t;d.append(b,m);return d};const mine=Object.keys(SIDE).filter(k=>Q(k));el.replaceChildren(...(G.flags.won?[...(G.flags.ch3won?[row('The Thirsty River','You brought back the water!','fin')]:G.flags.ch2won?[row('The Thirsty River',quest()[0],'main')]:[]),G.flags.ch2won?row('The Quiet Snow','You brought back the songs!','fin'):row('The Quiet Snow',quest()[0],'main'),row('The Great Lantern','You brought back the light!','fin')]:[row('The Great Lantern',quest()[0],'main')]),...mine.map(k=>row(SIDE[k].name,Q(k)===3?SIDE[k].reward:SIDE[k].goal[Q(k)-1],Q(k)===3?'fin':'',Q(k)===3&&SIDE[k].pic)));if(mine.length<(G.flags.ch3?11:G.flags.ch2?8:4))el.append(row('More to do','Look for a gold ! over people in town who need help.','more'));await new Promise(r=>{const h=k=>{if(k==='a'||k==='b'){stack.pop();el.onclick=null;r()}};stack.push(h);el.onclick=()=>h('a')});continue}
-  if(n===6){G.easy=!G.easy;save();continue}
+  if(n===6){if(await settings($('mside')))return;continue}
   if(n===5){const ok=save();$('minfo').textContent=ok?'Saved!':'This browser would not save.';sfx('chest');await wait(900)}
   if(n===3){await gearMenu($('mside'));continue}
   if(n===2){heroList(true);await new Promise(r=>{const h=k=>{if(k==='a'||k==='b'){stack.pop();$('mside').onclick=null;r()}};h.esc=true;stack.push(h);$('mside').onclick=()=>h('a')})}
@@ -2284,7 +2293,7 @@ function make(had){$('make').hidden=false;const js=Object.keys(JOBS),redraw=[];
   const inp=el.querySelector('input'),b=el.querySelector('button');inp.value=d[0];inp.oninput=()=>d[0]=inp.value;
   const show=()=>{b.textContent=JOBS[d[1]].name+' ⟳';b.setAttribute('aria-label','Job: '+JOBS[d[1]].name+'. Change job');el.querySelector('small').textContent=JOBS[d[1]].about;el.querySelector('canvas').replaceWith(face(d[1]))};b.onclick=()=>{audioOn();sfx('move');const old=d[1];d[1]=js[(js.indexOf(old)+1)%js.length];const other=draft.findIndex((o,n)=>n!==i&&o[1]===d[1]);if(other>=0){draft[other][1]=old;redraw[other]()}show()};redraw[i]=show;show();return el}));
  $('go').textContent=had?'Begin (replaces your saved game)':'Begin the adventure';
- $('go').onclick=async()=>{audioOn();sfx('ok');document.activeElement?.blur();$('make').hidden=true;await lit(1);G={party:draft.map((d,i)=>newHero(d[0].trim()||['Rowan','Wren','Pip'][i],d[1])),gold:40,items:{potion:2,ether:0,feather:1},flags:{},v:2,map:'town',x:16,y:19,dir:'up',steps:16};begin();save();run(async()=>{await say('','Night has fallen on Lanternbrook, and morning never came.\nTap where you want to walk, or use the arrows. Find Elder Bram. Follow the gold arrow!');if(touch)await say('','The A button talks to people, opens things and chooses.\nThe B button goes back and closes menus.')})}}
+ $('go').onclick=async()=>{audioOn();sfx('ok');document.activeElement?.blur();$('make').hidden=true;await lit(1);G={party:draft.map((d,i)=>newHero(d[0].trim()||['Rowan','Wren','Pip'][i],d[1])),gold:40,items:{potion:2,ether:0,feather:1},flags:{},v:2,map:'town',x:16,y:19,dir:'up',steps:16};begin();save();run(async()=>{await say('','Night has fallen on Lanternbrook, and morning never came.\nTap where you want to walk, or use the arrows. Find Elder Bram. Follow the gold arrow!');if(touch)await say('','The A button talks to people, opens things and chooses.\nThe B button goes back. START opens the menu.')})}}
 const start=async d=>{loadArt();loadHeroes();loadGround();nextPics();requestAnimationFrame(frame);await lit(d&&d.G?2:0);if(d&&d.G){store.set(KEY,JSON.stringify(d.G));G=load();if(G)begin();else title()}else title()};
 window.claude?.hot?.snapshot?.(()=>G?{G}:{});
 if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data);
