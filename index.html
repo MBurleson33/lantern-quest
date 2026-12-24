@@ -117,7 +117,8 @@ canvas.art{image-rendering:auto!important}.slot canvas.art{width:2.7em;justify-s
 .slot .job{flex:1}
 .slot small{color:var(--dim);font-size:max(13px,.85em)}
 #go{background:var(--gold);color:#4a2308;font-weight:700;min-height:44px}
-#fade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .22s}
+#c.dive{transform:scale(1.35);transition:transform .42s ease-in}
+#fade{position:absolute;inset:-80px;background:#000;opacity:0;pointer-events:none;transition:opacity .22s}
 #fade.on{opacity:1}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s;transition:none!important}.pop{animation:pop .8s steps(1) forwards}}
 @media (pointer:coarse){.list button{padding-block:.5em}}
@@ -2072,7 +2073,9 @@ function say(who,text){return new Promise(res=>{const el=$('say'),p=el.querySele
 async function found(pic,text,sound='chest'){const im=$('prize').querySelector('img');im.src=`art/item-${pic}.webp`;$('prize').hidden=true;await Promise.race([im.decode().catch(()=>{}),wait(500)]);$('prize').offsetWidth;$('prize').hidden=false;sfx(sound);await say('',text);$('prize').hidden=true}
 async function ask(who,text,items,opts){const el=$('say');el.hidden=false;setFace(who);if(who!==ask.last)babble(who,900);ask.last=who;el.onclick=null;el.querySelector('h4').textContent=who;el.querySelector('h4').hidden=!who;el.querySelector('p').textContent=text;let first=true;const n=await choose($('pick'),items,{...opts,onMove:i=>{if(!first||opts?.start||opts?.now)opts?.onMove?.(i);first=false}});$('pick').hidden=true;el.hidden=true;return n}
 async function run(f){if(busy)return;busy=true;try{await f()}finally{busy=false}}
-const fade=async on=>{$('fade').classList.toggle('on',on);await wait(240)};
+// Goes to black and back. Coming back, it waits until the new place has really been drawn, so nothing pops.
+const drawn=()=>Promise.race([new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))),wait(400)]);
+const fade=async on=>{if(!on)await drawn();$('fade').classList.toggle('on',on);await wait(240)};
 const purse=on=>{$('purse').hidden=!on;if(on)$('purse').textContent=G.gold+' gold'};
 
 // Hero numbers
@@ -2730,7 +2733,7 @@ function victory(r){return new Promise(res=>{const el=$('victory');el.replaceChi
  add('p','Tap to go on','next');el.hidden=false;const ding=r.ups.length&&setTimeout(()=>sfx('level'),mute?450:3900);
  const t0=tick,h=k=>{if(k!=='a'&&k!=='b'||tick-t0<350&&!quick)return;clearTimeout(ding);stack.splice(stack.indexOf(h),1);el.hidden=true;el.onclick=null;res()};stack.push(h);el.onclick=()=>{audioOn();h('a')}})}
 async function battle(names,place,tune){
- sfx('fight');play({hush:'owl',cinder:'dragon',dash:'dash'}[names[0]]||tune);for(let i=0;i<3;i++){$('fade').classList.toggle('on',i%2===0);await wait(110)}await fade(true);
+ sfx('fight');play({hush:'owl',cinder:'dragon',dash:'dash'}[names[0]]||tune);if(!still){$('c').classList.add('dive');await wait(190)}await fade(true);$('c').classList.remove('dive');
  $('place').hidden=true;bt={fxs:[],foes:makeFoes(names),party:G.party,place,boss:tune==='boss',shield:perk('letter')?2:0};G.party.forEach(h=>{h.asleep=0;h.guard=0});scene='battle';$('bat').hidden=false;stats();$('cmd').innerHTML='';$('cmd').hidden=true;$('log').hidden=false;$('log').textContent='';await fade(false);
  await logSay(names.length>1?`${bt.foes.map(f=>f.name).join(', ').replace(/, ([^,]*)$/,' and $1')} appear!`:`${bt.foes[0].name}${names[0]==='dash'?' zooms in!':names[0]==='cinder'?' lands with a BOOM!':tune==='boss'?' swoops down!':' appears!'}`,1000);
  let res=null;
