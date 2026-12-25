@@ -388,6 +388,7 @@ const FILES={
 "art/item-quilt.webp": "3aac01f565c1",
 "art/item-ribbon.webp": "2a172d956aab",
 "art/item-rings.webp": "a739830dbb67",
+"art/item-rock.webp": "3dead1b5e9a2",
 "art/item-soup.webp": "76ea448fb19d",
 "art/item-starkey.webp": "829751428e43",
 "art/item-tea.webp": "cbb6c19092da",
