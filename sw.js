@@ -573,6 +573,7 @@ const FILES={
 "art/sand-inn.webp": "79405f401a90",
 "art/sand-store-open.webp": "3fc550d3d537",
 "art/sand-store.webp": "288eb28ff0bf",
+"art/sandbag.webp": "b75dcf9f7374",
 "art/shop-gear.webp": "1d03c0fd8eb8",
 "art/shop-inn.webp": "b548bc2f2711",
 "art/shop-items.webp": "07361c92ac5c",
