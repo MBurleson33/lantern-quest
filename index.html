@@ -1827,7 +1827,8 @@ const MAPS={
    {x:10,y:10,say:'nest'},
    {x:11,y:10,say:'nest'},
    {x:10,y:11,art:'peep-nest',when:()=>Q('peep')===3,say:'nest'},
-   {x:10,y:16,art:'zippost',zip:[8,36],say:'zip:boughs'}],
+   {x:10,y:16,art:'zippost',zip:[8,36],say:'zip:boughs'},
+   {x:8,y:35,art:'zippost',say:'The end of the zip line. The post is covered in scratches. Not everybody remembers to let go.'}],
   signs:{4:'THE CLOUDWOOD\nHighbough: UP. Lowbough: ALSO UP.\nPlease hold on to your hat.\n(There are four hats stuck in the branches.)'},
   people:{
    z:{name:'Traveler',art:'traveler',shy:1,look:PEOPLE4.traveler,when:f=>!f.ch6won,
@@ -1971,7 +1972,8 @@ const MAPS={
    {x:32,y:7,art:'pipehorn',say:'horn'},
    {x:38,y:28,art:'lowlamp',light:8,say:'Paper lanterns, all tangled up. Two of them are still lit.'},
    {x:19,y:19,art:'lowbarrel',say:'A teapot with a blue leaf painted on it. Somebody planted flowers in it.'},
-   {x:18,y:34,art:'pipehorn',say:'horn'}],
+   {x:18,y:34,art:'pipehorn',say:'horn'},
+   {x:12,y:10,art:'zippost',say:'The end of the zip line. The post is covered in scratches. Not everybody remembers to let go.'}],
   signs:{4:'THE HOLLOW TREE\nEvery word from both towns goes through here.\nPlease speak clearly, and be nice.'},
   people:{p:{name:'Peep',art:'peep',look:PEOPLE6.peep,event:'peep',when:()=>!Q('peep')}},
   chests:{a:{gold:650},b:{item:'potion',n:6},c:{item:'feather',n:4},d:{gold:600}}},
@@ -2042,7 +2044,8 @@ const MAPS={
    {x:5,y:11,art:'lowbarrel',say:'Yellow flowers in a barrel. Somebody painted the barrel, got bored, and stopped.'},
    {x:22,y:4,art:'lowbarrel',say:'A boot on its side, with one brave little daisy in it.'},
    {x:12,y:12,art:'pipehorn',say:'horn'},
-   {x:14,y:4,art:'zippost',zip:[11,33],say:'zip:low'}],
+   {x:14,y:4,art:'zippost',zip:[11,33],say:'zip:low'},
+   {x:11,y:32,art:'zippost',say:'The end of the zip line. The post is covered in scratches. Not everybody remembers to let go.'}],
   signs:{5:'WELCOME TO LOWBOUGH!\nMind the gap. And the other gap. And that gap.\nSHOES: OPTIONAL. SINGING: NOT OPTIONAL.'},
   people:{
    B:{name:'Mayor Boone',art:'boone',on:'path',route:'RRRLLL',look:PEOPLE6.boone,first:["Visitors!"],lines:["Every morning, they used to ring their bells, and I'd play along. The banjo sounds so lonely by itself.","We don't need them! We've got pie! And singing! We've got... mostly pie."],
@@ -3338,10 +3341,10 @@ function leafSea(ox,oy){const im=ART.leafsea;cx.fillStyle='#3f9a92';cx.fillRect(
  const l=Math.ceil(W*H/34000)+3;for(let i=0;i<l;i++){const w=W+220,h=H+120,v=(still||painting?0:tick*.004*(1+i%3*.5)),x=((i*197.3+v-ox*.75)%w+w)%w-110,y=((i*113.7-oy*.75)%h+h)%h-50,z=.8+i%4*.25;cx.fillStyle='rgba(255,255,255,.34)';cx.beginPath();for(const[a,b,r]of[[-26,3,11],[-11,-3,15],[7,-5,17],[24,2,12],[0,6,15]]){cx.moveTo(x+a*z+r*z,y+b*z);cx.ellipse(x+a*z,y+b*z,r*z*1.2,r*z*.72,0,0,7)}cx.fill()}cx.imageSmoothingEnabled=false}
 const zipFrom=(x,y)=>[x*T+11,y*T-9];
 // The zip line ropes. They run over everything, from one post to the other, or off into the distance
-const zipEnds=e=>{const a=zipFrom(e.x,e.y),[tx,ty,to]=e.zip;return[a,to?[a[0]-T*18,a[1]+T*13]:[tx*T+8,ty*T-26]]},ropeIn=(x,y)=>[[x*T+8+T*18,y*T-26-T*13],[x*T+8,y*T-26]];
+const zipEnds=e=>{const a=zipFrom(e.x,e.y),[tx,ty,to]=e.zip;return[a,to?[a[0]-T*18,a[1]+T*13]:zipFrom(tx,ty-1)]},ropeIn=(x,y)=>{const b=zipFrom(x,y-1);return[[b[0]+T*18,b[1]-T*13],b]};
 const zipAt=([a,b],t)=>{const l=Math.hypot(b[0]-a[0],b[1]-a[1])*.05,m=[(a[0]+b[0])/2,(a[1]+b[1])/2+l],q=1-t;return[q*q*a[0]+2*q*t*m[0]+t*t*b[0],q*q*a[1]+2*q*t*m[1]+t*t*b[1]]};
-function zipLines(m,ox,oy,things){const rope=([a,b])=>things.push([1e5,()=>{const dx=b[0]-a[0],dy=b[1]-a[1];for(const[c,w]of[['#3a1c10',2.4],['#e8b868',1.2]]){cx.strokeStyle=c;cx.lineWidth=w;cx.beginPath();cx.moveTo(a[0]-ox,a[1]-oy);cx.quadraticCurveTo(a[0]+dx/2-ox,a[1]+dy/2+Math.hypot(dx,dy)*.05-oy,b[0]-ox,b[1]-oy);cx.stroke()}cx.lineWidth=1}]),pole=(x,y)=>things.push([y*T-oy+.2,()=>{const X=x*T-ox+8,Y=y*T-oy;cx.fillStyle='#3a1c10';cx.fillRect(X-3.5,Y-28,7,31);cx.fillStyle='#b0682f';cx.fillRect(X-2.4,Y-27,4.8,29);cx.fillStyle='#d68c48';cx.fillRect(X-2.4,Y-27,1.6,29);cx.fillStyle='#3a1c10';cx.fillRect(X-4.5,Y-30,9,4);cx.fillStyle='#e8b868';cx.fillRect(X-3.5,Y-29,7,2)}]);
- for(const e of m.extras||[])if(e.zip){rope(zipEnds(e));if(!e.zip[2])pole(e.zip[0],e.zip[1])}if(m.ropeIn){rope(ropeIn(...m.ropeIn));pole(...m.ropeIn)}}
+function zipLines(m,ox,oy,things){const rope=([a,b])=>things.push([1e5,()=>{const dx=b[0]-a[0],dy=b[1]-a[1];for(const[c,w]of[['#3a1c10',2.4],['#e8b868',1.2]]){cx.strokeStyle=c;cx.lineWidth=w;cx.beginPath();cx.moveTo(a[0]-ox,a[1]-oy);cx.quadraticCurveTo(a[0]+dx/2-ox,a[1]+dy/2+Math.hypot(dx,dy)*.05-oy,b[0]-ox,b[1]-oy);cx.stroke()}cx.lineWidth=1}]);
+ for(const e of m.extras||[])if(e.zip)rope(zipEnds(e));if(m.ropeIn)rope(ropeIn(...m.ropeIn))}
 async function zipRide(k){const m=map(),e=m.extras.find(o=>o.say==='zip:'+k),f=G.flags;if(!f.zipped){f.zipped=1;const n=await ask('','A rope goes from the post, way out over the edge, and down. There’s a little handle with a wheel on it. Hold on tight?',[{t:'WHEEEE!'},{t:'I need a minute'}]);if(n!==0){f.zipped=0;return}if(G.pup)await say('',`${G.pup} holds on to your boot with all four feet, and her teeth.`)}
  const[tx,ty,to]=e.zip;tail=null;sfx('swoosh');sfx('wind');const fly=async(ax,ay,bx,by,line,t0,t1)=>{G.x=ax;G.y=ay;G.dir=bx<ax?'left':'right';const d=Math.hypot(bx-ax,by-ay);if(still)return void(G.x=bx,G.y=by);const mv=move={x:bx,y:by,fx:ax,fy:ay,t:0,d:null,slow:d*.42,zip:{line,t0,t1}};while(move===mv)await wait(30)};
  if(!to){await fly(e.x,e.y,tx,ty,zipEnds(e),.03,1)}else{await fly(e.x,e.y,e.x-9,e.y+6.5,zipEnds(e),.03,.5);await fade(true);G.map=to;move=null;G.x=tx;G.y=ty;arrive();await fade(false);await fly(tx+9,ty-6.5,tx,ty,ropeIn(tx,ty),.5,1)}
