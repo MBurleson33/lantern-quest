@@ -535,6 +535,7 @@ const FILES={
 "art/pup3-side.webp": "1cb4de6da9f1",
 "art/pup3-sneeze.webp": "bb64789cc24b",
 "art/pup3-trip.webp": "bc67498e1c52",
+"art/pup3-walk.webp": "1b9a883d2691",
 "art/quack-attack.webp": "34a6b1632434",
 "art/quack-ouch.webp": "38af22c1f848",
 "art/quack.webp": "6e8c1bcb8f8d",
