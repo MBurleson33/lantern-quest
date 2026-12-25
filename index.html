@@ -2262,7 +2262,7 @@ function tidyLabels(paper){const box=boxOf,P=box(paper),taken=[...paper.querySel
  for(const b of paper.querySelectorAll('.pin b')){const own=box(b.parentNode),w=b.offsetWidth,h=b.offsetHeight,cx0=(own.left+own.right)/2,cy0=(own.top+own.bottom)/2;let best=null;
   for(const[x,y]of[[cx0-w/2,own.bottom],[cx0-w/2,own.top-h],[own.right+2,cy0-h/2],[own.left-w-2,cy0-h/2]]){const X=Math.max(P.left+4,Math.min(P.right-w-4,x)),Y=Math.max(P.top+4,Math.min(P.bottom-h-4,y)),a={left:X,top:Y,right:X+w,bottom:Y+h},cost=taken.reduce((t,o)=>t+hit(a,o),0);if(!best||cost<best.cost-1)best={a,cost}}
   b.style.left=best.a.left-own.left+'px';b.style.top=best.a.top-own.top+'px';taken.push(best.a)}}
-function mapScreen(){return new Promise(res=>{const el=$('chart'),box=el.querySelector('div'),all=Object.keys(MAPS).filter(k=>!MAPS[k].room&&(G.flags['been:'+k]||k===G.map));let i=Math.max(0,all.indexOf(outside()[0]));
+function mapScreen(){return new Promise(res=>{const el=$('chart'),box=el.querySelector('div'),all=Object.keys(MAPS).filter(k=>!MAPS[k].room&&(G.flags['been:'+k]||k===outside()[0]));let i=Math.max(0,all.indexOf(outside()[0]));
  const show=()=>{const k=all[i],m=MAPS[k],n=Object.keys(m.chests||{}),got=n.filter(c=>opened(c,k)).length;el.querySelector('h2 span').textContent=m.name;box.replaceChildren(mapPage(k,box));{const p=box.firstChild;tidyLabels(p);Promise.allSettled([...p.querySelectorAll('img')].map(x=>x.decode())).then(()=>p.isConnected&&tidyLabels(p))}el.querySelector('p').textContent=(n.length?got===n.length?'\u2714 All the treasure here is found!':`Treasure found here: ${got} of ${n.length}`:k===outside()[0]?'You are here':'')};
  const turn=d=>{i=(i+d+all.length)%all.length;sfx('move');show()};el.querySelectorAll('h2 button').forEach((b,n)=>{b.hidden=all.length<2;b.onclick=e=>{e.stopPropagation();turn(n?1:-1)}});
  el.hidden=false;show();const h=k=>{if(k==='left'||k==='right')return all.length>1&&turn(k==='left'?-1:1);if(k!=='a'&&k!=='b')return;stack.splice(stack.indexOf(h),1);el.hidden=true;box.replaceChildren();el.onclick=null;sfx('move');res()};h.esc=true;stack.push(h);el.onclick=()=>h('a')})}
@@ -2501,13 +2501,23 @@ const VOICE={carl:260,'pal-carl':340,barnaby:135,button:300,tiny:80,kettle:290,d
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;let lips=0;
 function hush(){clearInterval(lips);lips=0;$('say').classList.remove('o')}
 function babble(who,ms){hush();const f=faceOf(who);if(!f)return;let n=0;const go=()=>{n++;if(!still)$('say').classList.toggle('o',n%2===1);if(n%2&&!mute&&ac?.state==='running'&&!quick)tone(VOICE[f]*rnd(.9,1.15),ac.currentTime,.06,'triangle',.07)};go();lips=setInterval(go,95);if(ms)setTimeout(hush,ms)}
-function say(who,text){return new Promise(res=>{const el=$('say'),p=el.querySelector('p');el.hidden=false;setFace(who);el.querySelector('h4').textContent=who||'';el.querySelector('h4').hidden=!who;
- let n=0;const iv=setInterval(()=>{n++;p.textContent=text.slice(0,n);if(n>=text.length){clearInterval(iv);hush()}},20);babble(who);p.textContent='';
+// The talking box always stays the same size. Words that don't fit are split into more boxes, between sentences.
+function pages(who,text){const el=$('say'),p=el.querySelector('p'),h=el.querySelector('h4');el.hidden=false;setFace(who);h.textContent=who||'';h.hidden=!who;p.textContent=' ';const room=el.offsetHeight+2,fits=t=>{p.textContent=t.trim();return el.offsetHeight<=room};
+ if(!room||room<20||fits(text))return[text];
+ const cut=l=>{const out=[];let b=[];for(const w of l){if(b.length&&!fits(b.join('')+w)){out.push(b);b=[]}b.push(w)}out.push(b);return out};
+ let l=[];for(const t of text.match(/[^.!?\n]*(?:[.!?]+[”"’)]*|\n|$)[ \n]*/g).filter(Boolean)){if(l.length&&/(?:^|[ “\n])(?:Mrs?|Dr|St|P\.S|P)\.\s*$/.test(l[l.length-1])||/^\s*$/.test(t)&&l.length)l[l.length-1]+=t;else l.push(t)}
+ l=l.flatMap(t=>fits(t)?[t]:cut(t.match(/\S+\s*/g)).map(b=>b.join('')));const out=cut(l);
+ for(let i=out.length-1;i>0;i--)while(out[i].join('').trim().length<34&&out[i-1].length>1&&fits(out[i-1][out[i-1].length-1]+out[i].join('')))out[i].unshift(out[i-1].pop());
+ return out.map(b=>b.join('').trim())}
+async function say(who,text){for(const t of pages(who,text))await sayOne(who,t)}
+function sayOne(who,text){return new Promise(res=>{const el=$('say'),p=el.querySelector('p');el.hidden=false;setFace(who);el.querySelector('h4').textContent=who||'';el.querySelector('h4').hidden=!who;
+ const rest=document.createElement('span'),seen=document.createTextNode('');rest.style.visibility='hidden';rest.setAttribute('aria-hidden','true');rest.textContent=text;p.replaceChildren(seen,rest);
+ let n=0;const iv=setInterval(()=>{n++;seen.data=text.slice(0,n);rest.textContent=text.slice(n);if(n>=text.length){clearInterval(iv);hush()}},20);babble(who);
  const h=k=>{if(k!=='a'&&k!=='b')return;hush();if(n<text.length){n=text.length;p.textContent=text;clearInterval(iv);return}clearInterval(iv);stack.splice(stack.indexOf(h),1);el.hidden=true;el.onclick=null;res()};
  el.onclick=()=>{audioOn();if(stack[stack.length-1]===h)h('a')};stack.push(h)})}
 // Shows a picture big in the middle of the screen while the words appear
 async function found(pic,text,sound='chest'){const im=$('prize').querySelector('img');im.src=`art/item-${pic}.webp`;$('prize').hidden=true;await Promise.race([im.decode().catch(()=>{}),wait(500)]);$('prize').offsetWidth;$('prize').hidden=false;sfx(sound);await say('',text);$('prize').hidden=true}
-async function ask(who,text,items,opts){const el=$('say');el.hidden=false;setFace(who);if(who!==ask.last)babble(who,900);ask.last=who;el.onclick=null;el.querySelector('h4').textContent=who;el.querySelector('h4').hidden=!who;el.querySelector('p').textContent=text;let first=true;const n=await choose($('pick'),items,{...opts,onMove:i=>{if(!first||opts?.start||opts?.now)opts?.onMove?.(i);first=false}});$('pick').hidden=true;el.hidden=true;return n}
+async function ask(who,text,items,opts){const el=$('say'),pg=pages(who,text);text=pg.pop();for(const t of pg)await sayOne(who,t);el.hidden=false;setFace(who);if(who!==ask.last)babble(who,900);ask.last=who;el.onclick=null;el.querySelector('h4').textContent=who;el.querySelector('h4').hidden=!who;el.querySelector('p').textContent=text;let first=true;const n=await choose($('pick'),items,{...opts,onMove:i=>{if(!first||opts?.start||opts?.now)opts?.onMove?.(i);first=false}});$('pick').hidden=true;el.hidden=true;return n}
 async function run(f){if(busy)return;busy=true;try{await f()}finally{busy=false}}
 // Goes to black and back. Coming back, it waits until the new place has really been drawn, so nothing pops.
 const drawn=()=>Promise.race([new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))),wait(400)]);
