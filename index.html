@@ -1546,7 +1546,7 @@ const MAPS={
   'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
   'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
   'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT'],
-  exits:{v:{look:':',to:'meadow',at:'n',dir:'left'},m:{look:':',to:'boughs',at:'v',dir:'up',need:'ch6',hide:'topiary',wait:'A great big rabbit made out of a bush, right in the middle of the road. He looks as if he’s been told not to let anybody leave.'},C:{look:'mirrorhouse',to:'mir1',at:'v',need:'mask',hide:'mirrorhouse',wait:'gears'}},
+  exits:{v:{look:':',to:'meadow',at:'n',dir:'left'},m:{look:':',to:'foot',at:'v',dir:'right',need:'ch6',hide:'topiary',wait:'A great big rabbit made out of a bush, right in the middle of the road. He looks as if he’s been told not to let anybody leave.'},C:{look:'mirrorhouse',to:'mir1',at:'v',need:'mask',hide:'mirrorhouse',wait:'gears'}},
   shops:{1:'fairinn',2:'fairstore',3:'fairgear',5:'fairgame'},
   extras:[{x:15,y:20,art:'bigteacup',say:'cup1'},
    {x:18,y:22,art:'bigteacup',say:'A teacup as big as a bathtub. There’s a little steering wheel in it. You sit down and spin until everybody is dizzy.'},
@@ -1769,6 +1769,89 @@ const MAPS={
   front:[[1100,592,880,674,880,674,1024,592,1024],[1100,858,880,940,880,940,1024,858,1024],[1100,0,900,92,900,92,934,596,934,596,1024,0,1024],[1100,938,934,1444,934,1444,900,1536,900,1536,1024,938,1024]],
   looks:{s:'Boxes and boxes of prizes. One is labeled “GOOD ONES.” It’s empty.',x:{text:'Stuffed animals! A rabbit, an owl, and a little red dragon. There’s something in the dragon’s pocket. Gold!',gold:80,then:'A rabbit, an owl, and a little red dragon. You could swear that you know them from somewhere.'},d:'Ducks.',c:'Cups.',r:'A bell.'}},
  // Main quest six
+ foot:{name:'The Foot of the Cloudwood',ground:'.',edge:'T',song:'boughs',rows:[
+  'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+  'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+  'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+  'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+  'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+  'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+  'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+  'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+  'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+  'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+  'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+  'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+  'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+  'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+  'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+  'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+  'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+  'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+  'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+  'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+  'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+  'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+  'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+  'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+  'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+  'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+  'TTTTTT...................TTTTT',
+  'TTTTTT.........b.........TTTTT',
+  'TTT............:...........TTT',
+  'TTT............:...........TTT',
+  'TTT........4...:...........TTT',
+  'TTT.,..........:.........,..TT',
+  'TT.............:.............T',
+  'T..............:.............T',
+  'v:::::::::::::::.............T',
+  'T.......................a.,.TT',
+  'TTT........................TTT',
+  'TTTTT.....................TTTT',
+  'TTTTTTT.,...........,...TTTTTT',
+  'TTTTTTTTTTT.........TTTTTTTTTT',
+  'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+  'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT'],
+  exits:{v:{look:':',to:'merri',at:'m',dir:'left'},b:{look:':',to:'boughs',at:'v',dir:'up',ride:'up'}},
+  extras:[{x:6,y:26,say:'You try to hug the tree. You would need about sixty more friends.'},
+   {x:6,y:27,say:'You try to hug the tree. You would need about sixty more friends.'},
+   {x:7,y:26,say:'The bark is as thick as a wall. You put your ear against it. Way, way up, something goes CREAK.'},
+   {x:7,y:27,say:'The bark is as thick as a wall. You put your ear against it. Way, way up, something goes CREAK.'},
+   {x:8,y:26,say:'You try to hug the tree. You would need about sixty more friends.'},
+   {x:8,y:27,say:'You try to hug the tree. You would need about sixty more friends.'},
+   {x:9,y:26,say:'The bark is as thick as a wall. You put your ear against it. Way, way up, something goes CREAK.'},
+   {x:9,y:27,say:'The bark is as thick as a wall. You put your ear against it. Way, way up, something goes CREAK.'},
+   {x:10,y:26,say:'You try to hug the tree. You would need about sixty more friends.'},
+   {x:10,y:27,say:'You try to hug the tree. You would need about sixty more friends.'},
+   {x:11,y:26,say:'The bark is as thick as a wall. You put your ear against it. Way, way up, something goes CREAK.'},
+   {x:11,y:27,say:'The bark is as thick as a wall. You put your ear against it. Way, way up, something goes CREAK.'},
+   {x:12,y:26,say:'You try to hug the tree. You would need about sixty more friends.'},
+   {x:12,y:27,say:'You try to hug the tree. You would need about sixty more friends.'},
+   {x:13,y:26,say:'The bark is as thick as a wall. You put your ear against it. Way, way up, something goes CREAK.'},
+   {x:13,y:27,say:'The bark is as thick as a wall. You put your ear against it. Way, way up, something goes CREAK.'},
+   {x:14,y:26,say:'You try to hug the tree. You would need about sixty more friends.'},
+   {x:14,y:27,say:'You try to hug the tree. You would need about sixty more friends.'},
+   {x:15,y:26,say:'The bark is as thick as a wall. You put your ear against it. Way, way up, something goes CREAK.'},
+   {x:16,y:26,say:'You try to hug the tree. You would need about sixty more friends.'},
+   {x:16,y:27,say:'You try to hug the tree. You would need about sixty more friends.'},
+   {x:17,y:26,say:'The bark is as thick as a wall. You put your ear against it. Way, way up, something goes CREAK.'},
+   {x:17,y:27,say:'The bark is as thick as a wall. You put your ear against it. Way, way up, something goes CREAK.'},
+   {x:18,y:26,say:'You try to hug the tree. You would need about sixty more friends.'},
+   {x:18,y:27,say:'You try to hug the tree. You would need about sixty more friends.'},
+   {x:19,y:26,say:'The bark is as thick as a wall. You put your ear against it. Way, way up, something goes CREAK.'},
+   {x:19,y:27,say:'The bark is as thick as a wall. You put your ear against it. Way, way up, something goes CREAK.'},
+   {x:20,y:26,say:'You try to hug the tree. You would need about sixty more friends.'},
+   {x:20,y:27,say:'You try to hug the tree. You would need about sixty more friends.'},
+   {x:21,y:26,say:'The bark is as thick as a wall. You put your ear against it. Way, way up, something goes CREAK.'},
+   {x:21,y:27,say:'The bark is as thick as a wall. You put your ear against it. Way, way up, something goes CREAK.'},
+   {x:22,y:26,say:'You try to hug the tree. You would need about sixty more friends.'},
+   {x:22,y:27,say:'You try to hug the tree. You would need about sixty more friends.'},
+   {x:23,y:26,say:'The bark is as thick as a wall. You put your ear against it. Way, way up, something goes CREAK.'},
+   {x:23,y:27,say:'The bark is as thick as a wall. You put your ear against it. Way, way up, something goes CREAK.'},
+   {x:24,y:26,say:'You try to hug the tree. You would need about sixty more friends.'},
+   {x:24,y:27,say:'You try to hug the tree. You would need about sixty more friends.'}],
+  signs:{4:'THE CLOUDWOOD\nHighbough: up. Lowbough: also up.\nStep into the basket. Pull the rope ONCE.\n(Somebody has added: “Hold on to your hat!”)'},
+  chests:{a:{item:'potion',n:3}}},
  boughs:{name:'The Cloudwood',ground:'.',edge:'%',song:'boughs',tree:1,deck:'highdeck',rate:1,scene:'treedeck',rows:[
   '%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%.n.%%%%',
   '%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%.:.%%%%',
@@ -1815,7 +1898,7 @@ const MAPS={
   '%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%',
   '%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%'],
   zone:(x,y)=>y<21?'boughhigh':'boughlow',
-  exits:{v:{look:'basket',to:'merri',at:'m',dir:'left'},n:{look:':',to:'high',at:'v',dir:'up'}},
+  exits:{v:{look:'basket',to:'foot',at:'b',step:1,ride:'down'},n:{look:':',to:'high',at:'v',dir:'up'}},
   extras:[{x:11,y:34,art:'highlamp',light:8,say:'A red lamp with a gold hat. Somebody polishes it.'},
    {x:32,y:13,art:'highlamp',light:8,say:'Another red lamp. There isn’t a speck of dust on it.'},
    {x:47,y:12,art:'highpot',say:'Red flowers, all exactly the same height. Somebody measured them.'},
@@ -2481,7 +2564,7 @@ const LATE=new Set('bandit boulderback buzzbeak cactus canyon cinder damtop damw
 const FIRST=new Set(['logo','valley-night','moth',...['knight','lamplighter','healer','ranger'].flatMap(j=>['front','back','side','battle'].map(v=>j+'-'+v))]);
 const LATER=new Set('amberwood basil birchtree cakes clara clocktop clocktower-off clocktower-on clockwork crates cuckoo dash ferris geardoor geardoor-open goldmaple gourdon gus hay hourglass hourglass-on in-tockgear in-tockinn in-tockstore leafpile mayor minnie mossrock nutso pal-dash parkbench peg peg-on redmaple rustbush sad-dash slowpour spiral strawly sundial ticktock tilly tock-gear tock-inn tock-store item-bird item-box item-gear item-goldgear item-oldletter item-cake item-rings item-windkey item-leaf'.split(' '));
 const FAIR=new Set('sandbag sad-carl pal-carl item-rock blossom roundbush topiary flowerbarrel ticketbooth flagpole striplamp picket wheel wheelstand wheelseat carousel bigteacup spotlight trunk littlestage popper quack merry boingo wobbles floss fairground mirrorhall jigstage barnaby button tiny kettle dumpling rivet chester posy jigs jig jig-laugh jig-special pal-jig sad-jig squeaksdog bigbell bigcup mallet item-bulb item-balloondog item-oldpicture item-balloon item-jokebook item-pie item-starkey'.split(' '));
-const TREEART=new Set('clementine boone nanabirch plum oakley fig hazel sprig rumb tumb peep pinehog hornsby toucant sappy knock chimey hightower bandstand hollowtree greatlamp greatlamp-lit rootdoor rootdoor-open pipehorn canopy nesttree nesttree-up nesttree-home leafclump zippost ziphandle basket ropefence kite highlamp lowlamp highpot lowbarrel cloudtree feasttable ropebridge leafsea treedeck hollowroom brokenbridge recipewall item-recipe item-halfrecipe item-girls item-cans item-shell item-medal item-kite'.split(' '));
+const TREEART=new Set('clementine boone nanabirch plum oakley fig hazel sprig rumb tumb peep pinehog hornsby toucant sappy knock chimey hightower bandstand hollowtree greatlamp greatlamp-lit rootdoor rootdoor-open pipehorn canopy nesttree nesttree-up nesttree-home leafclump zippost ziphandle basket ropefence kite highlamp lowlamp highpot lowbarrel cloudtree feasttable ropebridge leafsea treedeck hollowroom brokenbridge recipewall bigtrunk barkwall barklight knothole puff1 puff2 item-recipe item-halfrecipe item-girls item-cans item-shell item-medal item-kite'.split(' '));
 const waiting=[[],[],[],[],[],[]],asked=[0,0,0,0,0,0],here=[0,0,0,0,0,0],PIX={};let busyPics=0;
 function pull(n,then){const who=n.replace(/-(walk|attack|ouch)$/,''),g=FIRST.has(n)?0:TREEART.has(who)||/^(tree-|grow-|in-tree|rumb-|tumb-|bros-|peep-|aid-bros|item-charm(29|3\d)|face-(sad-|pal-)?(clementine|boone|birch|plum|oakley|fig|hazel|sprig|rumb|tumb|peep))/.test(n)?5:FAIR.has(who)||/^(fair-|in-fair|mirror|balloon|duck-|aid-jig|item-charm2[3-8]|face-(sad-|pal-)?(barnaby|button|tiny|kettle|dumpling|rivet|chester|posy|jig))/.test(n)?4:LATER.has(who)||/^(dash-|aid-(dash|cinder)|pup[23]-)/.test(n)||/^face-(sad-|pal-)?(mayor|clara|gus|minnie|tilly|basil|ferris|dash|tick|snail)/.test(n)?3:LATE.has(who)||/^(cinder-|aid-hush)/.test(n)||/^face-(sad-|pal-)?(cinder|ezra|hank|juno|marigold|pilar|reed|shimmy|tobi)|^(tobi|marigold)2/.test(n)?2:1;asked[g]++;waiting[g].push({n,then,g,tries:0})}
 // Pictures in windows are painted from the ones that have been loaded already, so that they never show up late, or show the last one for a moment.
@@ -2497,7 +2580,7 @@ function lit(g){return new Promise(res=>{const from=sum(here,g),el=$('load'),go=
 const groupFor=g=>g.flags.ch5won?5:g.flags.ch4won?4:g.flags.ch3won?3:g.flags.ch2won||g.flags.ch3?2:1;
 function loadArt(){const pic=pull;pull('logo');
  for(const k of['gloop','bat','shroom','bones','pebblor','swipes','goat','prickle','fuzzle','mumbles','clack','rattler','bandit','snips','twirl','buzzbeak','boulderback','ticktock','gourdon','nutso','cuckoo','strawly','slowpour','popper','quack','merry','boingo','wobbles','floss','jig','pinehog','hornsby','toucant','sappy','knock','chimey','rumb-battle','tumb-battle','dash','cinder','hush','moth'])pic(k,i=>{i.uw=i.naturalWidth/3;i.uh=i.naturalHeight/3;FOES[k]=i});
- for(const k of['ko-knight','ko-lamplighter','ko-healer','ko-ranger','ko-star','lamb-front','lamb-side','lamb-run','lamb-back','valley-night','valley-morning','cave','den','fx-lion','fx-lionleap','fx-comet','fx-sun','fx-slash','fx-boom','fx-ice','fx-bolt','lamb','sand-inn','sand-store','sand-gear','sand-inn-open','sand-store-open','sand-gear-open','well-dry','well-full','redcliff','cactus','roundcactus','redrock','drybush','jars','pal-moth','pal-hush','pal-cinder','sad-cinder','sad-hush','sad-moth','aid-moth','aid-moth2','aid-hush','aid-hush2','aid-cinder','aid-cinder2','aid-dash','aid-dash2','egg','egg-hatch','egg-shell','item-pup','pup-hat','pup-walk','pup2-walk','pup3-walk','pup-front','pup-side','pup-back','pup-run','pup-sneeze','pup-lick','pup-trip','pup2-front','pup2-side','pup2-back','pup2-run','pup2-sneeze','pup2-lick','pup2-trip','pup3-run','pup3-sneeze','pup3-lick','pup3-trip','pup3-front','pup3-side','pup3-back','item-flower','item-charm18','item-lantern','pal-shimmy','snow-haveninn','snow-store','snow-bakery','snow-bakery2','snowpine','baretree','icepeak','ice-door','snowtown','roost','snowrock','icecrystal','bell','snowpass','canyon','works','damtop','valve-off','valve-on','watergate','watergate-open','waterworks','waterworks-shut','pipe','damwall','lamppost','glass','choir','roosttop','in-inn','in-items','in-gear','in-haveninn','in-store','in-sandinn','in-sandstore','in-sandgear','in-bakery','in-bakery2','penguin','item-mitten','fx-light','fx-heal','fx-puff','fx-hit','woods-night','woods-morning','sign','gate','stairs-up','stairs-down','pine','boulder','crystal','fence','bridge','lantern-off','lantern-on','tree','mountain','cave-door','village','chest','chest-open','spring','shop-inn','shop-items','shop-gear','redmaple','birchtree','goldmaple','rustbush','mossrock','leafpile','hay','sundial','tock-inn','tock-store','tock-gear','clocktower-off','clocktower-on','geardoor','geardoor-open','hourglass','hourglass-on','peg','peg-on','crates','spiral','in-tockinn','in-tockstore','in-tockgear','amberwood','clockwork','clocktop','sad-dash','pal-dash','blossom','roundbush','topiary','flowerbarrel','ticketbooth','flagpole','striplamp','parkbench','picket','wheel','wheelstand','wheelseat','carousel','bigteacup','spotlight','trunk','littlestage','balloonbunch','balloon-red','balloon-blue','mirror-a','mirror-b','mirror-c','mirror-open','mirrorhouse','mirrorhouse-happy','fair-inn','fair-store','fair-gear','fair-game','in-fairinn','in-fairstore','in-fairgear','in-fairgame','fairground','mirrorhall','jigstage','sad-jig','pal-jig','jig-laugh','sad-carl','pal-carl','sandbag','squeaksdog','bigbell','bigcup','mallet','hightower','bandstand','hollowtree','greatlamp','greatlamp-lit','rootdoor','rootdoor-open','pipehorn','canopy','leafclump','zippost','ziphandle','basket','ropefence','kite','highlamp','lowlamp','highpot','lowbarrel','cloudtree','feasttable','ropebridge','leafsea','treedeck','hollowroom','brokenbridge','recipewall','grow-1','grow-2','grow-2s','tree-inn','tree-gear','tree-store','tree-pies','in-treeinn','in-treegear','in-treestore','in-treepies','rumb-sad','tumb-sad','bros-hug','bros-pals','peep-walk','nesttree','nesttree-up','nesttree-home','aid-bros','aid-bros2','duck-red','duck-yellow','duck-blue','duck-green','aid-jig','aid-jig2','knight-show','lamplighter-show','healer-show','fx-eagle','fx-stone','fx-mountain','fx-pillar','fx-letlight','fx-chariot','fx-wave','fx-fireball','fx-bonfire','fx-blizzard','fx-zap','fx-mothlight','fx-lullaby','fx-breath','fx-cakes','fx-pies','fx-quake','fx-gust','fx-sleepdust','fx-snowball','fx-guard','fx-block','fx-faith','fx-popcorn','fx-squirt','fx-candy','fx-boing','fx-seeds','fx-acorn','fx-tea','fx-junk','fx-song','fx-miracle','fx-prayer','fx-juice','fx-shine','fx-glory','fx-beacon','fx-chop','fx-lantern','fx-mace','fx-shot','fx-crit','fx-lionslash'])pic(k,i=>ART[k]=i)}
+ for(const k of['ko-knight','ko-lamplighter','ko-healer','ko-ranger','ko-star','lamb-front','lamb-side','lamb-run','lamb-back','valley-night','valley-morning','cave','den','fx-lion','fx-lionleap','fx-comet','fx-sun','fx-slash','fx-boom','fx-ice','fx-bolt','lamb','sand-inn','sand-store','sand-gear','sand-inn-open','sand-store-open','sand-gear-open','well-dry','well-full','redcliff','cactus','roundcactus','redrock','drybush','jars','pal-moth','pal-hush','pal-cinder','sad-cinder','sad-hush','sad-moth','aid-moth','aid-moth2','aid-hush','aid-hush2','aid-cinder','aid-cinder2','aid-dash','aid-dash2','egg','egg-hatch','egg-shell','item-pup','pup-hat','pup-walk','pup2-walk','pup3-walk','pup-front','pup-side','pup-back','pup-run','pup-sneeze','pup-lick','pup-trip','pup2-front','pup2-side','pup2-back','pup2-run','pup2-sneeze','pup2-lick','pup2-trip','pup3-run','pup3-sneeze','pup3-lick','pup3-trip','pup3-front','pup3-side','pup3-back','item-flower','item-charm18','item-lantern','pal-shimmy','snow-haveninn','snow-store','snow-bakery','snow-bakery2','snowpine','baretree','icepeak','ice-door','snowtown','roost','snowrock','icecrystal','bell','snowpass','canyon','works','damtop','valve-off','valve-on','watergate','watergate-open','waterworks','waterworks-shut','pipe','damwall','lamppost','glass','choir','roosttop','in-inn','in-items','in-gear','in-haveninn','in-store','in-sandinn','in-sandstore','in-sandgear','in-bakery','in-bakery2','penguin','item-mitten','fx-light','fx-heal','fx-puff','fx-hit','woods-night','woods-morning','sign','gate','stairs-up','stairs-down','pine','boulder','crystal','fence','bridge','lantern-off','lantern-on','tree','mountain','cave-door','village','chest','chest-open','spring','shop-inn','shop-items','shop-gear','redmaple','birchtree','goldmaple','rustbush','mossrock','leafpile','hay','sundial','tock-inn','tock-store','tock-gear','clocktower-off','clocktower-on','geardoor','geardoor-open','hourglass','hourglass-on','peg','peg-on','crates','spiral','in-tockinn','in-tockstore','in-tockgear','amberwood','clockwork','clocktop','sad-dash','pal-dash','blossom','roundbush','topiary','flowerbarrel','ticketbooth','flagpole','striplamp','parkbench','picket','wheel','wheelstand','wheelseat','carousel','bigteacup','spotlight','trunk','littlestage','balloonbunch','balloon-red','balloon-blue','mirror-a','mirror-b','mirror-c','mirror-open','mirrorhouse','mirrorhouse-happy','fair-inn','fair-store','fair-gear','fair-game','in-fairinn','in-fairstore','in-fairgear','in-fairgame','fairground','mirrorhall','jigstage','sad-jig','pal-jig','jig-laugh','sad-carl','pal-carl','sandbag','squeaksdog','bigbell','bigcup','mallet','hightower','bandstand','hollowtree','greatlamp','greatlamp-lit','rootdoor','rootdoor-open','pipehorn','canopy','leafclump','zippost','ziphandle','basket','ropefence','kite','highlamp','lowlamp','highpot','lowbarrel','cloudtree','feasttable','ropebridge','leafsea','treedeck','hollowroom','brokenbridge','recipewall','bigtrunk','barkwall','barklight','knothole','puff1','puff2','grow-1','grow-2','grow-2s','tree-inn','tree-gear','tree-store','tree-pies','in-treeinn','in-treegear','in-treestore','in-treepies','rumb-sad','tumb-sad','bros-hug','bros-pals','peep-walk','nesttree','nesttree-up','nesttree-home','aid-bros','aid-bros2','duck-red','duck-yellow','duck-blue','duck-green','aid-jig','aid-jig2','knight-show','lamplighter-show','healer-show','fx-eagle','fx-stone','fx-mountain','fx-pillar','fx-letlight','fx-chariot','fx-wave','fx-fireball','fx-bonfire','fx-blizzard','fx-zap','fx-mothlight','fx-lullaby','fx-breath','fx-cakes','fx-pies','fx-quake','fx-gust','fx-sleepdust','fx-snowball','fx-guard','fx-block','fx-faith','fx-popcorn','fx-squirt','fx-candy','fx-boing','fx-seeds','fx-acorn','fx-tea','fx-junk','fx-song','fx-miracle','fx-prayer','fx-juice','fx-shine','fx-glory','fx-beacon','fx-chop','fx-lantern','fx-mace','fx-shot','fx-crit','fx-lionslash'])pic(k,i=>ART[k]=i)}
 // Hero pictures: four per job. The walking steps are made from the standing pictures.
 const HERO_ART=['knight','lamplighter','healer','ranger'], HEROES=new Map();
 function loadHeroes(){
@@ -2736,7 +2819,7 @@ const palNow=k=>ART['pal-'+k]&&(k==='carl'?carlHappy():k==='moth'?G?.flags.won&&
 const sadCinder=()=>!!G?.flags.cinder&&!G.flags.calm&&!G.flags.ch3won;
 const faceOf=who=>who==='Twine'&&TREES6.has(G?.map)||who==='Timber'?(mood==='sad'?'sad-':mood||G?.flags.ch6won?'pal-':'')+(who==='Timber'?'rumb':'tumb'):/^Mayor (Cl|Bo)/.test(who)&&G?.flags.ch6won?'pal-'+FACES[who]:GAVE[FACES[who]]&&G?.flags[GAVE[FACES[who]][0]]?GAVE[FACES[who]][1]:who==='Hush'&&sadHush()?'sad-hush':who==='The Moth King'&&giving?'sad-moth':who==='Cinder'&&sadCinder()?'sad-cinder':who==='Dash'&&sadDash()?'sad-dash':who==='Jig'&&sadJig()?'sad-jig':who==='Jig'&&G?.flags.jiglaugh&&!G.flags.ch5won?'jig-laugh':palNow(FACES[who])?'pal-'+FACES[who]:FACES[who]||G?.party.find(h=>h.name===who)?.job;
 // What to do next: [words, map, map letter to point at]
-function quest6(f){if(f.ch6won)return['The bridge is back! Anyone left who needs help?'];if(!f.ch6)return['Something is falling out of the sky over Merriwick. Talk to Old Chester','merri','E'];if(!f['been:boughs'])return['Take the road east, out of Merriwick','boughs','v'];if(!f['been:high'])return['Climb up through the Cloudwood','high','v'];if(!f.clem)return['Talk to Mayor Clementine, by the bell tower','high','A'];if(!f.boone)return['Hear the other side. Take the zip line in Highbough, then cross the Tangle to Lowbough','low','B'];if(!f.cans)return['Talk to Sprig, on the far west deck in Lowbough','low','S'];if(!f.hollow)return['Take the tin can telephone to Hazel, in Highbough','high','y'];
+function quest6(f){if(f.ch6won)return['The bridge is back! Anyone left who needs help?'];if(!f.ch6)return['Something is falling out of the sky over Merriwick. Talk to Old Chester','merri','E'];if(!f['been:boughs'])return f['been:foot']?['Go in through the door in the giant tree','boughs','v']:['Take the road east, out of Merriwick','foot','v'];if(!f['been:high'])return['Climb up through the Cloudwood','high','v'];if(!f.clem)return['Talk to Mayor Clementine, by the bell tower','high','A'];if(!f.boone)return['Hear the other side. Take the zip line in Highbough, then cross the Tangle to Lowbough','low','B'];if(!f.cans)return['Talk to Sprig, on the far west deck in Lowbough','low','S'];if(!f.hollow)return['Take the tin can telephone to Hazel, in Highbough','high','y'];
  if(!f['been:hol1'])return['Go into the Hollow Tree, in the Tangle','tangle','C'];if(!f.pipe1||!f.pipe2)return['Straighten out the pipes in the Hollow Tree, so that the true words can get through','hol1',f.pipe1?'B':'A'];if(!f.pipe3)return['Straighten out the last pipe, higher up in the Hollow Tree','hol2','D'];return['Find Timber and Twine, at the very top','bridge','Q']}
 function quest5(f){if(f.ch5won)return quest6(f);if(!f.ch5)return['Something is floating around over Tockleberry. Talk to Dash','tock','d'];if(!f['been:meadow'])return['Take the road east, out of Tockleberry','meadow','e'];if(!f['been:merri'])return['Follow the sawdust through Buttercup Meadow','merri','v'];if(!f.posy)return['Find Posy, the little girl with the yellow bow','merri','P'];
  const n=laughs(f);if(n<3){if(f.wheelask&&!f.laugh1)return!f.wheelfix?['Ask Rivet to fix the Ferris wheel','merri','3']:bulbs(f)<3?[`Find three light bulbs: ${[!f.bulb1&&'by the teacups',!f.bulb2&&'in the Popcorn Stand',!f.bulb3&&'in the Sleepy Wagon'].filter(Boolean).join(', ')}`,'merri',!f.bulb2?'2':!f.bulb3?'1':'E']:['Take the three light bulbs to Rivet','merri','3'];return!f.laugh1?[`Find three lost laughs (${n} of 3). Talk to Barnaby`,'merri','N']:!f.laugh3?[`Find three lost laughs (${n} of 3). Talk to Old Chester`,'merri','E']:[`Find three lost laughs (${n} of 3). Win the yellow balloon in the Game Tent`,'merri','5']}
@@ -3397,7 +3480,7 @@ function drawPipes(){const g=fg,im=ART.hollowroom,{s,x:L,y:U}=pipeBox(g),q3=s/34
 // Old Chester holds on to his blue balloon until he gives the laugh away
 function chesterBalloon(m,ox,oy,things){const im=ART['balloon-blue'];if(!m.fair||G.map!=='merri'||G.flags.laugh3||!im)return;const p=find(m,'E');if(!p)return;const w=im.naturalWidth/3,h=im.naturalHeight/3,X=p[0]*T-ox+8,Y=p[1]*T-oy;things.push([Y+.1,()=>{const b=still?0:Math.sin(tick/700)*1.5;cx.strokeStyle='rgba(60,40,40,.8)';cx.lineWidth=.6;cx.beginPath();cx.moveTo(X-9,Y+4);cx.quadraticCurveTo(X-12,Y-4,X-10+b,Y-12);cx.stroke();cx.lineWidth=1;cx.drawImage(im,X-10+b-w/2,Y-12-h,w,h)}])}
 // ---- Main quest six: The Towns in the Trees ----
-const TREES6=new Set(['boughs','high','low','tangle','hol1','hol2','bridge','treeinn','treegear','treestore','treepies']);
+const TREES6=new Set(['foot','boughs','high','low','tangle','hol1','hol2','bridge','treeinn','treegear','treestore','treepies']);
 let feast=false,mood='';                 // the long table is full; how the brothers look just now: '', sad, hug or pals
 const FEASTLINES={A:["We needed a longer tablecloth. So we sewed two together. You can hardly see the seam.","He's playing the banjo at the TABLE. ...He's rather good."],B:["I wiped my feet! Look! BOTH of them!","Best seat in the house! It's in the middle! You can hear EVERYBODY!"],C:["She put in too much cinnamon. It's perfect. Don't tell her that I said so.","Sit up straight, dear. ...Oh, never mind. Slouch. It's a party."],D:["Look at her! She's got pie on her CHIN! Forty years, I've waited to see that!","Two forks, one pie. That's how we always did it."],F:["...This is nice.","I made more chairs."],H:["I found this party! It's the best thing I've ever found! And I once found a volcano!"],I:["You can hear him so much better from here.","I had three pieces. Three waves!"],J:["Is this what your voice sounds like up CLOSE? It's so much LOUDER!","I had FOUR pieces. That's four waves. We don't even HAVE a four."]};
 async function pieNote(){const f=G.flags,me=G.party[0].name,pal=G.party[1].name;if(f.ch6||!f.ch5won)return;
@@ -3411,7 +3494,8 @@ async function pieNote(){const f=G.flags,me=G.party[0].name,pal=G.party[1].name;
 const shakeMap=()=>{if(still)return;$('c').animate?.([{transform:'translate(0,0)'},{transform:'translate(-4px,3px)'},{transform:'translate(4px,-2px)'},{transform:'translate(0,0)'}],{duration:260})};
 // What happens the first time you get somewhere
 async function arrive6(from){const f=G.flags,me=G.party[0].name,pal=G.party[1].name,pip=G.party[2].name;
- if(G.map==='boughs'&&from==='merri'&&!f.basket6){f.basket6=1;await say('','At the end of the road, there’s a tree. You look up. You keep looking up. You have to lie down on your back to see the top. You still can’t see the top.');await say('','A basket is hanging from a rope. There’s a little sign on it: “PULL ONCE FOR UP.”\nYou pull once.');await say('','Up. Up. Up. A bird goes by. You wave.\nUp. Up. A cloud goes by. It’s a bit damp.');await say(pip,'Nobody look down. ...I looked down.');return save()}
+ if(G.map==='foot'&&from==='merri'&&!f.foot6){f.foot6=1;await say('','At the end of the road, there’s a tree.');await lookWayUp();await say(pip,'...That’s not a tree. That’s a MOUNTAIN with leaves.');await say(pal,'There’s a door in it. And there’s a sign.');return save()}
+ if(G.map==='boughs'&&from==='foot'&&!f.basket6){f.basket6=1;await say(pip,'Nobody look down. ...I looked down.');return save()}
  if(G.map==='bridge'&&!f.bridge6){f.bridge6=1;await say('','The wind is blowing hard up here. There’s a wide wooden deck, all alone in the middle of the sky. On both sides, there’s a rope bridge that isn’t there anymore.');await say(pal,'That lamp! It’s HUGE! That has to be the First Lamplighter’s!');await say(me,'It’s dark, though. And look. We aren’t alone.');return save()}
  if(G.map==='tangle'&&f.clem&&!f.tangle6){f.tangle6=1;await say('','The branches are lower here, and thicker, and they’re all knotted together. Brass pipes run along every one of them. You can hear them muttering.');return save()}
  if(G.map==='hol1'&&!f.hol6){f.hol6=1;await say('','It’s warm inside, and it smells like pencils. There are pipes everywhere, going up, and down, and around, and back into themselves.');await say('','“...awful,” the pipes are muttering. “...don’t miss you. ...awful. ...go away.”');await say(pip,'That’s every word anybody ever said to anybody. And it’s all coming out wrong.');return save()}}
@@ -3586,6 +3670,52 @@ async function emberGrows(){const p=G.pup,loud=follower()!=='pup',spot=[loud?23:
 // The party is over: she walks behind you again, or she squeezes back into the backpack
 async function emberDone(){if(!grow)return;if(follower()==='pup'){tail={map:G.map,x:grow.x,y:grow.y,fx:grow.x,fy:grow.y,dir:'down'};grow=null;return}
  await say('',`${G.pup} climbs back into your backpack. It takes three tries, and one big push.`);await growHop(G.x,G.y-.2,500);grow=null;sfx('bonk')}
+// ---- The giant tree at the end of the road, and the basket lifting up the inside of it
+// The camera climbs the trunk until it disappears into the clouds, and comes back down
+let slide=0;
+async function lookWayUp(){const far=(15-G.x)*T;if(still){lift=gaze=400;slide=far;await wait(1500);lift=gaze=slide=0;return}const t0=tick,D=7600;sfx('wind');for(;;){const p=(tick-t0)/D;if(p>=1)break;const e=p<.55?gEase(p/.55):p<.7?1:1-gEase((p-.7)/.3);lift=gaze=e*460;slide=far*(p<.22?gEase(p/.22):p<.8?1:1-gEase((p-.8)/.2));await wait(16)}lift=gaze=slide=0}
+function bigTree(m,ox,oy,things){const im=ART.bigtrunk,p=find(m,'b');if(!im||!p)return;const X=p[0]*T-ox+8,Y=(p[1]+1)*T-oy;things.push([p[1]*T-oy-2,()=>{cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';cx.fillStyle='rgba(20,40,20,.28)';cx.beginPath();cx.ellipse(X,Y-3,128,13,0,0,7);cx.fill();cx.drawImage(im,X-130,Y-1478/3,260,500);cx.imageSmoothingEnabled=false}])}
+const puff=(n,x,y,w,a=1)=>{const im=ART[n];if(!im)return;cx.globalAlpha=a;cx.drawImage(im,x-w/2,y,w,w*im.naturalHeight/im.naturalWidth);cx.globalAlpha=1};
+// The top of the clearing is lost in the clouds
+function footSky(){const y0=-camY;if(y0<-250)return;cx.save();cx.imageSmoothingEnabled=true;const g=cx.createLinearGradient(0,y0,0,y0+215);g.addColorStop(0,'#eaf6ff');g.addColorStop(.3,'rgba(226,242,255,.97)');g.addColorStop(1,'rgba(214,236,255,0)');cx.fillStyle=g;cx.fillRect(0,y0-2,W,220);const t=still?0:tick/1000;for(let i=0;i<11;i++){const w=120+(i*37)%70,x=((i*83+t*(3+i%4*1.6))%(W+220))-110;puff(i%2?'puff1':'puff2',x,y0+18+(i*41)%150,w,.94)}cx.restore()}
+let lifting=null;const LIFTR={H:1560,split:660};
+async function liftRide(way){const f=G.flags,first=way==='up'&&!f.basket6;if(!ART.barkwall||still){await say('',way==='up'?'You step into the basket, and pull the rope once. Up. Up. Up.':'You pull the rope twice. Down. Down. Down.');return}
+ lifting={way,first,t:tick,D:first?12500:4600};document.body.classList.add('growing');$('place').hidden=true;await fade(false);sfx('wind');const said=[];let k=0;
+ while(tick-lifting.t<lifting.D){const p=(tick-lifting.t)/lifting.D;if(p>k*.16+.04){k++;sfx(k%3===2&&way==='up'?'swoosh':'move')}await wait(30)}
+ if(way==='down')await fade(true),lifting=null;else lifting.over=1;document.body.classList.remove('growing')}
+async function liftOver(){if(!lifting)return;lifting.out=tick;await wait(750);lifting=null}
+function liftShow(){const r=lifting;if(!r)return;if(r.out){const a=1-(tick-r.out)/700;if(a<=0)return;cx.save();cx.globalAlpha=Math.min(1,a*1.3);cx.fillStyle='#f2f9ff';cx.fillRect(0,0,W,H);cx.globalAlpha=1;cx.imageSmoothingEnabled=true;for(let i=0;i<9;i++){const s=i%2?1:-1;puff(i%2?'puff1':'puff2',W/2+s*(30+i*22+(1-a)*W*.7),H*(.02+(i*.117)%.8),190,Math.min(1,a*1.6))}cx.restore();return}
+ const q=Math.min(1,(tick-r.t)/r.D),e0=q*.55+gEase(q)*.45,e=r.way==='up'?e0:1-e0,s=e*LIFTR.H,X=W/2,my=H*.56,sy=h=>my+s-h,ys=sy(LIFTR.split),t=tick/1000,sway=Math.sin(t*1.5);
+ cx.save();cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';
+ // outside: sky, clouds, and the tops of ordinary trees, far below
+ if(ys>-40){const k=gEase((s-LIFTR.split)/(LIFTR.H-LIFTR.split)),g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,k<.5?'#4aa3ea':'#3b8fe6');g.addColorStop(.65,'#a9dcf8');g.addColorStop(1,'#dff3ff');cx.fillStyle=g;cx.fillRect(0,0,W,H);
+  for(let i=0;i<9;i++){const h=LIFTR.split+30+i*105,par=.35+(i%3)*.16,y=my+(s-h)*par-60+i%2*30,x=((i*131+t*(4+i%3*3))%(W+260))-130;puff(i%2?'puff1':'puff2',x,y,90+(i%3)*38,.95)}
+  const ty=H*.6+(s-LIFTR.split)*.3,ct=ART.canopy;if(ct&&ty<H+90)for(let l=0;l<3;l++)for(let x=-30+l*23;x<W+60;x+=52){cx.globalAlpha=1;const w=74,y=ty+l*24+Math.sin(x)*5;cx.drawImage(ct,x-w/2,y,w,w*ct.naturalHeight/ct.naturalWidth)}if(ty<H+90){cx.fillStyle='rgba(150,205,235,.42)';cx.fillRect(0,ty-6,W,H)}
+  // the trunk keeps on going
+  const bl=ART.barklight,tw=118,tx=X+92;if(bl){const S=140;for(let y=((s%S)+S)%S-S;y<H;y+=S){cx.drawImage(bl,0,0,354,420,tx,y,tw,S+.5)}const sh=cx.createLinearGradient(tx,0,tx+tw,0);sh.addColorStop(0,'rgba(50,20,10,.5)');sh.addColorStop(.16,'rgba(50,20,10,0)');sh.addColorStop(.6,'rgba(50,20,10,.08)');sh.addColorStop(1,'rgba(40,14,8,.62)');cx.fillStyle=sh;cx.fillRect(tx,0,tw,H);cx.fillStyle='#220c0e';cx.fillRect(tx-2,0,2.4,H);cx.fillRect(tx+tw-.4,0,2.4,H)}
+  if(ct)for(let i=0;i<9;i++){const h=LIFTR.split+90+i*98,y=sy(h),L=i%2;if(y<-70||y>H+70)continue;const w=[86,70,96][i%3],x=L?tx+4:tx+tw-4;cx.save();cx.translate(x,y);cx.scale(L?1:-1,1);cx.drawImage(ct,-w/2,-24,w,w*ct.naturalHeight/ct.naturalWidth);cx.restore()}
+  // somebody else's branches go by, very close
+  if(ct)for(const[h,x,w]of[[LIFTR.split+210,-14,150],[LIFTR.split+520,-6,176],[LIFTR.split+760,W+12,150]]){const y=my+(s-h)*1.35;if(y>-120&&y<H+40)cx.drawImage(ct,x-w/2,y,w,w*ct.naturalHeight/ct.naturalWidth)}}
+ // a bird
+ const bird=ART['fx-eagle'];if(bird&&r.first){const v=(q-.6)/.19;if(v>0&&v<1){const S=bird.naturalHeight,w=66,fr=Math.floor(t*5)%2;cx.drawImage(bird,fr*S,0,S,S,W+w-v*(W+w*2),H*.13+Math.sin(v*9)*9,w,w)}}
+ // inside the tree
+ if(ys<H+60){const top=Math.max(-2,ys);cx.save();cx.beginPath();cx.rect(0,top,W,H-top+4);cx.clip();const S=150,bw=ART.barkwall;for(let y=((s%S)+S)%S-S;y<H;y+=S)for(let x=X-S*3;x<W+S;x+=S)if(x>-S)cx.drawImage(bw,x,y,S+.5,S+.5);
+  const v=cx.createLinearGradient(0,0,W,0);v.addColorStop(0,'rgba(12,4,6,.86)');v.addColorStop(.24,'rgba(12,4,6,.36)');v.addColorStop(.5,'rgba(12,4,6,.22)');v.addColorStop(.76,'rgba(12,4,6,.36)');v.addColorStop(1,'rgba(12,4,6,.86)');cx.fillStyle=v;cx.fillRect(0,0,W,H);
+  [[120,.2],[262,.8],[400,.17],[530,.82]].forEach(([h,x])=>{const y=sy(h),wx=W*x,im=ART.knothole,L=x<.5?1:-1;if(y<-190||y>H+60||!im)return;const g=cx.createLinearGradient(wx,y,wx+L*150,y+120);g.addColorStop(0,'rgba(255,236,170,.5)');g.addColorStop(1,'rgba(255,236,170,0)');cx.fillStyle=g;cx.beginPath();cx.moveTo(wx-L*6,y-12);cx.lineTo(wx+L*12,y-16);cx.lineTo(wx+L*215,y+92);cx.lineTo(wx+L*140,y+170);cx.fill();cx.drawImage(im,wx-29,y-30,58,59.5)});
+  if(ys>-LIFTR.split){const gl=cx.createLinearGradient(0,ys,0,ys+190);gl.addColorStop(0,'rgba(255,246,206,.85)');gl.addColorStop(1,'rgba(255,240,190,0)');cx.fillStyle=gl;cx.fillRect(0,ys,W,192)}
+  for(let i=0;i<26;i++){const h=(i*61)%LIFTR.split,y=sy(h),x=((i*.618)%1)*W+Math.sin(t*1.1+i*2)*8,a=.35+.65*Math.abs(Math.sin(t*1.3+i*1.7));if(y<0||y>H)continue;cx.globalAlpha=a;gGlow(x,y,7,'255,226,120',.7);gBall(x,y,1.1,'#fff6cf');cx.globalAlpha=1}cx.restore();
+  // the leafy way out
+  const c=ART.canopy;if(c&&ys>-70)for(let l=0;l<2;l++)for(let x=-10+l*26;x<W+50;x+=50){if(Math.abs(x-X)<44)continue;const w=78;cx.drawImage(c,x-w/2,ys-34+l*20+Math.sin(x*3)*4,w,w*c.naturalHeight/c.naturalWidth)}}
+ // the basket, and everybody in it
+ const bk=ART.basket;if(bk){const w=92,h=w*bk.naturalHeight/bk.naturalWidth;cx.save();cx.translate(X,-60);cx.rotate(sway*.022);cx.translate(0,60);const by=my-h*.5;for(const[c,n]of[['#3a1c10',3.4],['#e8b868',1.9]]){cx.fillStyle=c;cx.fillRect(-n/2,-70,n,by+76)}cx.drawImage(bk,-w/2,by,w,h);
+  cx.save();cx.beginPath();cx.rect(-60,by-40,120,40+h*.63);cx.clip();const pic=j=>HEROES.get(JOBS[j].look)?.down[0],bob=i=>Math.sin(t*3+i*1.4)*.7,hs=G.party.map(p=>pic(p.job)).filter(Boolean);[[1,-19],[2,18],[0,0]].forEach(([i,x])=>{const im=hs[i];if(im){const iw=im.width/3,ih=im.height/3;cx.drawImage(im,x-iw/2,by+h*.72-ih+(i?-2:3)+bob(i),iw,ih)}});cx.restore();
+  cx.save();cx.beginPath();cx.moveTo(-60,by+h*.55);cx.quadraticCurveTo(0,by+h*.72,60,by+h*.55);cx.lineTo(60,by+h+4);cx.lineTo(-60,by+h+4);cx.clip();cx.drawImage(bk,-w/2,by,w,h);cx.restore();
+  const fo=follower();if(fo==='pup'||fo==='peep'){const im=fo==='peep'?HEROES.get(PEOPLE6.peep)?.down[0]:ART[pupSmall()+'-front'];if(im){const iw=im.width/3*.72,ih=im.height/3*.72;cx.save();cx.beginPath();cx.rect(18,by-10,40,h*.6+12);cx.clip();cx.drawImage(im,21,by+h*.6-ih*.72+bob(5),iw,ih);cx.restore()}}cx.restore()}
+ // words, the first time
+ if(r.first)for(const[a,b,w]of[[.05,.17,'Up.'],[.2,.32,'Up. Up.'],[.38,.52,'...Still up.'],[.62,.76,'A bird goes by. You wave.'],[.79,.92,'A cloud goes by. It’s a bit damp.']]){if(q<a||q>b)continue;gText(w,X,H*.9,15*Math.min(1.25,H/180),W*.92,'#fff3d0',Math.min(1,(q-a)/.02,(b-q)/.02))}
+ // into the clouds
+ const w=gEase((e-.84)/.14);if(w>0){for(let i=0;i<10;i++){const y=my+(s-LIFTR.H*(.9+(i%5)*.022))*1.6-60;puff(i%2?'puff1':'puff2',((i*.618)%1)*W,y,210,Math.min(1,w*2))}cx.globalAlpha=w;cx.fillStyle='#f2f9ff';cx.fillRect(0,0,W,H)}
+ cx.restore();cx.globalAlpha=1}
 // ---- Chapter five: The Carnival Where Nobody Laughs ----
 async function balloonNote(){const f=G.flags,me=G.party[0].name;if(f.ch5)return;
  await say('','A little yellow balloon comes floating over the rooftops. It bumps into the clock tower. Boop. It bumps into you. Boop.');await found('balloon','There’s a note tied to the string. The balloon is warm, and it’s wiggling, as if there’s something inside.');
@@ -3918,7 +4048,7 @@ async function shop(k,name){purse(true);
 
 let placeT=0;function arrive(){if(G.map==='wells'&&!G.flags['been:wells'])G.home=['wells',6,9];if(G.map==='tock'&&!G.flags['been:tock'])G.home=['tock',5,18];if(G.map==='merri'&&!G.flags['been:merri'])G.home=['merri',7,13];if(G.map==='high'&&!G.flags['been:high'])G.home=['high',6,16];if(G.map!=='bridge')feast=false;if(G.map!=='bridge'||!G.flags.bros)mood='';if(G.map==='haven'&&!G.flags['been:haven']){const[a,b]=find(map(),'1');G.home=['haven',a,b+1]}if(doorAt(G.x,G.y)&&!blocked(G.x,G.y+1)){G.y++;G.dir='down'}G.flags['been:'+G.map]=1;for(const k in grounds)if(!k.startsWith(G.map))delete grounds[k];reveal();const m=map();if((H===166)!==!!m.room)fit();$('place').textContent=m.name2&&G.flags.ch6won?m.name2:m.name;$('place').hidden=false;clearTimeout(placeT);placeT=setTimeout(()=>$('place').hidden=true,1700);play(songHere())}
 async function stepDone(){reveal();if(G.map==='world')play(songHere());const m=map(),c=at(m,G.x,G.y),e=m.exits[c];
- if(e)return run(async()=>{const from=G.map;sfx('stairs');await fade(true);G.map=e.to;[G.x,G.y]=find(map(),e.at);if(e.step){G.y++;G.dir='down'}if(e.dir)G.dir=e.dir;if(e.top)G.dir='up';if(e.at==='v'&&!e.step&&!e.dir)G.dir='up';if(e.at==='S')G.dir='up';if(e.at==='V'||e.at==='C'||e.at==='P')G.dir='down';save();arrive();await fade(false);if(G.map==='wells'&&G.flags.ch3won&&!G.flags.ch4)await birdNote();if(G.map==='tock'&&G.flags.ch4won&&!G.flags.ch5)await balloonNote();if(G.map==='merri'&&G.flags.ch5won&&!G.flags.ch6)await pieNote();if(TREES6.has(G.map))await arrive6(from)});
+ if(e)return run(async()=>{const from=G.map;sfx('stairs');await fade(true);if(e.ride)await liftRide(e.ride);G.map=e.to;[G.x,G.y]=find(map(),e.at);if(e.step){G.y++;G.dir='down'}if(e.dir)G.dir=e.dir;if(e.top)G.dir='up';if(e.at==='v'&&!e.step&&!e.dir)G.dir='up';if(e.at==='S')G.dir='up';if(e.at==='V'||e.at==='C'||e.at==='P')G.dir='down';save();arrive();await fade(false);await liftOver();if(G.map==='wells'&&G.flags.ch3won&&!G.flags.ch4)await birdNote();if(G.map==='tock'&&G.flags.ch4won&&!G.flags.ch5)await balloonNote();if(G.map==='merri'&&G.flags.ch5won&&!G.flags.ch6)await pieNote();if(TREES6.has(G.map))await arrive6(from)});
  if(!m.rate||m.safe?.(G.x,G.y)||':=-'.includes(c)||c==='~'&&!dry(m))return;
  if((G.steps-=follower()==='peep'?2:1)<=0){G.steps=(m.dark?rnd(18,32):rnd(18,34))|0;await run(async()=>{if(follower()==='peep'&&Math.random()<.5)await say('Peep',pickOne(['HELLO, MONSTERS!','WHAT’S THAT? IS THAT A MONSTER? HI, MONSTER!','I KNOW A SONG! IT’S CALLED “LOUD!”','ARE WE THERE YET?!']));const z=m.zone(G.x,G.y),g=pickOne(FIGHTS[z]),r=await battle(g,m.scene||(m.dark?'cave':inWoods(G.x,G.y)?'woods':'field'),'battle');if(r==='lose')await lost();else{play(songHere());if(r==='win'&&g.includes('twirl')&&Q('hat')===1){G.quests.hat=2;await found('charm15','The Dust Devil sneezes, and a straw hat with a blue ribbon comes flying out.\nIt\u2019s Marigold\u2019s sun hat!')}if(r==='win'&&g.includes('nutso')&&Q('windkey')===1){G.quests.windkey=2;await found('windkey','Something falls out of Nutso\u2019s sack. A big brass wind-up key!\nIt must be Tick\u2019s!')}if(r==='win'&&g.includes('swipes')&&Q('hops')===1){G.quests.hops=2;await found('hops','Something soft fell out of Swipes\u2019 sack. A grey rabbit with one floppy ear.\nIt\u2019s Sir Hops!')}save()}})}}
 // Tap or click anywhere on the map to walk there. Tapping a person, chest or shop walks up and uses it.
@@ -4050,7 +4180,7 @@ function garland(a,b,y,things,Y){things.push([Y-.1,()=>{const n=Math.round((b-a)
 // A checked blanket with a birthday cake on it, two squares wide
 function picnic(X,Y,things){things.push([Y-12,()=>{cx.fillStyle='rgba(40,20,0,.25)';cx.fillRect(X-1,Y+16,34,1.5);cx.fillStyle='#5a1c18';cx.fillRect(X-2,Y-3,36,19);for(let a=0;a<8;a++)for(let b=0;b<4;b++){cx.fillStyle=a+b&1?'#fff1dc':(b&1)?'#e0604c':'#d2402f';cx.fillRect(X-1+a*4.25,Y-2+b*4.25,4.3,4.3)}}]);things.push([Y-.4,()=>{const im=PIX['item-cake'];if(im){cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';cx.drawImage(im,X+6,Y-9,21,21);cx.imageSmoothingEnabled=false}}])}
 function drawMap(){const m=map();if(m.room&&!painting)return drawRoom(m);let px=G.x*T,py=G.y*T;if(move){px=(move.fx+(move.x-move.fx)*move.t)*T;py=(move.fy+(move.y-move.fy)*move.t)*T}
- const mw=m.rows[0].length*T,mh=m.rows.length*T;const cam=(p,s,w)=>w<=s?(w-s)/2|0:Math.max(0,Math.min(w-s,p-s/2+8))|0;const ox=cam(px,W,mw);gaze+=(lift-gaze)*(still?1:.05);if(Math.abs(lift-gaze)<.4)gaze=lift;const oy=Math.max(0,cam(py,H,mh)-Math.round(painting?0:gaze))-(painting?0:lookUp(py,cam(py,H,mh)));camX=ox;camY=oy;
+ const mw=m.rows[0].length*T,mh=m.rows.length*T;const cam=(p,s,w)=>w<=s?(w-s)/2|0:Math.max(0,Math.min(w-s,p-s/2+8))|0;const ox=cam(px+(painting?0:slide),W,mw);gaze+=(lift-gaze)*(still?1:.05);if(Math.abs(lift-gaze)<.4)gaze=lift;const oy=Math.max(0,cam(py,H,mh)-Math.round(painting?0:gaze))-(painting?0:lookUp(py,cam(py,H,mh)));camX=ox;camY=oy;
  const lights=[],things=[];const wf=(tick/500|0)%3;
  const town=m.shops&&ART['shop-inn']&&ART['shop-items']&&ART['shop-gear'];
  if(bare)drawGround(ox,oy);
@@ -4114,7 +4244,7 @@ function drawMap(){const m=map();if(m.room&&!painting)return drawRoom(m);let px=
  const inDoor=doorAt(G.x,G.y)?1:move&&doorAt(move.x,move.y)?move.t:0;          // stepping through a doorway: fade away in front of it
  if(!painting&&move?.zip)things.push([2e5,()=>{const z=move.zip,q=zipAt(z.line,z.t0+(z.t1-z.t0)*move.t),X=q[0]-ox-8,Y=q[1]-oy+23;drawPerson(cx,JOBS[G.party[0].job].look,G.dir,0,X,Y);drawZipper(X,Y)}]);else if(!painting&&ride==null&&inDoor<.62)things.push([(inDoor?Math.max(py,(move?move.y:G.y)*T):py)-oy+.6,()=>{cx.globalAlpha=1-inDoor/.62;const f=walkFrame();drawPerson(cx,JOBS[G.party[0].job].look,G.dir,f,Math.round(px-ox),Math.round(py-oy));cx.globalAlpha=1}]);
  if(!painting){drawWays(m,ox,oy);const up=py-oy<56&&px-ox+8>W-104;if($('top').classList.contains('dim')!==up)$('top').classList.toggle('dim',up)}
- if(!painting&&grow)growOnMap(ox,oy,things,lights);if(!painting&&m.fair)chesterBalloon(m,ox,oy,things);if(!painting)drawDust(ox,oy);things.sort((a,b)=>a[0]-b[0]).forEach(t=>t[1]());if(painting)return;
+ if(!painting&&grow)growOnMap(ox,oy,things,lights);if(!painting&&m.fair)chesterBalloon(m,ox,oy,things);if(G.map==='foot')bigTree(m,ox,oy,things);if(!painting)drawDust(ox,oy);things.sort((a,b)=>a[0]-b[0]).forEach(t=>t[1]());if(painting)return;
  if(m.dark||m.dusk||m.storm&&!G.flags.ch6won||!G.flags.won){const icy=m.dark&&m.snow,a=m.dusk?.3:m.mirror?.42:icy?.5:m.works?.42:m.clock?.4:m.hollow?.34:m.dark?.86:.46;dg.globalCompositeOperation='source-over';dg.clearRect(0,0,W,H);dg.fillStyle=m.hollow?`rgba(30,10,24,${a})`:m.dusk?`rgba(46,22,92,${a})`:m.mirror?`rgba(20,8,52,${a})`:icy?`rgba(10,18,70,${a})`:m.dark?`rgba(8,8,34,${a})`:`rgba(16,20,74,${a})`;dg.fillRect(0,0,W,H);dg.globalCompositeOperation='destination-out';
   lights.push([px-ox+8,py-oy+6,m.dark?74:36]);for(const[x,y,r]of lights){const q=r+Math.sin(tick/180+x)*1.2,g=dg.createRadialGradient(x,y,q*.25,x,y,q);g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(1,'rgba(0,0,0,0)');dg.fillStyle=g;dg.fillRect(x-q,y-q,q*2,q*2)}cx.drawImage(dark,0,0)}
  if(m.snow&&!m.dark&&!G.flags.ch2won)snowfall(90,ox,oy);if(m.fall)leafFall(26,ox,oy);critters(m,ox,oy);
@@ -4526,7 +4656,7 @@ function drawTitle(){drawBack('field',false);const L=W>=H*1.12,hill=x=>H*(L?.8:.
  cx.fillStyle='#163a4c';for(let x=0;x<W;x+=2)cx.fillRect(x,Math.round(hill(x)),2,H);
  ['knight','lamplighter','healer','ranger'].forEach((j,i)=>{const x=L?W*(.07+i*.075):[26,62,178,214][i];drawFighterRight(JOBS[j].look,x,hill(x)+4+(i%2)*5,!L&&i>1)})}
 const drawFighterRight=(look,x,y,left)=>{if(left)return drawFighter(look,0,x,y);cx.save();cx.translate(x,0);cx.scale(-1,1);drawFighter(look,0,0,y);cx.restore()};
-let last=0,freeze=0,lost0=0;function frame(t){requestAnimationFrame(frame);if(freeze>0&&scene==='battle'){const d=Math.min(50,Math.max(0,t-last));last=t;freeze-=d;lost0+=d;return}freeze=0;tick=t-lost0;const dt=Math.min(50,t-last);last=t;update(dt);helpers();if(scene==='map'){drawMap();drawDoors();if(grow?.big)growShow();else if(grow)growMood()}else if(scene==='fair')drawFair();else if(scene==='battle'&&bt)drawBattle();else drawTitle()}
+let last=0,freeze=0,lost0=0;function frame(t){requestAnimationFrame(frame);if(freeze>0&&scene==='battle'){const d=Math.min(50,Math.max(0,t-last));last=t;freeze-=d;lost0+=d;return}freeze=0;tick=t-lost0;const dt=Math.min(50,t-last);last=t;update(dt);helpers();if(scene==='map'){drawMap();drawDoors();if(G.map==='foot')footSky();if(lifting)liftShow();if(grow?.big)growShow();else if(grow)growMood()}else if(scene==='fair')drawFair();else if(scene==='battle'&&bt)drawBattle();else drawTitle()}
 const PREVIEW=!!window.claude||/claude/.test(location.hostname)||location.hash==='#preview';   // the private test copy, never the kids' link
 function tryThree(only){G={party:draft.map(d=>{const h=newHero(d[0],d[1]);h.lv=12;h.wpn=3;h.arm=3;return h}),gold:700,items:{potion:6,ether:3,feather:3},flags:{won:1,ch2:1,ch2won:1,songs:3,'met:E':1,'met:A':1,'met:X':1,'been:town':1,'been:world':1,'been:pass':1,'been:haven':1,'been:cave1':1,'song:snow':1,'song:bell':1,'song:moon':1,'told:snow':1,'told:bell':1},v:2,map:'haven',x:12,y:12,dir:'left',steps:20};if(only)return;healFull();begin();run(letter)}
 function tryFourFlags(){Object.assign(G.flags,{ch3:1,ch3won:1,cinder:1,calm:1,pupname:1,crank:1,'gate:dam':1,'met:e':1,'met:b':1,'met:f':1,'been:wells':1,'been:canyon':1,'been:works':1,'been:dam':1,basket:1,cup:1,flower:1,oil:1,'open:sandinn':1,'open:sandstore':1,'open:sandgear':1,charm17:1});G.party.forEach((h,i)=>{h.lv=18;h.wpn=4;h.arm=i?8:7});G.party[0].chm=17;G.pup='Ember'}
