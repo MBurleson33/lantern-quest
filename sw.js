@@ -580,6 +580,7 @@ const FILES={
 "art/lamp-3.webp": "65a4ee51c9b0",
 "art/lamp-4.webp": "4b8c33a94625",
 "art/lamp-5.webp": "4fe6662a0d6e",
+"art/lamp-6.webp": "81ffa282ad3e",
 "art/lamplighter-back.webp": "644f6e5f00c8",
 "art/lamplighter-battle.webp": "44e080a44b7d",
 "art/lamplighter-cheer.webp": "8d33fecec1f1",
