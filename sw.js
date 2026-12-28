@@ -181,6 +181,7 @@ const FILES={
 "art/dance-healer.webp": "06b8463a69d4",
 "art/dance-knight.webp": "e36e9d5bd763",
 "art/dance-lamplighter.webp": "f987cd47ad09",
+"art/dance-ranger.webp": "e9943c9320bc",
 "art/dash-attack.webp": "a7a0cff0b1a1",
 "art/dash-ouch.webp": "8d866a120103",
 "art/dash-special.webp": "62fa8927f6b5",
