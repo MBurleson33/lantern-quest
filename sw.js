@@ -477,6 +477,8 @@ const FILES={
 "art/healer-swing.webp": "7008c4f8060a",
 "art/healer-walk.webp": "916dce10652a",
 "art/healer-windup.webp": "b43d0b19aef1",
+"art/heart-glad.webp": "9cf4181ac417",
+"art/heart-sad.webp": "3626ec85dd4f",
 "art/highlamp.webp": "d354916bbf72",
 "art/highpot.webp": "38151bf3d7eb",
 "art/hightower.webp": "51da225352f0",
