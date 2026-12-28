@@ -5301,7 +5301,7 @@ function drawWays(m,ox,oy){for(const{e,x,y,d}of waysOut(m)){if(shut(e))continue;
 const DOORS=new Map();
 function doorsOf(m){let l=DOORS.get(m);if(!l){l=[];if(!m.room)for(const c in m.exits){const e=m.exits[c],p=find(m,c);if(p&&!['clocktower','mirrorhouse','hollowtree','harborbell'].includes(e.look)&&!waysOut(m).some(w=>w.e===e))l.push({e,x:p[0],y:p[1],up:{up:19,down:19,'stairs-down':19,cavemouth:21,village:25,roost:40,spiral:38,'boat-side':50}[e.look]||33})}DOORS.set(m,l)}return l}
 function drawDoors(){if(painting||$('fade').classList.contains('on'))return;const m=map();
- for(const{e,x,y,up}of doorsOf(m)){if(shut(e))continue;const far=Math.hypot(x-G.x,y-G.y),a=Math.min(1,(far-.6)/.8,(10-far)/2.5);if(a<=0)continue;
+ for(const{e,x,y,up}of doorsOf(m)){if(shut(e))continue;const far=Math.hypot(x-G.x,y-G.y),a=Math.min(1,(far-(up===50?4.2:.6))/.8,(10-far)/2.5);if(a<=0)continue;
   const X=x*T+8-camX,Y=Math.min((y+1)*T-camY-up,H-8)-3+(still?0:Math.sin(tick/230)*1.6);if(X<-9||X>W+9||Y<-9||Y>H+9)continue;
   cx.save();cx.translate(X,Y);cx.globalAlpha=a;cx.rotate(Math.PI/2);chevron(.82);cx.restore()}}
 // The Ferris wheel really turns, and the seats always hang straight down. ride: the heroes are in one of them
