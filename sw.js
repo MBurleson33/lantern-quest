@@ -24,6 +24,7 @@ const FILES={
 "art/amberwood.webp": "ff20e6c605cf",
 "art/ansel-walk.webp": "22634905479e",
 "art/ansel.webp": "0d43c8c0c70d",
+"art/applebasket-empty.webp": "7bf2e40ede11",
 "art/applebasket.webp": "9eda7016741d",
 "art/applecrates.webp": "a7a66882c699",
 "art/appleladder.webp": "e880ad895ed0",
