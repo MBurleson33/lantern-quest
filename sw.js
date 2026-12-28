@@ -1259,6 +1259,8 @@ const FILES={
 "art/wobbles.webp": "aa4925196272",
 "art/woods-morning.webp": "e3c3ffcf24ab",
 "art/woods-night.webp": "83243c724c0f",
+"art/worker-bare.webp": "2c1787ade809",
+"art/worker-mail.webp": "352abf2416a2",
 "art/worker.webp": "fdf483c18d8e",
 "art/works.webp": "9e22fb4333a8",
 "art/wormsworth-attack.webp": "70e60438d64c",
