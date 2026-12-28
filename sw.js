@@ -1086,6 +1086,8 @@ const FILES={
 "art/wade.webp": "68ca3d0e1b3c",
 "art/wade2-walk.webp": "ea8edab42320",
 "art/wade2.webp": "a6fc405076e0",
+"art/wade3-walk.webp": "470ffef1fb84",
+"art/wade3.webp": "4ac0972eb216",
 "art/watergate-open.webp": "005859b89599",
 "art/watergate.webp": "2fab0e466f6e",
 "art/waterworks-shut.webp": "180f08349c6e",
