@@ -5045,6 +5045,9 @@ function throne(X,Y){const f=G.flags,b=still?0:Math.sin(tick/300)*2;
  stand8('barley-cry',X+20,Y+17,60,{sq:1+(still?0:Math.sin(tick/420)*.008)});stand8($('say').hidden||!/Queen/.test($('say').querySelector('h4').textContent)?'queen':'queen-shout',X-38,Y+10,31,{up:6+b});if(!painting&&murk.z!==3||tick-murk.t<1000)whisper(X+70,Y-16,1.55)}
 let hole8=0;
 // The bees, the hammocks, the little queen's workers, and other things that don't stand still
+// There is one leaf on each floor, and it waits where you got off. The other stop only has a post, with a bell to call it
+let fly8=null;const leafAt=()=>G.flags['leaf8:'+G.map]||0;
+function bellpost8(X,Y){stand8('orchpost-empty',X-5,Y,34);const im=PIX['item-bell8']||ART['item-bell8'];if(im){cx.save();cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';cx.translate(X+4.4,Y-24.5);cx.rotate(still?0:Math.sin(tick/420)*.12);cx.drawImage(im,-7.5,-1.5,15,15);cx.restore()}}
 const BEES8={hive1:[[40,32],[40,23]],hive2:[[42,30],[42,21]]};
 function things8(m,ox,oy,things,lights){if(painting)return;const f=G.flags;if(m.coast)coast8(m,ox,oy,things,lights);if(m.party)return party8(m,ox,oy,things,lights);
  for(const e of m.extras||[]){const X=e.x*T-ox+8,Y=e.y*T-oy+15;if(X<-60||X>W+60||Y<-20||Y>H+70||e.when&&!e.when(f))continue;const z=e.say||'',s=still?0:tick;
@@ -5054,7 +5057,8 @@ function things8(m,ox,oy,things,lights){if(painting)return;const f=G.flags;if(m.
   else if(z==='fire8')things.push([Y-15,()=>bush8(X,Y,lights)]);
   else if(z==='lamppost8')things.push([Y-15,()=>post8(X,Y)]);
   else if(z==='barley8'&&at(m,e.x-1,e.y)&&m.extras.some(o=>o.say===z&&o.x===e.x-1)&&m.extras.some(o=>o.say===z&&o.x===e.x+1))things.push([Y-15,()=>stand8('barley-happy',X,Y+1,54,{sq:1+(still?0:Math.sin(s/420)*.008)})])}
- for(const[x,y]of BEES8[G.map]||[]){const X=x*T-ox+8,Y=y*T-oy+15;lights.push([X,Y-14,52]);if(!buzz8)things.push([Y-15,()=>hammock8(X,Y,0)])}
+ (BEES8[G.map]||[]).forEach(([x,y],i)=>{const X=x*T-ox+8,Y=y*T-oy+15;lights.push([X,Y-14,52]);things.push([Y-15,()=>!buzz8&&!fly8&&leafAt()===i?hammock8(X,Y,0):bellpost8(X,Y)])});
+ if(fly8){const q=Math.min(1,(tick-fly8.t)/fly8.d),k=q*q*(3-2*q),X=(fly8.a[0]+(fly8.b[0]-fly8.a[0])*k)*T-ox+8,Y=(fly8.a[1]+(fly8.b[1]-fly8.a[1])*k)*T-oy+15;lights.push([X,Y-20,60]);things.push([3e5,()=>hammock8(X,Y,Math.sin(q*Math.PI)*22,still?0:Math.sin(tick/200)*.08)])}
  if(buzz8&&move?.bee){const X=(move.fx+(move.x-move.fx)*move.t)*T+8-ox,Y=(move.fy+(move.y-move.fy)*move.t)*T+15-oy,up=Math.sin(Math.PI*Math.min(1,Math.max(0,move.t)))*30;lights.push([X,Y-20-up,90]);things.push([3e5,()=>{const sw=still?0:Math.sin(tick/260)*.07;hammock8(X,Y,up,sw,()=>{if(G.pup)stand8(['pup','pup','pup2','pup3'][dragonAge()]+'-front',8.5,-9.5,16,{shadow:0});drawPerson(cx,JOBS[G.party[0].job].look,'down',0,G.pup?-14:-8,-20)})}])}
  if(G.map==='honey')guards8(ox,oy,things);puffs8(ox,oy,things);if(bloom8()&&m.orch)petals8(ox,oy,things)}
 // The secret party under Old Crumb. Everybody hops on the beat, and the floor lights up.
@@ -5128,10 +5132,12 @@ function paw8(x,y,n){cx.save();cx.translate(x,y);cx.rotate((n%5-2)*.22);cx.fillS
 function post8(X,Y){const on=G.flags.lamp88;stand8(on?'orchpost':'orchpost-empty',X,Y+1,34);if(on){const q=34+(still?0:Math.sin(tick/300)*2),g=cx.createRadialGradient(X+6,Y-18,2,X+6,Y-18,q);g.addColorStop(0,'rgba(255,232,140,.6)');g.addColorStop(1,'rgba(255,214,90,0)');cx.fillStyle=g;cx.fillRect(X+6-q,Y-18-q,q*2,q*2)}}
 function petals8(ox,oy,things){if(still)return;things.push([4e5,()=>{for(let i=0;i<16;i++){const v=.7+(i%4)*.2,x=(((i*97.3+Math.sin(tick/800+i*2)*16+tick*.006*v-ox*.8)%W)+W)%W,y=(((i*53.1+tick*.011*v-oy*.8)%H)+H)%H,k=Math.abs(Math.sin(tick/300+i));cx.fillStyle=['#ffd6e0','#fff4f0','#ffb8cc'][i%3];cx.beginPath();cx.ellipse(x,y,2.4*k+.7,1.7,.5,0,7);cx.fill()}}])}
 // Up you go: four bees, one leaf, and everybody holding on
-async function beeRide(tx,ty){const f=G.flags;if(!f.bees8){f.bees8=1;await say('','A hammock, made out of one big leaf. Four bees are holding it up. They look very serious.\nYou ring the little bell. Ting.')}else{sfx('bell');await wait(still?0:160)}
+async function beeRide(tx,ty){const f=G.flags,B=BEES8[G.map]||[],to=B.findIndex(b=>b[0]===tx&&b[1]===ty),me8=1-to;
+ if(to>=0&&leafAt()!==me8){sfx('bell');await wait(still?0:420);trip=null;fly8={a:B[to],b:B[me8],t:tick,d:still?1:1300};sfx('swoosh');await wait(still?0:1300);fly8=null;f['leaf8:'+G.map]=me8;sfx('move');await wait(still?0:260)}
+ if(!f.bees8){f.bees8=1;await say('','A hammock, made out of one big leaf. Four bees are holding it up. They look very serious.\nYou ring the little bell. Ting.')}else{sfx('bell');await wait(still?0:160)}
  trip=null;tail=null;const fx=G.x,fy=G.y,sx=tx,sy=ty+(ty>fy?1:1);buzz8=1;sfx('bigswoosh');G.dir='down';
  if(still){await fade(true);G.x=sx;G.y=sy;await fade(false)}else{const mv=move={x:sx,y:sy,fx,fy,t:0,d:null,slow:Math.max(9,Math.hypot(sx-fx,sy-fy)*1.25),bee:1};let k=0;while(move===mv){if(mv.t>k*.2+.1){k++;sfx(k%2?'move':'swoosh')}await wait(30)}}
- buzz8=null;move=null;G.x=sx;G.y=sy;G.dir='down';sfx('bonk');kick();reveal();save();if(!f.bees8b){f.bees8b=1;await say(G.party[2].name,'Again! AGAIN!')}}
+ if(to>=0)f['leaf8:'+G.map]=to;buzz8=null;move=null;G.x=sx;G.y=sy;G.dir='down';sfx('bonk');kick();reveal();save();if(!f.bees8b){f.bees8b=1;await say(G.party[2].name,'Again! AGAIN!')}}
 async function waxDoor(){const f=G.flags;if(!f.key8)return say('','A big door made of wax, with a sleepy bee carved on it. There’s a keyhole. It’s got six sides.');sfx('key');await wait(still?0:260);f.wax8=1;grounds={};sfx('chest');await say('','The honeycomb key fits! Click. The wax goes soft and warm, and the whole door melts away, very politely.');save()}
 
 // ---- Counting to ten. The feeling gets big, and then it gets small
