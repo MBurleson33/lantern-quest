@@ -115,6 +115,7 @@ const FILES={
 "art/buzzwell-ouch.webp": "f15d8245bf13",
 "art/buzzwell.webp": "2ffa9dfffab9",
 "art/cactus.webp": "64cb856eb9e0",
+"art/campfire.webp": "182ffce9cc1e",
 "art/canopy.webp": "5ecb6f207958",
 "art/canyon.webp": "85948d802fe6",
 "art/carousel.webp": "e385b69811ed",
