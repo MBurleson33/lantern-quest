@@ -2976,9 +2976,9 @@ function pull(n,then){const who=n.replace(/-(walk|attack|ouch)$/,''),g=FIRST.has
 // Pictures in windows are painted from the ones that have been loaded already, so that they never show up late, or show the last one for a moment.
 function paint(c,n){const go=i=>{c.width=i.naturalWidth;c.height=i.naturalHeight;c.getContext('2d').drawImage(i,0,0)};c.dataset.n=n;if(PIX[n])return go(PIX[n]);c.width=c.width;const i=new Image();i.onload=()=>{PIX[n]=i;if(c.dataset.n===n)go(i)};i.src=`art/${n}.webp`}
 const picOf=(n,cls='')=>{const c=canv(150,150);c.className=('pic '+cls).trim();paint(c,n);return c};
-function nextPics(){while(busyPics<8){const p=waiting.find(l=>l.length)?.shift();if(!p)break;busyPics++;const i=new Image(),over=()=>{busyPics--;nextPics()};
-  i.onload=()=>{PIX[p.n]=i;try{p.then?.(i)}finally{here[p.g]++;over()}};
-  i.onerror=()=>{if(p.tries++<3){setTimeout(()=>{waiting[p.g].unshift(p);nextPics()},600*p.tries)}else here[p.g]++;over()};i.src=`art/${p.n}.webp`}
+function nextPics(){while(busyPics<8){const p=waiting.find(l=>l.length)?.shift();if(!p)break;busyPics++;let done=false;const i=new Image(),over=()=>{busyPics--;nextPics()},slow=setTimeout(()=>{p.tries++;i.onerror()},p.tries?10000:8000);
+  i.onload=()=>{if(p.got){if(!done){done=true;clearTimeout(slow);here[p.g]++;over()}return}p.got=true;if(done){PIX[p.n]=i;p.then?.(i);return}done=true;clearTimeout(slow);PIX[p.n]=i;try{p.then?.(i)}finally{here[p.g]++;over()}};
+  i.onerror=()=>{if(done)return;done=true;clearTimeout(slow);if(!p.got&&p.tries++<3){setTimeout(()=>{waiting[p.g].unshift(p);nextPics()},600*p.tries)}else here[p.g]++;over()};i.src=`art/${p.n}.webp${p.tries?'?again='+p.tries:''}`}
  if(!busyPics&&here.every((h,g)=>h===asked[g]))keepCopy()}
 // Shows the loading screen until a group of pictures (and the ones before it) is ready
 const sum=(l,g)=>l.slice(0,g+1).reduce((a,b)=>a+b,0);
