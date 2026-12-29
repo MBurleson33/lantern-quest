@@ -32,7 +32,7 @@ button{cursor:pointer}
 @media (pointer:coarse) and (orientation:portrait){#scr{left:50%;width:100vh;width:100dvh;height:min(100vw,80vh);transform:translate(-50%,-50%) rotate(90deg)}
  #scr{--sl:env(safe-area-inset-top,0px);--sr:env(safe-area-inset-bottom,0px)}
  #scr #ui{inset:env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left) env(safe-area-inset-top)}}
-#typer{position:fixed;z-index:9;inset:0;padding:calc(env(safe-area-inset-top) + 18px) 16px;background:rgba(8,26,30,.93)}#typer form{display:grid;grid-template-columns:1fr auto;gap:.6em;font-size:20px;max-width:30em;margin:auto}#typer label{grid-column:1/-1;color:var(--gold)}#typer input{background:#081a1e;border:2px solid var(--cream);border-radius:6px;padding:.4em .6em;user-select:text;-webkit-user-select:text}#typer button{background:var(--win2);border:2px solid var(--gold);border-radius:6px;padding:.4em 1em}
+#typer{position:fixed;z-index:9;inset:0;padding:calc(env(safe-area-inset-top) + 18px) 16px;background:rgba(8,26,30,.93)}#typer form{display:grid;grid-template-columns:1fr auto;gap:.6em;font-size:20px;max-width:30em;margin:auto}@media(orientation:landscape){#typer{padding-top:calc(env(safe-area-inset-top) + 8px)}}@media(pointer:coarse) and (orientation:landscape){#codes:has(textarea:focus){top:4px!important;bottom:auto!important;transform:translateX(-50%)!important}#codes:has(textarea:focus) :is(h2,p){display:none}#codes textarea:focus{height:3.4em}}#typer label{grid-column:1/-1;color:var(--gold)}#typer input{background:#081a1e;border:2px solid var(--cream);border-radius:6px;padding:.4em .6em;user-select:text;-webkit-user-select:text}#typer button{background:var(--win2);border:2px solid var(--gold);border-radius:6px;padding:.4em 1em}
 canvas#c{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
 #ui{position:absolute;inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);font-size:clamp(15px,3cqmin,25px)}
 .win{background:var(--win);border:2px solid var(--cream);border-radius:7px;box-shadow:inset 0 0 0 2px var(--win),inset 0 0 0 3px var(--win2);padding:.5em .6em}
@@ -223,7 +223,7 @@ canvas.art{image-rendering:auto!important}.slot canvas.art{width:2.7em;justify-s
   </div>
  </div>
 </main>
-<div id="typer" hidden><form autocomplete="off"><label for="typed">Type a name</label><input id="typed" autocomplete="off" spellcheck="false" enterkeyhint="done"><button>Done</button></form></div>
+<div id="typer" hidden><form autocomplete="off"><label for="typed">Type a name</label><input id="typed" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="done"><button>Done</button></form></div>
 <script>
 /* =====================================================================
    PART 1: THE GAME'S CONTENT. Change anything here to change the game.
@@ -1467,49 +1467,19 @@ const MAPS={
   '###################'],
   exits:{'<':{look:'stairs-down',to:'clock3',at:'>',dir:'down'}},
   people:{l:{name:'Gus',art:'gus',look:PEOPLE4.gus,when:f=>f.climbed&&!f.ch4won},u:{name:'Clara',art:'clara',look:PEOPLE4.clara,when:f=>f.climbed&&!f.ch4won},i:{name:'Tilly',art:'tilly',look:PEOPLE4.tilly,when:f=>f.climbed&&!f.ch4won},s:{name:'Basil',art:'basil',look:PEOPLE4.basil,when:f=>f.climbed&&!f.ch4won},r:{name:'Ferris',art:'ferris',look:PEOPLE4.ferris,when:f=>f.climbed&&!f.ch4won},q:{name:'Mayor Buttonwood',art:'mayor',look:PEOPLE4.mayor,when:f=>f.climbed&&!f.ch4won},b:{name:'Minnie',art:'minnie',look:PEOPLE4.minnie,when:f=>f.climbed&&!f.ch4won}}},
- tockinn:{name:'The Second Hand',room:'in-tockinn',edge:'#',ground:'.',song:'tock',rows:[
-  '###############',
-  '###############',
-  '###############',
-  '###############',
-  'gg$$$$fffbbbbbc',
-  'gg..M.........c',
-  'tttt........qqq',
-  'tttt........qqq',
-  'tttt........qqq',
-  '#######v#######'],
+ tockinn:{name:'The Second Hand',room:'in-tockinn',edge:'#',ground:'.',song:'tock',rows:['###############','###############','###############','###############','gg$$$$fffbbbbbc','gg..M........cc','tttt........qqq','tttt........qqq','tttt........qqq','#######v#######'],
   exits:{v:{look:':',to:'tock',at:'1',step:1}},people:{M:{name:'Tilly',art:'tilly',route:'RRRRRLLLLL',look:PEOPLE4.tilly,shop:'tockinn',
    first:["Welcome to The Second Hand! Can't stop! Beds! Towels! BEDS! Did I already make that one? I'll make it again!","I'm Tilly! I've got forty-one quilts to fold before... before... I don't know before when! That's the PROBLEM!"]}},
   shops:{$:'tockinn'},fire:[774,440],
   front:[[1100,592,880,674,880,674,1024,592,1024],[1100,858,880,940,880,940,1024,858,1024],[1100,0,900,92,900,92,934,596,934,596,1024,0,1024],[1100,938,934,1444,934,1444,900,1536,900,1536,1024,938,1024]],
   looks:{g:'A tall grandfather clock. You put your ear against it. Nothing. It\u2019s just a tall grandfather now.',f:'A warm fire. There\u2019s a clock on the shelf above it, and it has stopped, too. There are ten clocks in this room. You counted.',b:'The beds have been made so many times today that the pillows look dizzy.',c:'Two scarves, one red and one green. Somebody left in such a hurry that they forgot them both.',t:'Somebody is in the middle of a game of checkers. There\u2019s a note. \u201cYour turn. No rush. Really.\u201d',q:{text:'A basket of quilts, half folded. Something falls out of the bottom one. Gold!',gold:60,then:'A basket of quilts. You fold one. It takes you four tries.'}}},
- tockstore:{name:'Basil\u2019s Larder',room:'in-tockstore',edge:'#',ground:'.',song:'tock',rows:[
-  '###############',
-  '###############',
-  '###############',
-  '###############',
-  's$$$$$kkkkppplb',
-  's...M........lb',
-  'aaa.........fff',
-  'uuu.........fff',
-  'uuu........ffff',
-  '#######v#######'],
+ tockstore:{name:'Basil\u2019s Larder',room:'in-tockstore',edge:'#',ground:'.',song:'tock',rows:['###############','###############','###############','###############','s$$$$$kkkkppplb','ss..M.......llb','aaa.........fff','uuu.........fff','uuu........ffff','#######v#######'],
   exits:{v:{look:':',to:'tock',at:'2',step:1}},people:{M:{name:'Basil',art:'basil',route:'RRRRLLLL',look:PEOPLE4.basil,shop:'tockstore',
    first:["Customers! Quick, quick! What do you need? Is it late? It feels late! I'm Basil! That took too long to say!","I dropped the flour. No time to sweep it up! I dropped it LAST week!"]}},
   shops:{$:'tockstore'},
   front:[[1100,592,880,674,880,674,1024,592,1024],[1100,858,880,940,880,940,1024,858,1024],[1100,0,900,92,900,92,934,596,934,596,1024,0,1024],[1100,938,934,1444,934,1444,900,1536,900,1536,1024,938,1024]],
   looks:{s:'Little jars of seeds and spices. One just says \u201cSURPRISE.\u201d You do not open it.',k:'Jam, honey, pickles, tea. A jar on the end is about to fall. You push it back. Phew.',p:'The cider press. Drip... drip... drip. It smells like a whole orchard.',l:'A tall ladder, for tall shelves. Beside it, two brooms are leaning on each other like old friends.',b:'Two brooms, leaning on each other like old friends.',a:'Crates of apples, red and green. You find the shiniest one and wave at yourself.',u:'A very round pumpkin. It looks like it\u2019s thinking.',f:{text:'A sack of flour has tipped right over. There\u2019s something in the spilled part. Gold!',gold:60,then:'You try to scoop the flour back into the sack. Now there\u2019s flour on everybody.'}}},
- tockgear:{name:'Ferris\u2019s Smithy',room:'in-tockgear',edge:'#',ground:'.',song:'tock',rows:[
-  '###############',
-  '###############',
-  '###############',
-  '###############',
-  'j$$$$$fffddddmm',
-  'j...M........mm',
-  'aabb.......wwmm',
-  'aabb.......wwmm',
-  'aabb.......ww..',
-  '#######v#######'],
+ tockgear:{name:'Ferris\u2019s Smithy',room:'in-tockgear',edge:'#',ground:'.',song:'tock',rows:['###############','###############','###############','###############','j$$$$$fffddddmm','j...M.......mmm','aabb.......wwmm','aabb.......wwmm','aabb.......ww..','#######v#######'],
   exits:{v:{look:':',to:'tock',at:'3',step:1}},people:{M:{name:'Ferris',art:'ferris',route:'RRRRRLLLLL',look:PEOPLE4.ferris,shop:'tockgear',
    first:["Hello, friends. I am Ferris. I make things that tick. I would shake your hand, but I am shaking already.","I am getting married at three o'clock. I have been getting married at three o'clock for two weeks."]}},
   shops:{$:'tockgear'},fire:[768,410],
@@ -1771,17 +1741,7 @@ const MAPS={
   '#######################'],
   exits:{},mirrors:{p:{art:'mirror-a',back:1,to:['mir2','P']}},
   extras:[{x:10,y:10,say:'stage'},{x:12,y:10,say:'stage'},{x:4,y:7,art:'spotlight',light:8,say:'It’s pointing at the stage.'},{x:18,y:7,art:'balloonbunch',light:8,say:'So many laughs, all in one place. And it’s so quiet.',when:f=>!f.ch5won},{x:18,y:7,art:'sandbag',when:f=>f.ch5won,say:'Just the sandbag. The laughs all went home.'},{x:17,y:13,art:'trunk',say:'His costume trunk. On the inside of the lid, somebody has painted: “BREAK A LEG! LOVE, CHESTER.”'},{x:4,y:12,art:'balloonbunch',light:8,say:'The balloons bump against each other. Boop. Boop.',when:f=>!f.ch5won},{x:4,y:12,art:'sandbag',when:f=>f.ch5won,say:'A little bit of yellow balloon. If you flick it, it still says “hee.”'}],people:{}},
- fairinn:{name:'The Sleepy Wagon',room:'in-fairinn',edge:'#',ground:'.',song:'fair',glad:'fairglad',rows:[
-  '###############',
-  '###############',
-  '###############',
-  '###############',
-  's$$$$$fffbbbbbh',
-  's...M.........h',
-  'tttt.......qqq.',
-  'tttt.......qqq.',
-  'tttt.......qqq.',
-  '#######v#######'],
+ fairinn:{name:'The Sleepy Wagon',room:'in-fairinn',edge:'#',ground:'.',song:'fair',glad:'fairglad',rows:['###############','###############','###############','###############','s$$$$$fffbbbbbh','sss.M.........h','tttt.......qqq.','tttt.......qqq.','tttt.......qqq.','#######v#######'],
   exits:{v:{look:':',to:'merri',at:'1',step:1}},people:{M:{name:'Mrs. Dumpling',art:'dumpling',route:'RRRRRLLLLL',look:PEOPLE5.dumpling,shop:'fairinn',
    first:["Come in, my dears, come in! Mind the step. It's a wagon, so there's always a step.","I'm Mrs. Dumpling. I tell the same bedtime story every night. Everybody used to giggle at the part with the goose.","Nobody giggles now. I still tell it, though. The goose deserves it."]}},
   shops:{$:'fairinn'},fire:[770,410],
@@ -1803,33 +1763,13 @@ const MAPS={
   shops:{$:'fairstore'},fire:[770,330],
   front:[[1100,592,880,674,880,674,1024,592,1024],[1100,858,880,940,880,940,1024,858,1024],[1100,0,900,92,900,92,934,596,934,596,1024,0,1024],[1100,938,934,1444,934,1444,900,1536,900,1536,1024,938,1024]],
   looks:{s:'Tins with stars on them. They’re full of sprinkles. You could live in here.',p:'Pop. Pop. Pop-pop. It’s the only thing in town that sounds cheerful.',k:'Jars of candy in every color. There’s one that’s only green ones. Somebody took the time to do that.',l:'Tins of tea, stacked up very neatly. The bottom one is holding up all the others. What a good tin.',a:'A sack of popcorn kernels. You put your whole arm in. It feels wonderful. You’re not sorry.',b:{text:'Candy apples, and a stack of popcorn boxes. One of the boxes rattles. Gold!',gold:80,then:'Candy apples. They’re so shiny that you can see your face in them. It’s your regular face. That’s nice.'}}},
- fairgear:{name:'The Ride Workshop',room:'in-fairgear',edge:'#',ground:'.',song:'fair',glad:'fairglad',rows:[
-  '###############',
-  '###############',
-  '###############',
-  '###############',
-  'j$$$$$fffwwwwwn',
-  'j...M.........n',
-  'aaa.........mm.',
-  'aattt.......mm.',
-  'aattt.......mm.',
-  '#######v#######'],
+ fairgear:{name:'The Ride Workshop',room:'in-fairgear',edge:'#',ground:'.',song:'fair',glad:'fairglad',rows:['###############','###############','###############','###############','j$$$$$fffwwwwwn','jjj.M.......nnn','aaa.........mm.','aattt.......mm.','aattt.......mm.','#######v#######'],
   exits:{v:{look:':',to:'merri',at:'3',step:1}},people:{M:{name:'Rivet',art:'rivet',route:'RRRRRLLLLL',look:PEOPLE5.rivet,shop:'fairgear',
    first:["Hang on, hang on. Don't touch that. Or that. That one's okay. No, it isn't.","I'm Rivet! I fix the rides. And I make swords and stuff out of the leftover bits. It's all very safe. Mostly."]}},
   shops:{$:'fairgear'},fire:[768,400],
   front:[[1100,592,880,674,880,674,1024,592,1024],[1100,858,880,940,880,940,1024,858,1024],[1100,0,900,92,900,92,934,596,934,596,1024,0,1024],[1100,938,934,1444,934,1444,900,1536,900,1536,1024,938,1024]],
   looks:{j:'Cans of paint, and jars of bolts. One jar is labeled “BOLTS I FOUND ON THE GROUND. PROBABLY FINE.”',f:'A forge with a carousel roof. When the fire gets hot, the roof goes around.',w:'A wooden horse’s head, waiting for a new coat of paint. He looks patient.',n:'A shiny helmet. You look inside. Somebody has been keeping a sandwich in it.',a:'A seat from the Ferris wheel. It’s only got one wheel now. Rivet uses it for thinking.',t:{text:'A toolbox full of wrenches. There’s something under the biggest one. Gold!',gold:80,then:'Big wrench. Bigger wrench. Biggest wrench. She’s got them in order.'},m:'Armor made out of old ride parts. It’s red and teal and gold, and it’s bumpy in all the right places.'}},
- fairgame:{name:'The Game Tent',room:'in-fairgame',edge:'#',ground:'.',song:'fair',glad:'fairglad',rows:[
-  '###############',
-  '###############',
-  '###############',
-  '###############',
-  's$$$$$dddcccrrr',
-  's...M.......rrr',
-  'xxxx........rrr',
-  'xxxx........rrr',
-  'xxxx...........',
-  '#######v#######'],
+ fairgame:{name:'The Game Tent',room:'in-fairgame',edge:'#',ground:'.',song:'fair',glad:'fairglad',rows:['###############','###############','###############','###############','s$$$$$dddcccrrr','ss..M.......rrr','xxxx........rrr','xxxx........rrr','xxxx...........','#######v#######'],
   exits:{v:{look:':',to:'merri',at:'5',step:1}},people:{M:{name:'Gonzo',art:'button',route:'RRRRRLLLLL',look:PEOPLE5.button,shop:'fairgame',
    first:["Welcome to the Game Tent. It is so much fun in here.","I am Gonzo. I am a clown. You can tell by the shoes.","The games are free. You win tickets. You trade the tickets for prizes. That is the whole story."]}},
   shops:{$:'fairgame'},
@@ -2024,7 +1964,7 @@ const MAPS={
    {x:30,y:43,say:'welcome9'},
    {x:31,y:43,art:'welcome9',say:'welcome9'},
    {x:32,y:43,say:'welcome9'},
-   {x:32,y:41,when:f=>f.lost9&&!f.thread9,say:'thread9'},
+   {x:34,y:42,when:f=>f.lost9&&!f.thread9,say:'thread9'},
    {x:20,y:22,art:'lamp9',light:8,say:'lamp9:1'},
    {x:34,y:22,art:'lamp9',light:8,say:'lamp9:0'},
    {x:20,y:30,art:'lamp9',light:8,say:'lamp9:1'},
@@ -2084,66 +2024,26 @@ const MAPS={
    V:{get name(){return nm9('Mayor Winifred','The Mayor')},art:'mayor9',on:':',when:()=>!crowd9,route:'RRLL',look:PEOPLE9.mayor9,lines:["Good day, citizens! I am the Mayor of... of this. All of this. Everything that you can see. Which is not much, today.","I gave a speech this morning. “My dear friends of,” I said. And then I had to stop."],
     later:[['ch9won',["My dear friends of FORGET-ME-NOT! ...Oh, it's good to finish a sentence.","I have made a new law. If you don't know somebody's name, you have to ask. That's the whole law."]]]}},
   chests:{a:{gold:1050},b:{item:'potion',n:7},c:{item:'ether',n:7}}},
- fogoffice:{name:'The Lost Letter Office',room:'in-fogoffice',edge:'#',ground:'.',song:'fog',glad9:'forgetglad',rows:[
-  '###############',
-  '###############',
-  '###############',
-  '###############',
-  's$$$$scccccllll',
-  's...M.........l',
-  'tttt.......kkkk',
-  'tttt.......kkkk',
-  'tttt.......kkkk',
-  '#######v#######'],
+ fogoffice:{name:'The Lost Letter Office',room:'in-fogoffice',edge:'#',ground:'.',song:'fog',glad9:'forgetglad',rows:['###############','###############','###############','###############','s$$$$scccccllll','ssssM......llll','tttt......kkkkk','tttt......kkkkk','tttt.......kkkk','#######v#######'],
   exits:{v:{look:':',to:'forget',at:'1',step:1}},people:{M:{get name(){return nm9('Teddy','The Mail Lady')},art:'postie',route:'RRRRLLLL',look:PEOPLE9.postie,shop:'fogoffice',
    first:[]}},
   shops:{$:'fogoffice'},
   front:[[1100,536,888,620,888,620,1024,536,1024],[1100,904,888,990,888,990,1024,904,1024],[1100,0,920,540,920,540,1024,0,1024],[1100,986,920,1536,920,1536,1024,986,1024]],
   looks:{s:'A map of the mountain. There’s a road on it, all the way up. And there’s a cloud at the top, right where the town should be.',c:'cubby9',l:'pile9',get t(){return G.flags.sort9?'A table covered with letters. Every single one of them has got a name on it now. One’s for a horse.':'A table covered with letters. They’ve all got little red seals on the back. Not one of them has got a name on the front.'},k:{text:'A mail cart, full of fat sacks. One of them jingles. It’s a sack of tips! Nobody could remember who they were for.',gold:130,then:'You check that none of the sacks are asleep. Up here, you never know.'}}},
- fogbakery:{name:'The Bakery',room:'in-fogbakery',edge:'#',ground:'.',song:'fog',glad9:'forgetglad',rows:[
-  '###############',
-  '###############',
-  '###############',
-  '###############',
-  's$$$$hhoookkkkk',
-  's...M.........k',
-  'tttt.......ffff',
-  'tttt.......ffff',
-  'tttt.......ffff',
-  '#######v#######'],
+ fogbakery:{name:'The Bakery',room:'in-fogbakery',edge:'#',ground:'.',song:'fog',glad9:'forgetglad',rows:['###############','###############','###############','###############','s$$$$hhoookkkkk','ssssM......kkkk','tttt......fffff','tttt......fffff','tttt.......ffff','#######v#######'],
   exits:{v:{look:':',to:'forget',at:'2',step:1}},people:{M:{get name(){return nm9('Crispin','The Baker')},when:f=>f.dis9!==3||!!f.gave9,art:'baker9',route:'RRRRLLLL',look:PEOPLE9.baker9,shop:'fogbakery',
    first:["Bread! Buns! Bread! I forget everything else, but I never forget the bread.","I bake. So I must be the baker. Or I'm a very lucky man with a big hat."]}},
   shops:{$:'fogbakery'},
   front:[[1100,536,888,620,888,620,1024,536,1024],[1100,904,888,990,888,990,1024,904,1024],[1100,0,920,540,920,540,1024,0,1024],[1100,986,920,1536,920,1536,1024,986,1024]],
   looks:{h:'hats9',s:'Jars, all the way up the wall. It’s jam, and honey, and more jam. He says that it’s for the buns.',o:'A big brick oven. It’s warm all the way over here. The fire’s crackling away. It smells like a Saturday.',k:'Round bread, long bread, and bread with its hair in a braid. It smells so good that your knees go funny.',t:'A ball of dough. It’s got one fingerprint in it. You add one. Now it’s got two.',f:{text:'Sacks of flour. You lean on one. POOF. Now you’re a ghost. Something shiny fell out, too!',gold:130,then:'You don’t lean on it this time. You’ve learned.'}}},
- foggear:{name:'The Painter’s Workshop',room:'in-foggear',edge:'#',ground:'.',song:'fog',glad9:'forgetglad',rows:[
-  '###############',
-  '###############',
-  '###############',
-  '###############',
-  's$$$$$eeewwwwww',
-  's...M..e......w',
-  'tttt.......qqqq',
-  'tttt.......qqqq',
-  'tttt.......qqqq',
-  '#######v#######'],
+ foggear:{name:'The Painter’s Workshop',room:'in-foggear',edge:'#',ground:'.',song:'fog',glad9:'forgetglad',rows:['###############','###############','###############','###############','s$$$$$eeewwwwww','ssssM..e..wwwww','tttt......qqqqq','tttt......qqqqq','tttt.......qqqq','#######v#######'],
   exits:{v:{look:':',to:'forget',at:'3',step:1}},people:{M:{get name(){return nm9('Jasper','The Painter')},art:'painter',route:'RRLL',look:PEOPLE9.painter,shop:'foggear',
    first:["Oh! Hi! Mind the paint. And the paint. That's paint, too.","I'm the one who paints the signs! I've done two hundred this week. They're all blank. They're really GOOD blank ones, though."]}},
   shops:{$:'foggear'},
   front:[[1100,536,888,620,888,620,1024,536,1024],[1100,904,888,990,888,990,1024,904,1024],[1100,0,920,540,920,540,1024,0,1024],[1100,986,920,1536,920,1536,1024,986,1024]],
   looks:{s:'Paintbrushes, in every size. The littlest one has got three hairs. It’s for doing the shine on apples.',e:'easel9',w:'A shield with a blue flower on it, a rainbow sword, and a helmet with polka dots. It’s the happiest armor that you’ve ever seen.',t:'Red, blue, yellow, and green. Somebody’s been stirring them with the wrong end of the brush. You can’t tell which end that is anymore.',q:{text:'A pile of signs. Arrows, circles, squares. He hasn’t painted these ones yet. There’s something behind the round one. Gold!',gold:130,then:'You put the round one back. It looks like a very big cookie.'}}},
- foginn:{name:'The Knitted Inn',room:'in-foginn',edge:'#',ground:'.',song:'fog',glad9:'forgetglad',rows:[
-  '###############',
-  '###############',
-  '###############',
-  '###############',
-  's$$$$sfffbbbbbb',
-  's...M.........b',
-  'cccccc.....yyyy',
-  'cccccc...A.yyyy',
-  'cccccc.....yyyy',
-  '#######v#######'],
-  exits:{v:{look:':',to:'forget',at:'4',step:1}},people:{A:{get name(){return nm9('Albert','The Old Man')},art:'oldman',look:PEOPLE9.oldman,when:f=>!!f.friends9&&f.dis9!==1&&!crowd9,lines:["Four o’clock is TEA! I knew that it was something warm!","Fifty-one years we’ve been friends. And I forgot it in one afternoon. I’m going to write it on my hat."]},M:{get name(){return nm9('Edith','The Old Lady')},art:'oldlady',route:'RL',look:PEOPLE9.oldlady,shop:'foginn',
+ foginn:{name:'The Knitted Inn',room:'in-foginn',edge:'#',ground:'.',song:'fog',glad9:'forgetglad',rows:['###############','###############','###############','###############','s$$$$ssffbbbbbb','ssssss.M...bbbb','cccccc.....yyyy','cccccc...A.yyyy','cccccc.....yyyy','#######v#######'],
+  exits:{v:{look:':',to:'forget',at:'4',step:1}},people:{A:{get name(){return nm9('Albert','The Old Man')},art:'oldman',look:PEOPLE9.oldman,when:f=>!!f.friends9&&f.dis9!==1&&!crowd9,lines:["Four o’clock is TEA! I knew that it was something warm!","Fifty-one years we’ve been friends. And I forgot it in one afternoon. I’m going to write it on my hat."]},M:{get name(){return nm9('Edith','The Old Lady')},art:'oldlady',route:'',look:PEOPLE9.oldlady,shop:'foginn',
    first:["Come in out of the fog, dears. You'll want a sweater. Everybody wants a sweater. They just don't know it yet."]}},
   shops:{$:'foginn'},
   front:[[1100,536,888,620,888,620,1024,536,1024],[1100,904,888,990,888,990,1024,904,1024],[1100,0,920,540,920,540,1024,0,1024],[1100,986,920,1536,920,1536,1024,986,1024]],
@@ -2664,65 +2564,25 @@ const MAPS={
    {x:39,y:19,art:'combpillar',light:8,say:'A pillar, made out of honeycomb. Somebody very small has carved their name in it. “Bzz.”'},
    {x:21,y:34,say:'worker8:1'}],
   chests:{a:{item:'feather',n:4},b:{gold:980},c:{item:'potion',n:7}}},
- honpies:{name:'Granny Russet’s Pie Kitchen',room:'in-honpies',edge:'#',ground:'.',song:'honey',glad8:'honeyglad',rows:[
-  '###############',
-  '###############',
-  '###############',
-  '###############',
-  's$$$$$ooorrrrrr',
-  's...M.........r',
-  'tttt.......bbbb',
-  'tttt.......bbbb',
-  'tttt.......bbbb',
-  '#######v#######'],
+ honpies:{name:'Granny Russet’s Pie Kitchen',room:'in-honpies',edge:'#',ground:'.',song:'honey',glad8:'honeyglad',rows:['###############','###############','###############','###############','s$$$$$ooorrrrrr','ssssM.....rrrrr','tttt......bbbbb','tttt......bbbbb','tttt.......bbbb','#######v#######'],
   exits:{v:{look:':',to:'honey',at:'4',step:1}},people:{M:{name:'Granny Russet',art:'russet',route:'RRRRLLLL',look:PEOPLE8.russet,shop:'honpies',
    first:[]}},
   shops:{$:'honpies'},fire:[720,470],
   front:[[1100,527,838,534,831,605,831,612,838,612,869,601,874,601,1024,538,1024,538,874,527,869],[1100,870,838,877,831,949,831,956,838,956,869,945,874,945,1024,881,1024,881,874,870,869],[1100,0,855,545,855,545,1024,0,1024],[1100,945,855,1536,855,1536,1024,945,1024]],
   looks:{s:'draw8',o:'Three pies are baking. They smell so good that you forget your own name for a second. A little sign says, “NOT YET.”',r:'shelf8',t:'The table is set. Plates, forks, and one very big chair, with a cushion on it. It’s big enough for a bear.',b:{text:'A barrel, tipped over, and a big green apron hanging on a hook. You check the pocket. Gold!',gold:120,then:'The apron says “HELPER” on it, in red thread. The B was sewn on later. “BHELPER.” It stands for Barley, probably.'}}},
- honstore:{name:'Otis’s Cider Mill',room:'in-honstore',edge:'#',ground:'.',song:'honey',glad8:'honeyglad',rows:[
-  '###############',
-  '###############',
-  '###############',
-  '###############',
-  's$$$$$ppppkkkkk',
-  's...M.........k',
-  'bbbb.......cccc',
-  'bbbb.......cccc',
-  'bbbb.......cccc',
-  '#######v#######'],
+ honstore:{name:'Otis’s Cider Mill',room:'in-honstore',edge:'#',ground:'.',song:'honey',glad8:'honeyglad',rows:['###############','###############','###############','###############','s$$$$$ppppkkkkk','ssssM......kkkk','bbbb......ccccc','bbbb......ccccc','bbbb.......cccc','#######v#######'],
   exits:{v:{look:':',to:'honey',at:'3',step:1}},people:{M:{name:'Otis',art:'otis',route:'RRRRLLLL',look:PEOPLE8.otis,shop:'honstore',
    first:["HA HA! Customers! Come in! Mind the gears! They bite! HA! No, they don't. Mostly!","I'm Otis! I squash apples for a living! It's the best job in the world! There just aren't any apples!"]}},
   shops:{$:'honstore'},
   front:[[1100,533,890,540,883,616,883,623,890,623,930,614,935,614,1024,547,1024,547,935,533,930],[1100,903,892,910,885,984,885,991,892,991,932,980,937,980,1024,911,1024,911,937,903,932],[1100,0,916,545,916,545,1024,0,1024],[1100,980,916,1536,916,1536,1024,980,1024]],
   looks:{s:'Big wooden gears. They go around and around, and they say “tok, tok, tok.” You could watch this all day.',p:'The cider press. Drip. Drip. That’s the last of the cider. Otis says that good things come out slowly. He says that he read it on a mug.',k:'Jars and jugs and bottles. One of them says “OTIS’S. DO NOT DRINK.” Somebody has written underneath: “SORRY. — OTIS.”',b:'Three mugs on a barrel, and a game of checkers. Otis is playing against himself. He keeps on letting himself win.',c:{text:'A cart, full of... well, it’s empty. But there’s something under the seat. Gold!',gold:120,then:'A cart, waiting for apples. It looks hopeful.'}}},
- hongear:{name:'Fern’s Workshop',room:'in-hongear',edge:'#',ground:'.',song:'honey',glad8:'honeyglad',rows:[
-  '###############',
-  '###############',
-  '###############',
-  '###############',
-  's$$$$$fffwwwwww',
-  's...M..aa.....w',
-  'bbbb.......mmmm',
-  'bbbb.......mmmm',
-  'bbbb.......mmmm',
-  '#######v#######'],
+ hongear:{name:'Fern’s Workshop',room:'in-hongear',edge:'#',ground:'.',song:'honey',glad8:'honeyglad',rows:['###############','###############','###############','###############','s$$$$$fffwwwwww','sss.M..aawwwwww','bbbb......mmmmm','bbbbb.....mmmmm','bbbb.......mmmm','#######v#######'],
   exits:{v:{look:':',to:'honey',at:'2',step:1}},people:{M:{name:'Fern',art:'fern',route:'RRLL',look:PEOPLE8.fern,shop:'hongear',
    first:["Hold this. Thanks. Hold this, too. Okay, now give me the first one back.","I'm Fern! I make ladders. A sword's only a ladder with no steps, so I make those, too."]}},
   shops:{$:'hongear'},fire:[720,400],
   front:[[1100,532,884,539,877,616,877,623,884,623,924,613,929,613,1024,546,1024,546,929,532,924],[1100,902,884,909,877,985,877,992,884,992,922,981,927,981,1024,913,1024,913,927,902,922],[1100,0,912,545,912,545,1024,0,1024],[1100,980,912,1536,912,1536,1024,980,1024]],
   looks:{s:'Ladders. Tall ones, short ones, and one that’s only got one step. “That’s for mice,” says Fern.',f:'The forge glows. There’s a pie in there. It’s a very good forge for pies.',a:'An anvil, on an apple stump. There’s a face on it. It’s winking.',w:'A shield that’s shaped like an apple, and a suit of armor with sunflowers all over it. It’s the prettiest thing that you’ve ever been bonked in.',b:'Aprons, gloves, and boots. Everything’s got at least three pockets. The pockets have got pockets.',m:{text:'An apple-picking machine! It’s got a long arm, and a little glove on the end. It waves at you. You shake hands. It gives you something. Gold!',gold:120,then:'The machine waves. You wave. It waves. You could be here for a while.'}}},
- honinn:{name:'The Drowsy Apple',room:'in-honinn',edge:'#',ground:'.',song:'honey',glad8:'honeyglad',rows:[
-  '###############',
-  '###############',
-  '###############',
-  '###############',
-  's$$$$$fffbbbbbb',
-  's...M.........b',
-  'tttt.......qqqq',
-  'tttt.......qqqq',
-  'tttt.......qqqq',
-  '#######v#######'],
+ honinn:{name:'The Drowsy Apple',room:'in-honinn',edge:'#',ground:'.',song:'honey',glad8:'honeyglad',rows:['###############','###############','###############','###############','s$$$$$fffbbbbbb','ssssM.....bbbbb','tttt......qqqqq','tttt......qqqqq','tttt.......qqqq','#######v#######'],
   exits:{v:{look:':',to:'honey',at:'1',step:1}},people:{M:{name:'Wendell',art:'wendell',route:'RL',look:PEOPLE8.wendell,shop:'honinn',
    first:["...hm? Oh! Wel...come. Welcome to the... to the... zzz.","...I'm awake! I was only resting my... my whole self. I'm Wendell."]}},
   shops:{$:'honinn'},fire:[730,440],
@@ -3031,80 +2891,30 @@ const MAPS={
    {x:17,y:5,art:'harborlamp',light:8,say:'A little lamp. The light goes up and down, up and down, as she breathes.'},
    {x:12,y:9,art:'harborlamp',light:8,say:'You can feel a breeze here. It’s coming from up above.'},...[[22,2],[23,2],[22,3],[23,3]].map(([x,y])=>({x,y,say:'smoke7',when:f=>!f.out7&&!f.ch7won})),...[20,21,22,23,24].flatMap(x=>[25,26,27].map(y=>({x,y,get say(){return G.flags.ch7won?'Pearl’s heart. It’s so full of light that it hums. Boom-boom! Boom-boom! You put your hand on it, and your own heart gives a happy little skip.':'You put your hand on Pearl’s heart. It’s only a little bit warm. Boom. ...Boom. The tiny gold light gets brighter for a second, as if it knows that you’re here.'}})))],
   chests:{a:{gold:860},b:{item:'feather',n:4},c:{item:'potion',n:6},e:{gold:840}}},
- saltinn:{name:'The Cozy Hammock',room:'in-saltinn',edge:'#',ground:'.',song:'salt',glad7:'saltglad',rows:[
-  '###############',
-  '###############',
-  '###############',
-  '###############',
-  's$$$$$ffbbbbbhh',
-  's...M.........h',
-  'tttt.......qqqq',
-  'tttt.......qqqq',
-  'tttt.......qqqq',
-  '#######v#######'],
+ saltinn:{name:'The Cozy Hammock',room:'in-saltinn',edge:'#',ground:'.',song:'salt',glad7:'saltglad',rows:['###############','###############','###############','###############','s$$$$$ffbbbbbhh','sss.M......hhhh','tttt.......qqqq','tttt.......qqqq','tttt.......qqqq','#######v#######'],
   exits:{v:{look:':',to:'salt',at:'1',step:1}},people:{M:{name:'Mama Lu',art:'mamalu',route:'RRRRLLLL',look:PEOPLE7.mamalu,shop:'saltinn',
    first:["Come in, come in, come in! You're wet! No? You will be! Here's a towel!","I'm Mama Lu. I've got soup, and I've got beds, and I give hugs to anybody who holds still."]}},
   shops:{$:'saltinn'},fire:[788,440],
   front:[[1100,553,862,562,850,627,850,636,862,636,886,631,900,631,960,627,1024,560,1024,560,900,553,890],[1100,881,862,890,850,957,850,966,862,966,890,957,902,957,1024,890,1024,886,985,886,902,881,888],[1100,0,848,38,868,40,880,300,883,560,883,560,1024,0,1024],[1100,957,883,1200,883,1490,877,1497,868,1536,852,1536,1024,957,1024]],
   looks:{s:'Seashells, and a ship in a bottle. The tiny captain has a tiny, worried face.',f:'A pot of chowder on a fat black stove. Socks and mittens are drying on a string above it. The mittens smell like chowder now. Nobody minds.',b:'Bunk beds! There’s a knitted octopus on the top one. He’s got eight socks on.',h:'Another ship in a bottle. You shake it, very gently. Big waves!',t:'cup',q:{text:'A treasure chest, full of blankets. You dig all the way down to the bottom. Gold! It’s an ACTUAL treasure chest!',gold:100,then:'Blankets. You put your face in them for a second. Nobody saw.'}}},
- saltgear:{name:'Bess’s Forge',room:'in-saltgear',edge:'#',ground:'.',song:'salt',glad7:'saltglad',rows:[
-  '###############',
-  '###############',
-  '###############',
-  '###############',
-  's$$$$$fffwwwwdd',
-  's...M..aa....dd',
-  'bbbb.........dd',
-  'bbbb.........dd',
-  'bbbbb.......ddd',
-  '#######v#######'],
+ saltgear:{name:'Bess’s Forge',room:'in-saltgear',edge:'#',ground:'.',song:'salt',glad7:'saltglad',rows:['###############','###############','###############','###############','s$$$$$fffwwwwdd','sss.M..aa...ddd','bbbb........ddd','bbbbb........dd','bbbbb.......ddd','#######v#######'],
   exits:{v:{look:':',to:'salt',at:'2',step:1}},people:{M:{name:'Bess',art:'bess',route:'RRLL',look:PEOPLE7.bess,shop:'saltgear',
    first:["HA! Customers! Dry ones! Don't lean on that. It's hot. That, too.","Bess! Hammers, anchors, swords, whatever you like! If it sinks, I made it. If it floats, that was me, too!"]}},
   shops:{$:'saltgear'},fire:[820,360],
   front:[[1100,565,896,576,878,638,878,647,890,647,910,643,921,643,960,638,1024,575,1024,575,921,565,908],[1100,886,893,896,878,958,878,969,893,969,910,960,921,960,1024,894,1024,890,985,890,921,886,910],[1100,0,854,52,884,52,901,575,901,575,1024,0,1024],[1100,960,901,1488,901,1486,888,1536,856,1536,1024,960,1024]],
   looks:{s:'Ropes, chains, and a ship’s wheel. You give the wheel a spin. The whole building does NOT turn left. You check.',f:'The forge is roaring. It’s the driest place in Saltwhistle.',a:'An anvil that’s shaped like a whale. It’s got a little smile. You pat it on the nose.',w:'Swords, bows, and one very pointy fishing spear. Everything is shiny, and nothing is rusty. That’s hard to do around here.',d:'A diving suit. You knock on the helmet. Bonk. Nobody’s home.',b:'helmet'}},
- saltstore:{name:'Pike’s Bits and Bait',room:'in-saltstore',edge:'#',ground:'.',song:'salt',glad7:'saltglad',rows:[
-  '###############',
-  '###############',
-  '###############',
-  '###############',
-  'r$$$$$dddkkkkcc',
-  'r...M.........c',
-  'hhhh......ttttt',
-  'hhhhh.....ttttt',
-  'hhhhh.....ttttt',
-  '#######v#######'],
+ saltstore:{name:'Pike’s Bits and Bait',room:'in-saltstore',edge:'#',ground:'.',song:'salt',glad7:'saltglad',rows:['###############','###############','###############','###############','r$$$$$dddkkkkcc','rrrrM......cccc','hhhh......ttttt','hhhhh.....ttttt','hhhhh.....ttttt','#######v#######'],
   exits:{v:{look:':',to:'salt',at:'3',step:1}},people:{M:{name:'Pike',art:'pike',route:'RRRRLLLL',look:PEOPLE7.pike,shop:'saltstore',
    first:["...Hey.","I'm Pike. That's Gulliver, on my head. He's the manager.","The gummy worms are the ones on the left. The worms are the ones on the right. ...Or is it the other way around?"]}},
   shops:{$:'saltstore'},
   front:[[1100,540,872,549,857,618,857,627,870,627,896,620,908,620,1024,549,1024,549,908,540,898],[1100,870,872,880,857,949,857,958,872,958,896,950,908,950,1024,877,1024,877,908,870,896],[1100,0,857,66,878,66,886,549,886,549,1024,0,1024],[1100,950,886,1465,886,1462,878,1536,844,1536,1024,950,1024]],
   looks:{r:'Fishing poles. One of them has a bell on it. One has a pillow.',d:'The pelican’s desk. There’s a nest on it, and a quill pen. You think that the pelican might be the one doing all the paperwork.',k:'jar',c:'A yellow raincoat and a hat. For a second, you thought it was a person. You already said hello to it.',h:'A hammock, with a book in it. “HOW TO RELAX.” It’s open to page one. He’s been on page one all year.',t:{text:'A tub of water, with a toy boat and three real fish. Something is glinting at the bottom. You roll up your sleeve. Gold!',gold:100,then:'The fish swim around the little boat. They seem to be taking turns.'}}},
- salthome:{name:'Wade’s House',room:'in-salthome',edge:'#',ground:'.',song:'salt',glad7:'saltglad',rows:[
-  '###############',
-  '###############',
-  '###############',
-  '###############',
-  'wwwwwwnnbbbbbbb',
-  '.........bbbbbb',
-  'ttttt......cccc',
-  'ttttt......cccc',
-  'ttttt......cccc',
-  '#######v#######'],
+ salthome:{name:'Wade’s House',room:'in-salthome',edge:'#',ground:'.',song:'salt',glad7:'saltglad',rows:['###############','###############','###############','###############','wwwwwwnnbbbbbbb','ttt......bbbbbb','ttttt......cccc','ttttt......cccc','ttttt......cccc','#######v#######'],
   exits:{v:{look:':',to:'salt',at:'4',step:1}},people:{},
   
   front:[[1100,543,873,552,857,620,857,631,870,631,898,624,912,624,1024,552,1024,552,912,543,900],[1100,888,870,899,857,970,857,981,872,981,898,973,912,973,1024,894,1024,894,912,888,900],[1100,0,857,70,880,70,891,552,891,552,1024,0,1024],[1100,973,891,1465,891,1462,880,1536,843,1536,1024,973,1024]],
   looks:{w:'A workbench, covered with curly bits of wood. Somebody was halfway through carving a boat. It’s still waiting for its sail.',n:'A candle in the window, and a stool, so that somebody small can reach it.',b:{text:'A big bed and a little bed. The little one has a stuffed fish in it. Something is poking out from under the pillow. It’s a note. “For emergencies. Love, Dad.” It’s gold! You put it back.',pic:'coins',then:'You put a little bit of yours in there, too.'},t:'table7',c:'boot'}},
- lightroom:{name:'The Lamp Room',room:'in-lightroom',edge:'#',ground:'.',song:'salt',glad7:'saltglad',sky:1,rows:[
-  '###############',
-  '###############',
-  '###############',
-  '###############',
-  'ddddddllllapppp',
-  'ddddddllllapppp',
-  'bbb.........gtt',
-  'bbb........tttt',
-  'bbbb###v###tttg',
-  '###############'],
+ lightroom:{name:'The Lamp Room',room:'in-lightroom',edge:'#',ground:'.',song:'salt',glad7:'saltglad',sky:1,rows:['###############','###############','###############','###############','ddddddllllapppp','ddddddllllapppp','bbb........ggtt','bbb........tttt','bbbb###v###tttg','###############'],
   exits:{v:{look:':',to:'salt',at:'C',step:1}},people:{},
   fire:[768,240],front:[[1010,482,755,504,765,514,785,508,803,519,816,519,836,577,816,640,805,667,806,679,818,677,833,667,841,667,880,672,894,667,903,668,1010,449,1010,449,970,458,960,458,850,449,838,449,814,456,803,450,785,460,765],[1010,1052,755,1030,765,1020,785,1026,803,1015,816,1015,836,957,816,894,805,867,806,855,818,857,833,867,841,867,880,862,894,867,903,866,1010,1085,1010,1085,970,1076,960,1076,850,1085,838,1085,814,1078,803,1084,785,1074,765]],
   looks:{l:'biglamp',d:{text:'Three little oil cans, all lined up, and a big book. Every page says the same thing. “LAMP LIT. ALL’S WELL.” There’s something shiny behind the cans. Gold!',gold:100,then:'“LAMP LIT. ALL’S WELL.” You turn the page. “LAMP LIT. ALL’S WELL.” You turn all of the pages.'},a:'A big, soft chair. It’s got a dent in it that’s exactly the size of Miss Odette.',p:'A drawing, in a gold frame. A little girl is standing next to a man in a hood. He’s got a lantern. She’s holding on to one of his fingers.',t:'telescope7',g:'A bell. The sign says: “ONLY RING THIS IF SOMEBODY IS LOST.” The rope is brand new. It’s been used a lot this week.',b:'lampbook'}},
@@ -3625,49 +3435,19 @@ const MAPS={
   shops:{$:'treeinn'},fire:[768,440],
   front:[[1100,590,880,650,880,650,1024,590,1024],[1100,862,880,932,880,932,1024,862,1024],[1100,0,934,594,934,594,1024,0,1024],[1100,928,934,1536,934,1536,1024,928,1024]],
   looks:{s:'Books, all in order, from the shortest to the tallest. You move one. You feel bad. You move it back.',f:'girls',b:'Two hammocks. The blankets are folded so neatly that they have corners. You didn’t know that blankets could have corners.',h:'More books. “A Short History of Dusting.” It isn’t short.',t:'A teapot and two cups. One of the cups has never been used. There’s a little blue leaf painted on everything.',q:{text:'Blankets, rolled up like cinnamon buns. There’s something hard in the middle of this one. Gold!',gold:90,then:'You try to roll the blanket back up. It looks like a different kind of bun now.'}}},
- treegear:{name:'Oakley’s Workshop',room:'in-treegear',edge:'#',ground:'.',song:'high',glad6:'highglad',rows:[
-  '###############',
-  '###############',
-  '###############',
-  '###############',
-  's$$$$$fffwwwwwn',
-  's...M.........n',
-  'aaaa........mm.',
-  'aaaa........mm.',
-  'aaaa........mm.',
-  '#######v#######'],
+ treegear:{name:'Oakley’s Workshop',room:'in-treegear',edge:'#',ground:'.',song:'high',glad6:'highglad',rows:['###############','###############','###############','###############','s$$$$$fffwwwwwn','s...M.......nnn','aaaa........mm.','aaaa........mm.','aaaa........mm.','#######v#######'],
   exits:{v:{look:':',to:'high',at:'2',step:1}},people:{M:{name:'Oakley',art:'oakley',route:'RRRRRLLLLL',look:PEOPLE6.oakley,shop:'treegear',
    first:["...Hello.","Oakley. I carve things.","...That was a lot of talking. Have a look around."]}},
   shops:{$:'treegear'},
   front:[[1100,590,880,654,880,654,1024,590,1024],[1100,862,880,938,880,938,1024,862,1024],[1100,0,934,594,934,594,1024,0,1024],[1100,934,934,1536,934,1536,1024,934,1024]],
   looks:{s:'A shield with an oak leaf on it. It’s only half finished. It’s already nicer than yours.',f:'Chisels, from the smallest to the biggest. The smallest one is for doing eyelashes.',w:'Three swords, two shields, and a suit of armor made out of wood. You knock on it. It’s the friendliest sound.',n:'pandas',a:{text:'A stack of logs, and an axe. You look behind the logs, because you always look behind the logs. Gold!',gold:90,then:'You look behind the logs again. Just in case. No.'},m:'Bows and staffs, all standing up straight in a barrel, like they’re waiting for a bus.'}},
- treestore:{name:'Fig’s Finds',room:'in-treestore',edge:'#',ground:'.',song:'low',rows:[
-  '###############',
-  '###############',
-  '###############',
-  '###############',
-  's$$$$$jjjkkkkkk',
-  's...M.........k',
-  'bbbb........oo.',
-  'bbbb........oo.',
-  'bbbb........oo.',
-  '#######v#######'],
+ treestore:{name:'Fig’s Finds',room:'in-treestore',edge:'#',ground:'.',song:'low',rows:['###############','###############','###############','###############','s$$$$$jjjkkkkkk','ssssM.......kkk','bbbb.......ooo.','bbbb.......ooo.','bbbb........oo.','#######v#######'],
   exits:{v:{look:':',to:'low',at:'3',step:1}},people:{M:{name:'Fig',art:'fig',route:'RRRRRLLLLL',look:PEOPLE6.fig,shop:'treestore',
    first:["Oh! Hi! Hang on, don't move, there's a frog on your... no, it's gone. It was a really good frog.","I'm Fig! I explore! And then I sell what I find! This one's from the bottom of a lake. This one's from the top of a volcano. This one's from under my bed."]}},
   shops:{$:'treestore'},
   front:[[1100,552,872,618,872,618,1024,552,1024],[1100,862,872,940,872,940,1024,862,1024],[1100,0,934,556,934,556,1024,0,1024],[1100,936,934,1536,934,1536,1024,936,1024]],
   looks:{s:'Glass bottles on strings. You tap one. Ting! You tap them all. That’s a song now.',j:{text:'A juice machine. It’s got a teapot on top, and a funnel, and no instructions. You push the button. Blorp.',pic:'acorn',then:'It made you a cup of acorn juice! It tastes like honey, and a little bit like trees.'},k:'A ship’s wheel, a globe, and one boot. Fig says that they’re all from the same story.',b:{text:'Fig’s backpack. It’s got a frying pan, a rope, and a fishing pole. Something is jingling in the side pocket. Gold!',gold:90,then:'“You found my emergency gold!” says Fig. “Keep it! That was an emergency!”'},o:'Oranges and lemons, rolling around wherever they like.'}},
- treepies:{name:'Nana Plum’s Pie House',room:'in-treepies',edge:'#',ground:'.',song:'low',rows:[
-  '###############',
-  '###############',
-  '###############',
-  '###############',
-  's$$$$$fffkkkkkk',
-  's...M.........k',
-  'tttt........oo.',
-  'tttt........oo.',
-  'tttt........oo.',
-  '#######v#######'],
+ treepies:{name:'Nana Plum’s Pie House',room:'in-treepies',edge:'#',ground:'.',song:'low',rows:['###############','###############','###############','###############','s$$$$$fffkkkkkk','s...M.........k','tttt........oo.','tttt......oooo.','tttt........oo.','#######v#######'],
   exits:{v:{look:':',to:'low',at:'4',step:1}},people:{M:{name:'Nana Plum',art:'plum',route:'RRRRRLLLLL',look:PEOPLE6.plum,shop:'treepies',
    first:["Come in, come in! Sit anywhere! Not there, that's a pie. Not there, either!","I'm Nana Plum! I've got pie, pie, and a different kind of pie!"]}},
   shops:{$:'treepies'},fire:[770,400],
@@ -3905,11 +3685,11 @@ const boxOf=e=>{const r=e.getBoundingClientRect();if(!sideways.matches)return r;
 const glass=e=>{if(!sideways.matches)return[e.clientX,e.clientY];const S=$('scr').getBoundingClientRect();return[e.clientY-S.top,S.right-e.clientX]};
 // ...and names are typed in an upright box, the same way up as the phone's keyboard
 {const t=$('typer'),inp=$('typed');let to=null;const shut=()=>{if(to){t.hidden=true;to=null;inp.blur()}};
- $('scr').addEventListener('focusin',e=>{if(!sideways.matches||e.target.tagName!=='INPUT')return;to=e.target;inp.value=to.value;inp.maxLength=to.maxLength;t.hidden=false;inp.focus();inp.select()});
+ const thumbs=matchMedia('(pointer:coarse)');$('scr').addEventListener('focusin',e=>{if(!thumbs.matches||e.target.tagName!=='INPUT')return;to=e.target;const h=to.closest('.win')?.querySelector('h2')?.textContent;t.querySelector('label').textContent=to.closest('#namer')&&h||'What will you call this hero?';inp.value=to.value;inp.maxLength=to.maxLength;t.hidden=false;inp.focus();inp.select()});
  inp.addEventListener('input',()=>{if(to){to.value=inp.value;to.dispatchEvent(new Event('input',{bubbles:true}))}});
  t.firstChild.addEventListener('submit',e=>{e.preventDefault();shut()});t.addEventListener('click',e=>{if(e.target===t)shut()});sideways.addEventListener('change',shut)}
 function fit(){const b=boxOf($('scr')),w=b.width||844,h=b.height||390,a=w/h;if(a>=1.13){H=G&&scene==='map'&&map().room?166:212;W=Math.min(500,Math.round(H*a))}else{W=240;H=Math.min(520,Math.round(W/a))}
- const c=$('c');c.width=W*3;c.height=H*3;cx.setTransform(3,0,0,3,0,0);cx.imageSmoothingEnabled=false;if(typeof dark!=='undefined'&&dark){dark.width=W;dark.height=H}}
+ const c=$('c');const S=G&&scene==='map'&&map().room?Math.max(3,Math.min(8,w*(devicePixelRatio||1)/W)):3;c.width=Math.round(W*S);c.height=Math.round(H*S);cx.setTransform(c.width/W,0,0,c.height/H,0,0);cx.imageSmoothingEnabled=false;if(typeof dark!=='undefined'&&dark){dark.width=W;dark.height=H}}
 let dark=null;
 const canv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
 const rgb=h=>{if(h.length===4)h='#'+[...h.slice(1)].map(a=>a+a).join('');return[1,3,5].map(i=>parseInt(h.slice(i,i+2),16))};
@@ -4057,7 +3837,7 @@ function person(o,dir,f){return sprite(18,24,p=>{
 })}
 const walkers=new Map();
 const walker=look=>{const k=JSON.stringify(look);if(!walkers.has(k)){const o={};for(const d of['down','up','side'])o[d]=[0,1,2].map(f=>person(look,d,f));walkers.set(k,o)}return walkers.get(k)};
-function drawPerson(g,look,dir,f,x,y){const art=HEROES.get(look);if(art){const im=art[dir==='left'||dir==='right'?'side':dir][f],w=im.width/3,h=im.height/3+(f?0:Math.round(1+Math.sin(tick/380+x*.1))/3);g.fillStyle='rgba(0,0,0,.25)';g.fillRect(x+3,y+14,10,2);if(dir==='right'){g.save();g.translate(x+8+w/2,y+15.7-h);g.scale(-1,1);g.drawImage(im,0,0,w,h);g.restore()}else g.drawImage(im,x+8-w/2,y+15.7-h,w,h);return}
+function drawPerson(g,look,dir,f,x,y){const art=HEROES.get(look);if(art){const im=art[dir==='left'||dir==='right'?'side':dir][f],w=im.width/3,h=im.height/3+(f?0:Math.round(1+Math.sin(tick/380+x*.1))/3);g.fillStyle='rgba(0,0,0,.25)';g.fillRect(x+3,y+14,10,2);if(dir==='right'){g.save();g.translate(x+8+w/2,y+15.7-h);g.scale(-1,1);g.drawImage(crisp(im),0,0,w,h);g.restore()}else g.drawImage(crisp(im),x+8-w/2,y+15.7-h,w,h);return}
  const w=walker(look),s=dir==='left'||dir==='right'?'side':dir,im=w[s][f];
  g.fillStyle='rgba(0,0,0,.25)';g.fillRect(x+3,y+14,10,2);
  if(dir==='left'){g.save();g.translate(x+17,y-7);g.scale(-1,1);g.drawImage(im,0,0);g.restore()}else g.drawImage(im,x-1,y-7)}
@@ -5438,7 +5218,7 @@ function hole8(ox,oy,things,lights){const f=G.flags;if(G.map!=='hive2'||!f.queen
  if(t<HIT+900){const k=Math.max(0,Math.min(1,(t-160)/(HIT-160))),e=k*k,Y=Y0+(Yw+3-Y0)*e;if(t<HIT)things.push([Y-14,()=>stand8('barley-cry',X,Y,60-16*e,{up:Math.abs(Math.sin(t/62))*4,turn:Math.sin(t/50)*.07})]);else things.push([4e5,()=>{const q=(t-HIT)/900;for(let i=0;i<7;i++){const a=i*.9+.2,r=q*(26+rnd7(i,1)*34);cx.globalAlpha=Math.min(1,(1-q)*1.6);strip('puff',Math.min(.99,.2+q*.8),X+Math.cos(a)*r,Yw-10+Math.sin(a)*r*.7,.7+rnd7(i,2)*.5)}cx.globalAlpha=1}])}}
 // The bees come to get you, and carry you right off of the top of the screen. Or they drop you off. on: you are in the leaf
 let pick8=null;
-const riders8=()=>{if(G.pup)stand8(['pup','pup','pup2','pup3'][dragonAge()]+'-front',8.5,-9.5,16,{shadow:0});drawPerson(cx,JOBS[G.party[0].job].look,'down',0,G.pup?-14:-8,-20)};
+const riders8=()=>{if(G.pup)stand8(['pup','pup','pup2','pup3'][dragonAge()]+'-front',8.5,-9.5,[16,16,20,21][dragonAge()],{shadow:0});drawPerson(cx,JOBS[G.party[0].job].look,'down',0,G.pup?-14:-8,-20)};
 function pickThings8(ox,oy,things){const p=pick8;if(!p)return;const t=tick-p.t,X=G.x*T-ox+8,Y=G.y*T-oy+15;let dx=0,up=0;if(p.get){if(t<950){const k=ez8(t/950);dx=(1-k)*96;up=(1-k)*150}else if(t>1350){const q=Math.min(1,(t-1350)/1150);up=q*q*210;dx=-q*q*26}}else{if(t<1100){const k=ez8(t/1100);up=12+(1-k)*170;dx=(1-k)*40}else{const q=Math.min(1,(t-1150)/1000);up=12+Math.max(0,q)**2*200;dx=-(Math.max(0,q)**2)*60}}
  things.push([3.2e5,()=>hammock8(X+dx,Y+(p.get&&t>=950?0:0),up,Math.sin(tick/230)*.07+dx*.0016,p.on?riders8:null)])}
 async function carry8(get){if(still)return;pick8={t:tick,get,on:!get};sfx('swoosh');if(get){await wait(520);sfx('move');await wait(430);sfx('pop');pick8.on=1;tail=null;await wait(420);sfx('bigswoosh');await wait(1000)}else{await wait(1100);pick8.on=0;sfx('bonk');shakeMap();await wait(160);sfx('swoosh');await wait(850);pick8=null}}
@@ -5457,7 +5237,7 @@ function things8(m,ox,oy,things,lights){if(painting)return;const f=G.flags;if(m.
   else if(z==='barley8'&&at(m,e.x-1,e.y)&&m.extras.some(o=>o.say===z&&o.x===e.x-1)&&m.extras.some(o=>o.say===z&&o.x===e.x+1))things.push([Y-15,()=>stand8('barley-happy',X,Y+1,54,{sq:1+(still?0:Math.sin(s/420)*.008)})])}
  (BEES8[G.map]||[]).forEach(([x,y],i)=>{const X=x*T-ox+8,Y=y*T-oy+15;lights.push([X,Y-14,52]);things.push([Y-15,()=>!buzz8&&!fly8&&leafAt()===i?hammock8(X,Y,0):bellpost8(X,Y)])});
  if(fly8){const q=Math.min(1,(tick-fly8.t)/fly8.d),k=q*q*(3-2*q),X=(fly8.a[0]+(fly8.b[0]-fly8.a[0])*k)*T-ox+8,Y=(fly8.a[1]+(fly8.b[1]-fly8.a[1])*k)*T-oy+15;lights.push([X,Y-20,60]);things.push([3e5,()=>hammock8(X,Y,Math.sin(q*Math.PI)*22,still?0:Math.sin(tick/200)*.08)])}
- if(buzz8&&move?.bee){const X=(move.fx+(move.x-move.fx)*move.t)*T+8-ox,Y=(move.fy+(move.y-move.fy)*move.t)*T+15-oy,up=Math.sin(Math.PI*Math.min(1,Math.max(0,move.t)))*30;lights.push([X,Y-20-up,90]);things.push([3e5,()=>{const sw=still?0:Math.sin(tick/260)*.07;hammock8(X,Y,up,sw,()=>{if(G.pup)stand8(['pup','pup','pup2','pup3'][dragonAge()]+'-front',8.5,-9.5,16,{shadow:0});drawPerson(cx,JOBS[G.party[0].job].look,'down',0,G.pup?-14:-8,-20)})}])}
+ if(buzz8&&move?.bee){const X=(move.fx+(move.x-move.fx)*move.t)*T+8-ox,Y=(move.fy+(move.y-move.fy)*move.t)*T+15-oy,up=Math.sin(Math.PI*Math.min(1,Math.max(0,move.t)))*30;lights.push([X,Y-20-up,90]);things.push([3e5,()=>{const sw=still?0:Math.sin(tick/260)*.07;hammock8(X,Y,up,sw,()=>{if(G.pup)stand8(['pup','pup','pup2','pup3'][dragonAge()]+'-front',8.5,-9.5,[16,16,20,21][dragonAge()],{shadow:0});drawPerson(cx,JOBS[G.party[0].job].look,'down',0,G.pup?-14:-8,-20)})}])}
  if(G.map==='honey'){guards8(ox,oy,things);mailThings8(ox,oy,things)}hole8(ox,oy,things,lights);pickThings8(ox,oy,things);if(honey8||fall8||lick8)honeyThings8((move?move.fx+(move.x-move.fx)*move.t:G.x)*T,(move?move.fy+(move.y-move.fy)*move.t:G.y)*T,ox,oy,things,lights);puffs8(ox,oy,things);if(bloom8()&&m.orch)petals8(ox,oy,things)}
 // The secret party under Old Crumb. Everybody hops on the beat, and the floor lights up.
 // hush8: the music has stopped, and nobody moves. boogie: the dance that is going on, as [move, beats, move, beats...]
@@ -5622,6 +5402,19 @@ function hearth8(k,ox,oy){const h=HEARTH[G.map],im=ART.hearthfire;if(!h||!im)ret
  // the warm dark bricks at the back
  const g=cx.createRadialGradient(X((a+b)/2),Y(f-H1*.2),1,X((a+b)/2),Y(f-H1*.2),w*.62*k);g.addColorStop(0,'#c2480e');g.addColorStop(.45,'#8c2c0c');g.addColorStop(1,'#43140c');cx.fillStyle=g;cx.fillRect(X(a),Y(t),w*k,H1*k);
  const lw=o.low?w*1.02:o.win?w*.95:w*.82,sx=lw/110,sy=o.low?H1*1.55/ch:Math.min(sx*1.05,H1*.97/138),base=o.low?f+H1*.42:f-(o.bx?1:3);cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';cx.drawImage(im,n*c,0,c,ch,X((a+b)/2-c*sx/2),Y(base-ch*sy),c*sx*k,ch*sy*k);cx.restore()}
+// Inside, everybody is drawn close up. This makes a bigger, smoother copy of a picture (four times the size, with clean edges), once, and keeps it
+let closeUp=false;const CRISP=new WeakMap();
+function crisp(im){if(!closeUp||!im)return im;let c=CRISP.get(im);if(c)return c;try{let w=im.naturalWidth||im.width,h=im.naturalHeight||im.height;if(!w)return im;const s=canv(w,h),sg=s.getContext('2d',{willReadFrequently:true});sg.drawImage(im,0,0);let a=Float32Array.from(sg.getImageData(0,0,w,h).data);for(let i=0;i<a.length;i+=4){const q=a[i+3]/255;a[i]*=q;a[i+1]*=q;a[i+2]*=q}
+ for(let n=0;n<2;n++){const o=new Float32Array(w*h*16),d=(p,q)=>Math.abs(a[p]-a[q])+Math.abs(a[p+1]-a[q+1])+Math.abs(a[p+2]-a[q+2])+Math.abs(a[p+3]-a[q+3]);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const E=(y*w+x)*4,B=y?E-w*4:E,H=y<h-1?E+w*4:E,D=x?E-4:E,F=x<w-1?E+4:E,db=d(D,B),bf=d(B,F),dh=d(D,H),hf=d(H,F),put=(k,on,p,q)=>{for(let j=0;j<4;j++)o[k+j]=on?(a[p+j]+a[q+j])/2:a[E+j]},t=(y*2*w*2+x*2)*4;
+   put(t,db<40&&db<dh&&db<bf,D,B);put(t+4,bf<40&&bf<db&&bf<hf,B,F);put(t+w*8,dh<40&&dh<db&&dh<hf,D,H);put(t+w*8+4,hf<40&&hf<bf&&hf<dh,H,F)}
+  a=o;w*=2;h*=2}
+ // smooth the little steps out, then sharpen
+ const blur=(src,r)=>{let p=src;for(const[st,n,m]of[[4,w,h],[w*4,h,w]]){const o=new Float32Array(p.length),other=st===4?w*4:4,k=2*r+1;for(let l=0;l<m;l++)for(let j=0;j<4;j++){const at=i=>p[l*other+Math.max(0,Math.min(n-1,i))*st+j];let v=0;for(let i=-r;i<=r;i++)v+=at(i);for(let i=0;i<n;i++){o[l*other+i*st+j]=v/k;v+=at(i+r+1)-at(i-r)}}p=o}return p};
+ const soft=blur(a,1),wide=blur(soft,2),out=new ImageData(w,h),z=out.data;for(let i=0;i<z.length;i+=4){const A=Math.max(0,Math.min(255,soft[i+3]+1.4*(soft[i+3]-wide[i+3])));z[i+3]=A;if(A)for(let j=0;j<3;j++)z[i+j]=Math.min(A,Math.max(0,soft[i+j]+1.1*(soft[i+j]-wide[i+j])))*255/A}
+ c=canv(w,h);c.getContext('2d').putImageData(out,0,0)}catch(e){c=im}CRISP.set(im,c);return c}
+const CELLS=new Map();
+function drawCell(im,sx,sy,sw,sh,x,y,w,h){if(!closeUp)return cx.drawImage(im,sx,sy,sw,sh,x,y,w,h);const l=CELLS.get(im)||CELLS.set(im,{}).get(im),k=sx+','+sy;if(!l[k]){const c=l[k]=canv(Math.round(sw),Math.round(sh));c.getContext('2d').drawImage(im,sx,sy,sw,sh,0,0,c.width,c.height)}cx.drawImage(crisp(l[k]),x,y,w,h)}
 // ---- Forget-Me-Not: how it looks, and how it moves
 const NIN9=new Set(['fogroad','nook9','forget','fogoffice','fogbakery','foggear','foginn']);
 let hold9=0,dogby9=0,crowd9=false,grey9=0,clear9=0,thick9=0,cross9=null,dash9=null,fogA=0,yak9=null,homing=null,fly9=null;     // clear9: the fog is melting; thick9: it's got thicker; yak9: where she is standing in the square, {art,x,y,w}
@@ -5669,12 +5462,13 @@ function things9(m,ox,oy,things,lights){if(painting)return;const f=G.flags;
 async function runOff9(k,x,y){sfx('swoosh');if(still)return;dash9={k,x,y,map:G.map,t:tick};for(let i=0;i<5;i++){sfx('hoof');await wait(170)}await wait(700)}
 // Up, and over the gap, on a very woolly back
 function crossThings9(ox,oy,things,lights){const c=cross9,q=Math.max(0,Math.min(1,(tick-c.t)/c.d)),x=c.a+(c.b-c.a)*q,j=Math.max(0,Math.min(1,(q-c.j0)/(c.j1-c.j0))),up=j>0&&j<1?Math.sin(j*Math.PI)*44:0,run=j>0&&j<1?0:Math.abs(Math.sin(tick/95))*3,X=x*T-ox+8,Y=c.y*T-oy+15;lights.push([X,Y-20-up,100]);
- things.push([3e5,()=>{const lean9=j>0&&j<1?(j-.5)*-.34:0;cx.save();cx.fillStyle='rgba(30,20,40,.22)';if(!(j>0&&j<1)){cx.beginPath();cx.ellipse(X,Y-1,24,5,0,0,7);cx.fill()}cx.translate(X,Y-up-run);cx.rotate(lean9);cx.translate(-X,-Y);G.party.slice(0,3).forEach((h,i)=>{const im=HEROES.get(JOBS[h.job].look)?.side?.[0],w=im&&(im.naturalWidth||im.width)/3,hh=im&&(im.naturalHeight||im.height)/3;if(im){cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';cx.drawImage(im,X-8+i*11-w/2,Y-46-hh*.62+(still?0:Math.sin(tick/120+i)*1),w,hh)}});if(G.pup)stand8(['pup','pup','pup2','pup3'][dragonAge()]+'-side',X+27,Y-38,15,{shadow:0,flip:0});stand8('yak-ride',X,Y,60,{flip:1,shadow:0});cx.restore()}])}
+ things.push([3e5,()=>{const lean9=j>0&&j<1?(j-.5)*-.34:0;cx.save();cx.fillStyle='rgba(30,20,40,.22)';if(!(j>0&&j<1)){cx.beginPath();cx.ellipse(X,Y-1,24,5,0,0,7);cx.fill()}cx.translate(X,Y-up-run);cx.rotate(lean9);cx.translate(-X,-Y);G.party.slice(0,3).forEach((h,i)=>{const im=HEROES.get(JOBS[h.job].look)?.side?.[0],w=im&&(im.naturalWidth||im.width)/3,hh=im&&(im.naturalHeight||im.height)/3;if(im){cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';cx.drawImage(im,X-8+i*11-w/2,Y-46-hh*.62+(still?0:Math.sin(tick/120+i)*1),w,hh)}});if(G.pup)stand8(['pup','pup','pup2','pup3'][dragonAge()]+'-side',X+[22,22,24,25][dragonAge()],Y-35,[19,19,25,27][dragonAge()],{shadow:0,flip:1});stand8('yak-ride',X,Y,60,{flip:1,shadow:0});cx.restore()}])}
 async function crossGap(back){if(still)return;const a=back?20:28,b=back?28:20;cross9={a,b,y:45,t:tick+1e6,d:3400,j0:.24,j1:.76};slide=0;await fade(false);cross9.t=tick;let hit=0;for(;;){const q=(tick-cross9.t)/cross9.d;slide=(cross9.a+(cross9.b-cross9.a)*Math.min(1,q)-G.x)*T;if(q<.22||q>.78){if((tick/190|0)!==hit){hit=tick/190|0;sfx('hoof')}}else if(hit>=0){hit=-1;sfx('bigswoosh')}if(q>=1)break;await wait(16)}sfx('bonk');shakeMap()}
 const PH9=[325,207,152,104];      // the empty frame at the inn, in picture pixels
 // Two of the same person, in the same room
 function room9(m,ox,oy,things,k){const f=G.flags;
- if(G.map==='foginn'&&f.dis9===1&&dash9?.k!=='inn'){const X=8.4*T-ox,Y=6.6*T-oy;things.push([6.6*T,()=>stand8('yak-granny',X,Y,64,{sq:1+(still?0:Math.sin(tick/380)*.012)})])}
+ if(G.map==='fogbakery'&&f.lost9&&!f.hook9)things.push([9e4,()=>{twink9(571*k-ox,252*k-oy,1);twink9(577*k-ox,262*k-oy,2.2)}]);
+ if(G.map==='foginn'&&f.dis9===1&&dash9?.k!=='inn'){const X=10.1*T-ox,Y=6.6*T-oy;things.push([6.6*T,()=>stand8('yak-granny',X,Y,64,{sq:1+(still?0:Math.sin(tick/380)*.012)})])}
  if(G.map==='fogbakery'&&f.dis9===3&&!f.gave9&&dash9?.k!=='bak'){const X=4.5*T-ox,Y=6.65*T-oy;things.push([5.5*T,()=>stand8('yak-baker',X,Y,72,{shadow:0,sq:1+(still?0:Math.sin(tick/380)*.012)})])}
  if(dash9&&dash9.map===G.map){const t=tick-dash9.t,q=Math.min(1,t/1300);if(q<1)things.push([9e4,()=>stand8('yak-run',dash9.x*T-ox+(7.5*T-dash9.x*T)*Math.min(1,q*2),dash9.y*T-oy+Math.max(0,q-.3)*130,64,{up:Math.abs(Math.sin(t/85))*6})])}
  if(G.map==='foginn'&&f.friends9){const im=pix9('item-photo9');if(im){const q=im.naturalWidth/150;cx.save();cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';cx.drawImage(im,24*q,24*q,102*q,74*q,PH9[0]*k-ox,PH9[1]*k-oy,PH9[2]*k,PH9[3]*k);cx.restore()}}
@@ -5795,6 +5589,8 @@ async function book9(){const f=G.flags,l=(G.names9||G.party.map(h=>h.name)),pip=
 // (and if the fog won, she waits in the square, so that there's time to rest, and to shop)
 const waits9=()=>{const f=G.flags;return!!f.foglost9&&!f.fogwon9&&Math.hypot(G.x-27,G.y-28)>6.5};
 const stuck9=()=>{const f=G.flags;return G.map==='forget'&&f.herl9&&!f.ch9won&&!waits9()?()=>arrive9():NIN9.has(G.map)&&!map().dark&&clues9()>=4&&!f.solved9?solve9:null};
+// Where the next one is, in words. It gets plainer when there's only one left
+const next9=()=>[['hook9','Look at the hat hooks on the wall in the bakery'],['fur9','Look at the branches, in the grass beside the bakery'],['hoof9','Look in the mud, next to the painter’s shop'],['thread9','Look for a nail, near the big welcome sign at the bottom of town']].find(k=>!G.flags[k[0]])?.[1];
 const clues9=()=>['fur9','thread9','hoof9','hook9'].filter(k=>G.flags[k]).length;
 async function clue9(k,l){const f=G.flags;await talk8(l);f[k]=1;sfx('shine');const n=clues9();if(n===2)lose9(2);if(n<4){await say('',`That’s ${['','one clue','two clues','three clues'][n]}! It’s in your head now, so nobody can take it.${n===1?' There must be more, somewhere in town.':''}`);if(n===2)await say(G.party[2].name,'Hey. My name’s got a draft in it.')}save();if(n>=4)await solve9()}
 async function solve9(){const f=G.flags;if(f.solved9)return;const pal=G.party[1].name,pip=G.party[2].name;await say(pal,'That’s four clues. Let’s put them all in a row.');await say('','Something cream colored, and woolly.\nSomething red, with good strong thread.\nTwo big toes. And somebody who borrows hats.');
@@ -5808,6 +5604,7 @@ async function teddy9(){const f=G.flags,pal=()=>G.party[1].name,pip=()=>G.party[
  if(f.ch9won){if(Q('late')!==3&&await side('late'))return save();return say('Teddy',pickOne(['Every single letter’s got a name on it! I read them all out loud, just for fun! “ALBERT!” Isn’t that great?','Barley’s coming up for a visit! I’ve told everybody to hide the pie. Only until he’s said hello.','Do you want to know a secret? I’ve started to write MYSELF letters. “Dear Teddy.” I just like how it looks.']))}
  if(f.herl9)return say('Teddy','What are you waiting for? RUN! Take it to her!');
  if(f.solved9)return say(W9,f.dis9?'She was right HERE? In a HAT? ...I would have made her some tea.':'The YAK? But she’s here every day! She brings the... She carries the...\n...I never asked her what she’s called. Not once.');
+ if(clues9()>2)return say(W9,`Three clues! Only one to go! I’ve been thinking about it. ${next9()}. That’s what I’d do.`);
  return say(W9,[`Any clues yet? You’ve found ${['none','one','two','three'][clues9()]} of them. Look on the branches, and the nails, and in the mud. And somebody’s hat went missing!`,'I’ve been putting them in piles. This pile’s “square.” That pile’s “also square.”'][(said.ted=(said.ted??-1)+1)%2])}
 async function ch9Shop(k){const f=G.flags,me=G.party[0].name,pal=G.party[1].name,pip=G.party[2].name;ask.last=null;
  if(k==='fogoffice'){await teddy9();return save()}
@@ -5829,16 +5626,16 @@ async function mayor9(){const f=G.flags,pal=G.party[1].name,pip=G.party[2].name;
  const n=await ask('','She’s very tall, for a mayor. There’s a lot of hair coming out of that coat.',[{t:'“You’re not the Mayor!”'},{t:'“Good day, Mayor.”'}],{cancel:true});if(n!==0)return say('The Mayor?','Phew! I mean... good DAY!');
  await caught9('mayor9',2,[[pip,'You’ve got HORNS!'],['The Mayor?','These? These are... my hat’s hat.'],[pal,'It’s YOU! Wait! We only want to talk!'],['The Yak','I’m SORRY!']],23,28);await say(G.party[2].name,'I’m ME again! I’m ME! ...She went toward the inn. She’s not very good at hiding.');save()}
 async function granny9(){const f=G.flags,me=G.party[0].name,pip=G.party[2].name,w=nm9('Edith','The Old Lady');await talk8([['','There are two old ladies in here. They’re both knitting. One of them is knitting a sweater. The other one’s mostly knitting herself.'],[w,'Oh, good. You can settle this. This lady says that she’s ME.'],['The Other Old Lady','I am! I’m a very old lady! Ooh, my knees! I’ve got four of them!'],[w,'What color sweater did I make for that sweet boy outside?'],['The Other Old Lady','...Wool?']]);
- for(;;){const n=await ask('','Which one’s the real one?',[{t:'The one behind the counter'},{t:'The one with the horns'}],{cancel:false});if(n===0)break;await say('The Other Old Lady','YES! See? I’m so good at... wait. You were supposed to say HER, weren’t you?')}
- await caught9('inn',1,[[w,'It’s YELLOW, dear. And you’ve dropped a stitch. You’ve dropped all of them.'],[me,'Please don’t run! We’re not mad at you!'],['The Yak','You SHOULD be!']],8.4,6.6);await talk8([[w,'Poor thing. She said sorry to the door, on her way out. She went off toward the bench.'],[G.party[1].name,'I’ve got my whole name back! ...She’s so sad. Did you see? She’s ripping them off and dropping them, as if they’re hot.']]);save()}
+ for(;;){const n=await ask('','Which one’s the real one?',[{t:'The one on the left'},{t:'The one with the horns'}],{cancel:false});if(n===0)break;await say('The Other Old Lady','YES! See? I’m so good at... wait. You were supposed to say HER, weren’t you?')}
+ await caught9('inn',1,[[w,'It’s YELLOW, dear. And you’ve dropped a stitch. You’ve dropped all of them.'],[me,'Please don’t run! We’re not mad at you!'],['The Yak','You SHOULD be!']],10.1,6.6);await talk8([[w,'Poor thing. She said sorry to the door, on her way out. She went off toward the bench.'],[G.party[1].name,'I’ve got my whole name back! ...She’s so sad. Did you see? She’s ripping them off and dropping them, as if they’re hot.']]);save()}
 async function dog9(){const f=G.flags,pal=G.party[1].name,pip=G.party[2].name;if(!f.dd9){f.dd9=1;await talk8([['The Other Dog','Woof.'],[pip,'Aww! There are TWO dogs!'],['The Other Dog','Woof, woof. I am a dog. I like... bone.'],[pal,'Dogs don’t say “I am a dog.”'],['The Other Dog','...Woof?']])}else await say('The Other Dog','Woof! It’s me. The dog.');
  const n=await ask('','He’s the size of a sofa.',[{t:'“Sit!”'},{t:'“Who’s a good yak?”'}],{cancel:true});if(n<0)return;if(n===0)return say('The Other Dog','I’m ALREADY sitting! ...I mean, woof.');
  await caught9('dog9',0,[['The Other Dog','I am! I’m a good... oh. Oh no.'],['','The real dog trots over. He sits down right next to her. And he puts his paw on her foot.',()=>{dogby9=1;guests=[];guest('dog9',39,35.7,21);sfx('pop')}],['The Yak','Don’t be NICE to me! I don’t know what to DO when you’re nice to me!']],41,35);dogby9=0;guests=[];await talk8([[G.party[0].name,'That’s mine! I’ve got mine back! ...That’s all three of us.'],[pip,'She smelled like bread. Just now. She’s been in the bakery!']]);save()}
 async function bun9(){const f=G.flags,me=G.party[0].name,pal=G.party[1].name,pip=G.party[2].name;await talk8([['','The baker looks different today. He’s taller. He’s got a lot more hair. And he’s holding the rolling pin as if it’s a present.'],['The Baker?','Welcome to... bread! Would you like some bread? This one’s round. This one’s an envelope.'],[pip,'What’s your best kind of bread?'],['The Baker?','...First class.']]);
  await ask('','What will you say?',[{t:'“We know that it’s you.”'},{t:'“Are you okay?”'}],{cancel:false}).then(n=>n?talk8([['The Baker?','I...'],['','Her chin starts to shake. There’s flour going everywhere.'],['The Yak','Nobody ever asks me that. PLEASE don’t ask me that!']]):talk8([['The Yak','I know that you know! I can’t think of any more hats!']]));
- await runOff9('bak',4.5,6.6);f.dis9=4;dash9=null;await talk8([['','Somebody sits up, behind the counter. It’s the baker. The real one.'],['The Baker','I was only having a little nap. Did anybody buy anything?'],[pal,'She’s got nowhere left to go. I don’t want to chase her anymore.'],[me,'Then we won’t. We’ll just go and sit with her. Look for a mailbox, or something. She’d feel safe next to a mailbox.']]);save()}
+ await runOff9('bak',4.5,6.6);f.dis9=4;dash9=null;await talk8([['','Somebody yawns, and rubs his eyes. It’s the baker. The real one.'],['The Baker','I was only having a little nap. Did anybody buy anything?'],[pal,'She’s got nowhere left to go. I don’t want to chase her anymore.'],[me,'Then we won’t. We’ll just go and sit with her. Look for a mailbox, or something. She’d feel safe next to a mailbox.']]);save()}
 async function hide9(){const f=G.flags,me=G.party[0].name,pal=G.party[1].name,pip=G.party[2].name,p=G.pup||'Ember';play('');
- await fade(true);crowd9=true;G.x=22;G.y=33;G.dir='up';tail=null;move=null;await wait(150);await fade(false);await talk8([['','There’s a mailbox at the edge of the square. It’s shaking. It’s got horns.'],['The Mailbox','Go away. There’s nobody here.'],[pip,'Nobody?'],['The Mailbox','That’s right. That’s me. I’m nobody.'],['','You all sit down in the grass, on the other side of the mailbox. Nobody runs. Nobody says anything.'],['',p+' walks right up to the mailbox. She sits down, too.',()=>{guests=[];guest(['pup','pup','pup2','pup3'][dragonAge()]+'-side',24.2,31.6,15);sfx('pop')}]]);
+ await fade(true);crowd9=true;G.x=22;G.y=33;G.dir='up';tail=null;move=null;await wait(150);await fade(false);await talk8([['','There’s a mailbox at the edge of the square. It’s shaking. It’s got horns.'],['The Mailbox','Go away. There’s nobody here.'],[pip,'Nobody?'],['The Mailbox','That’s right. That’s me. I’m nobody.'],['','You all sit down in the grass, on the other side of the mailbox. Nobody runs. Nobody says anything.'],['',p+' walks right up to the mailbox. She sits down, too.',()=>{guests=[];guest(['pup','pup','pup2','pup3'][dragonAge()]+'-side',[24.4,24.4,24.6,24.8][dragonAge()],31.7,[19,19,24,30][dragonAge()],'hop',-1);sfx('pop')}]]);
  yak9={map:'forget',art:'yak-sad',x:22,y:31,w:50};f.hid9=1;await wait(still?0:300);
  await talk8([['The Yak','...I read all of the envelopes. I’ve got to, or else I don’t know where they go. “For the boy with the dog.” “For the lady who knits.” “For the man on the bench.” There was one for everybody. Every day. For years, and years.'],['The Yak','And there was never one for me. Not one. I haven’t got a name to put on it.',()=>{yak9.art='yak-sadtalk'}],['The Yak','And then the fog came. And there was something in it. It talked to me. It was the only one who ever did.',()=>{yak9.art='yak-sad';smokeTo(0);grey9=tick}],['','“Nobody knows your name,” it said. “Do you know why? You’re nobody.”'],['','“But if you take enough of THEIRS, then you’ll be somebody.”'],[me,'The Whisper.'],['The Yak','So I took one. Just a little one. And I put it on. And as soon as it was mine, it went BLANK.',()=>{yak9.art='yak-sadtalk'}],['The Yak','So I took another one. They ALL go blank. None of them will stay on me. And I can’t remember who any of them belong to, and I can’t put them back, and it’s all my FAULT!']]);
  await ask('','What will you say?',[{t:'“You’re not nobody.”'},{t:'“You’re our friend.”'}],{cancel:false}).then(n=>say(me,n?'You’re our friend. You were our friend before we knew what you did. You still are.':'That was a lie. You’re not nobody. You put the bridge back, so that people could get home. Nobodies don’t do that.'));
@@ -5886,7 +5683,7 @@ async function lateGran9(){G.flags.late1=1;await talk8([['Granny Russet','A lett
 async function late9(){const f=G.flags,n=[1,2,3].filter(i=>f['late'+i]).length;sfx('ok');if(n<3)await say('',`That’s ${n} of the three late letters.`);else{G.quests.late=2;sfx('level');await say('','That’s all three! Teddy’s going to be so happy.')}save()}
 async function photo9(w){const f=G.flags;await talk8([[w,'What have you got there, dear? Let me find my glasses. They’re on my nose. Good.'],['','She looks at the photo. Her needles stop.'],[w,'That’s my laugh. That’s what I look like, when I’m laughing. And that’s... oh. Two sugars. He takes TWO SUGARS.'],[w,'ALBERT! You silly old man! You’ve been sitting right OUTSIDE!'],['','The door bangs open. He’s been listening. He’s got his hat in his hands.'],[nm9('Albert','The Old Man'),'Is it four o’clock?'],[w,'It’s been four o’clock for a WEEK. Sit down. It’s getting cold.']]);G.quests.friends=3;f.friends9=1;await say(w,'I made two of these. And then I couldn’t think who the other one was for. You have it. He’s got hold of my hand, so he won’t need it.');await getCharm(45);save()}
 function quest9(f){if(!f.ch9)return['Take the old road up the mountain, into the fog. It starts on the right side of Honeybell Orchard','honey','r'];if(!f.ride9)return['Follow the road up through the fog'];if(!f.far9)return['Keep going up, to the town in the fog','fogroad','n'];if(!f.ted9)return['There’s a light on in the big house, at the top of the square','forget','1'];
- if(!f.solved9)return[`Look for clues around town. You’ve found ${clues9()} of 4. Try the branches, the nails, the mud, and the shops`];
+ if(!f.solved9)return[clues9()>2?`One more clue to find! ${next9()}`:`Look for clues around town. You’ve found ${clues9()} of 4. Try the branches, the nails, the mud, and the shops`];
  if(!f.gave9)return[['Find the yak. She’s somewhere in town. Does anybody look a little bit... woolly?','She ran toward the inn','She went off toward the bench. Look for a dog that isn’t a dog','She smelled like bread. Try the bakery','Look for a mailbox that’s shaking'][f.dis9||0],'forget',[null,'4',null,'2',null][f.dis9||0]];
  if(!f.herl9)return['Put the names back where they go, in the big cabinet at the Lost Letter Office','forget','1'];if(!f.ch9won)return[f.foglost9?'She’s still out there, in the square. Rest up, get what you need, and go and stand with her':'Take her the letter. She’s out in the square',...G.map==='forget'?[]:['fogoffice','v']];return['Everybody in Forget-Me-Not has got their name back! Anyone left who needs help?']}
 // ---- Main quest eight: Just One More ----
@@ -6858,7 +6655,7 @@ async function shop(k,name){purse(true);
  if(k==='gear')await gearShop(name||'Big Dot',name==='Rivet'?4:name==='Ferris'?3:name==='Juno'?2:!!name);
  purse(false);save()}
 
-const mapName=k=>MAPS[k].name2&&G.flags.ch6won?MAPS[k].name2:MAPS[k].name;let placeT=0;function arrive(){settled=false;if(G.map==='wells'&&!G.flags['been:wells'])G.home=['wells',6,9];if(G.map==='tock'&&!G.flags['been:tock'])G.home=['tock',5,18];if(G.map==='merri'&&!G.flags['been:merri'])G.home=['merri',7,13];if(G.map==='high'&&!G.flags['been:high'])G.home=['high',6,16];if(G.map==='salt'&&!G.flags['been:salt'])G.home=['salt',6,31];if(G.map==='honey'&&!G.flags['been:honey'])G.home=['honey',31,57];if(G.map==='forget'&&!G.flags['been:forget'])G.home=['forget',27,44];if(G.map!=='bridge')feast=false;if(G.map!=='bridge'||!G.flags.bros)mood='';if(G.map==='haven'&&!G.flags['been:haven']){const[a,b]=find(map(),'1');G.home=['haven',a,b+1]}if(doorAt(G.x,G.y)&&!blocked(G.x,G.y+1)){G.y++;G.dir='down'}else stepOut();G.flags['been:'+G.map]=1;for(const k in grounds)if(!k.startsWith(G.map))delete grounds[k];reveal();const m=map();if((H===166)!==!!m.room)fit();$('place').textContent=m.name2&&G.flags.ch6won?m.name2:m.name;$('place').hidden=false;clearTimeout(placeT);placeT=setTimeout(()=>$('place').hidden=true,1700);play(songHere())}
+const mapName=k=>MAPS[k].name2&&G.flags.ch6won?MAPS[k].name2:MAPS[k].name;let placeT=0;function arrive(){if(map().room){const c=map().rows[G.y]?.[G.x];if(c!=='.'&&!map().exits?.[c]&&!map().people?.[c]){const v=find(map(),'v');if(v){G.x=v[0];G.y=v[1]-1}}}settled=false;if(G.map==='wells'&&!G.flags['been:wells'])G.home=['wells',6,9];if(G.map==='tock'&&!G.flags['been:tock'])G.home=['tock',5,18];if(G.map==='merri'&&!G.flags['been:merri'])G.home=['merri',7,13];if(G.map==='high'&&!G.flags['been:high'])G.home=['high',6,16];if(G.map==='salt'&&!G.flags['been:salt'])G.home=['salt',6,31];if(G.map==='honey'&&!G.flags['been:honey'])G.home=['honey',31,57];if(G.map==='forget'&&!G.flags['been:forget'])G.home=['forget',27,44];if(G.map!=='bridge')feast=false;if(G.map!=='bridge'||!G.flags.bros)mood='';if(G.map==='haven'&&!G.flags['been:haven']){const[a,b]=find(map(),'1');G.home=['haven',a,b+1]}if(doorAt(G.x,G.y)&&!blocked(G.x,G.y+1)){G.y++;G.dir='down'}else stepOut();G.flags['been:'+G.map]=1;for(const k in grounds)if(!k.startsWith(G.map))delete grounds[k];reveal();const m=map();if((H===166)!==!!m.room)fit();$('place').textContent=m.name2&&G.flags.ch6won?m.name2:m.name;$('place').hidden=false;clearTimeout(placeT);placeT=setTimeout(()=>$('place').hidden=true,1700);play(songHere())}
 async function stepDone(forced){if(stuck9()){const go9=stuck9();return run(async()=>{trip=null;for(const d in held)held[d]=false;await go9()})}if(door8())return run(async()=>{trip=null;for(const d in held)held[d]=false;await letIn8()});if(G.map==='coast'&&!forced&&wet7(map(),G.x,G.y)){if(G.y<=4&&Math.abs(G.x-31)<=2)forced=map().exits.n;else if(G.y>=72&&Math.abs(G.x-31)<=5)forced=map().exits.s}if(G.map==='sea'&&!forced&&G.y<=1&&G.x>=22&&G.x<=32&&wet7(map(),G.x,G.y)){if(G.flags.ch7won)forced=map().exits.n;else return run(async()=>{trip=null;for(const d in held)held[d]=false;await say('','Past the buoys, the sea just keeps on going. There are some tiny islands, a long way off.');await say(G.party[1].name,'Not now. Pearl needs us.');G.y=5;G.boat=[G.x,G.y];move=null;save()})}reveal();if(map().sail){if(sailing())G.boat=[G.x,G.y];if(G.x>=45&&seaStorm())return}if(G.map==='world')play(songHere());const m=map(),c=at(m,G.x,G.y),e=forced||m.exits[c]||(m.sail&&!m.coast&&G.x<=3&&G.y>=16&&G.y<=25?m.exits.h:null)||(WIDER[G.map]&&!DOORSTEP.has(G.map)&&(G.dir&&wayOut(G.x,G.y,G.dir)||trip&&trip.map===G.map&&trip.x===G.x&&trip.y===G.y&&WIDER[G.map].map(w=>w[1]===G.x&&w[2]===G.y&&wayOut(G.x,G.y,w[3])).find(Boolean)))||null;
  if(e)return run(async()=>{const from=G.map;sfx('stairs');await fade(true);if(e.ride)await liftRide(e.ride);G.map=e.to;[G.x,G.y]=find(map(),e.at);if(e.step){G.y++;G.dir='down'}if(e.dir)G.dir=e.dir;if(e.at==='h'&&G.map==='sea')G.x+=8;if(e.at==='n'&&(G.map==='sea'||G.map==='coast'))G.y+=3;if(from==='nook9'){G.x=33;G.y=29}if(e.at==='p'&&G.map==='coast'){G.y-=2;G.dir='down'}if(e.at==='s'&&G.map==='coast')G.y-=4;if(e.top)G.dir='up';if(e.at==='v'&&!e.step&&!e.dir)G.dir='up';if(e.at==='S')G.dir='up';if(e.at==='V'||e.at==='C'||e.at==='P')G.dir='down';save();arrive();await fade(false);await liftOver();if(G.map==='wells'&&G.flags.ch3won&&!G.flags.ch4)await birdNote();if(G.map==='tock'&&G.flags.ch4won&&!G.flags.ch5)await balloonNote();if(G.map==='merri'&&G.flags.ch5won&&!G.flags.ch6)await pieNote();if(TREES6.has(G.map))await arrive6(from);if(G.map==='bridge'&&G.flags.ch6won&&!G.flags.ch7)await shellNote();if(SEA7.has(G.map))await arrive7(from);if(HON8.has(G.map))await arrive8(from);if(NIN9.has(G.map))await arrive9(from)});if(boxTempt())return;
  if(!m.rate||m.safe?.(G.x,G.y)||':=-'.includes(c)||c==='~'&&!dry(m))return;
@@ -6872,9 +6669,9 @@ const drawLamb=(x,y,f,flip,dir)=>{const mv=!!f&&!still,d=dir==='up'||dir==='down
  im=ART['lamb-'+(dir&&!mv?'front':d==='down'?'front':d==='up'?'back':mv&&q%.5<.3?'run':'side')];if(!im)return;const w=im.naturalWidth/3,h=im.naturalHeight/3,breath=mv?0:Math.abs(Math.sin(tick/520))*.6;
  cx.save();cx.fillStyle='rgba(0,0,0,.25)';cx.fillRect(x+2,y+14,12,2);cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';cx.translate(x+8,y+15.7-h-hop*2.2-breath);if(d==='side'&&left&&!(dir&&!mv))cx.scale(-1,1);cx.drawImage(im,-w/2,0,w,h);cx.restore()};
 // The little dragon: walks along behind with real steps, and looks at you when you stand still
-function drawPup(x,y){const gap=[0,0,8,13][dragonAge()],[bx,by]=DIRS[tail?.dir]||[0,0];x-=bx*gap;y-=by*gap*(by<0?.9:.45);const mv=!!move,d=mv?tail.dir:'down',v=d==='up'?'back':d==='down'?'front':'side',nm='pup'+['','','2','3'][dragonAge()],sheet=ART[nm+'-walk'],im=sheet||ART[nm+'-'+v]||ART['pup-'+v];if(!im)return;const n=sheet?3:1,cw=im.naturalWidth/n,ch=im.naturalHeight/n,w=cw/3,h=ch/3,col=sheet?[1,0,2,1,1][walkFrame()]:0,row=sheet?{front:0,side:1,back:2}[v]:0,hop=still?0:mv?sheet?col===1?0:.7:Math.abs(Math.sin(move.t*Math.PI*2))*2.4:Math.abs(Math.sin(tick/520))*.5;cx.save();cx.fillStyle='rgba(0,0,0,.25)';cx.fillRect(x+3-dragonAge()+1,y+14,8+dragonAge()*2,2);cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';cx.translate(x+8,y+15.7-h-hop);if(d==='left')cx.scale(-1,1);cx.drawImage(im,col*cw,row*ch,cw,ch,-w/2,0,w,h);cx.restore()}
+function drawPup(x,y){const gap=[0,0,8,13][dragonAge()],[bx,by]=DIRS[tail?.dir]||[0,0];x-=bx*gap;y-=by*gap*(by<0?.9:.45);const mv=!!move,d=mv?tail.dir:'down',v=d==='up'?'back':d==='down'?'front':'side',nm='pup'+['','','2','3'][dragonAge()],sheet=ART[nm+'-walk'],im=sheet||ART[nm+'-'+v]||ART['pup-'+v];if(!im)return;const n=sheet?3:1,cw=im.naturalWidth/n,ch=im.naturalHeight/n,w=cw/3,h=ch/3,col=sheet?[1,0,2,1,1][walkFrame()]:0,row=sheet?{front:0,side:1,back:2}[v]:0,hop=still?0:mv?sheet?col===1?0:.7:Math.abs(Math.sin(move.t*Math.PI*2))*2.4:Math.abs(Math.sin(tick/520))*.5;cx.save();cx.fillStyle='rgba(0,0,0,.25)';cx.fillRect(x+3-dragonAge()+1,y+14,8+dragonAge()*2,2);cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';cx.translate(x+8,y+15.7-h-hop);if(d==='left')cx.scale(-1,1);drawCell(im,col*cw,row*ch,cw,ch,-w/2,0,w,h);cx.restore()}
 // Peep hops along behind, telling everybody about it
-function drawPeep(x,y){const im=ART['peep-walk'];if(!im)return;const mv=!!move,d=mv?tail.dir:'down',w=24,h=20,col=[1,0,2,1,1][walkFrame()],row={down:0,up:2}[d]??1,hop=still?0:mv?Math.abs(Math.sin(move.t*Math.PI*2))*2:Math.abs(Math.sin(tick/170))*1.6;cx.save();cx.fillStyle='rgba(0,0,0,.25)';cx.fillRect(x+3,y+14,10,2);cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';cx.translate(x+8,y+15.7-h-hop);if(d==='left')cx.scale(-1,1);cx.drawImage(im,col*72,row*60,72,60,-w/2,0,w,h);cx.restore();if(!still&&!mv&&(tick/900|0)%2){cx.strokeStyle='#fff';cx.lineWidth=1.4;for(const s of[-1,1])for(const a of[-.5,0]){cx.beginPath();cx.moveTo(x+8+s*9,y+3+a*9);cx.lineTo(x+8+s*13,y+2+a*13);cx.stroke()}cx.lineWidth=1}}
+function drawPeep(x,y){const im=ART['peep-walk'];if(!im)return;const mv=!!move,d=mv?tail.dir:'down',w=24,h=20,col=[1,0,2,1,1][walkFrame()],row={down:0,up:2}[d]??1,hop=still?0:mv?Math.abs(Math.sin(move.t*Math.PI*2))*2:Math.abs(Math.sin(tick/170))*1.6;cx.save();cx.fillStyle='rgba(0,0,0,.25)';cx.fillRect(x+3,y+14,10,2);cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';cx.translate(x+8,y+15.7-h-hop);if(d==='left')cx.scale(-1,1);drawCell(im,col*72,row*60,72,60,-w/2,0,w,h);cx.restore();if(!still&&!mv&&(tick/900|0)%2){cx.strokeStyle='#fff';cx.lineWidth=1.4;for(const s of[-1,1])for(const a of[-.5,0]){cx.beginPath();cx.moveTo(x+8+s*9,y+3+a*9);cx.lineTo(x+8+s*13,y+2+a*13);cx.stroke()}cx.lineWidth=1}}
 const drawTail=(x,y)=>follower()==='peep'?drawPeep(x,y):drawPup(x,y);
 function walkTo(tx,ty){const m=map();{const e=m.exits[at(m,tx,ty)];if(e?.look==='boat-side'&&!shut(e))ty-=2}
  // Tapping someone's head or hat counts as tapping them, and tapping a shop counter calls the shopkeeper
@@ -6938,9 +6735,9 @@ function drawRoom(m){$('top').classList.remove('dim');const im=mended(m)&&ART[m.
  if(!mended(m))hearth8(k,ox,oy);const things=m.front.map(f=>[f[0]*k,()=>{cx.save();cx.beginPath();for(let i=1;i<f.length;i+=2)cx.lineTo(f[i]*k-ox,f[i+1]*k-oy);cx.closePath();cx.clip();cx.drawImage(im,-ox,-oy,w,h);cx.restore()}]);
  if(G.map==='treeinn'&&Q('recipe')===3&&ART['item-girls']){cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';cx.drawImage(ART['item-girls'],107.5-ox,2-oy,31,31);cx.imageSmoothingEnabled=false}
  if(G.map==='treepies'&&(Q('recipe')===3||pieWhole)&&ART.recipewall){cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';cx.drawImage(ART.recipewall,437*k-ox,132*k-oy,224*k,213*k);cx.imageSmoothingEnabled=false;const v=tick-pieWhole;if(pieWhole&&v<2600&&!still)for(let i=0;i<9;i++){const q=(v/900+i*.37)%1,x=(545+Math.cos(i*2.4)*(70+i*6))*k-ox,y=(245+Math.sin(i*2.4)*(62+i*5))*k-oy,s=Math.sin(q*Math.PI)*2.6;cx.fillStyle=i%2?'#fff':'#ffe65a';cx.fillRect(x-s,y-.4,s*2,.8);cx.fillRect(x-.4,y-s,.8,s*2)}}
- if(follower()&&follower()!=='lamb'&&tail?.map===G.map&&(tail.x!==G.x||tail.y!==G.y||move)){const k=move?move.t:1,lx=(tail.fx+(tail.x-tail.fx)*k)*T,ly=(tail.fy+(tail.y-tail.fy)*k)*T;things.push([ly+14.9,()=>{cx.save();cx.translate(Math.round(lx-ox)+8,Math.round(ly-oy+drop8(ly))+15.5);cx.scale(1.42,1.42);drawTail(-8,-15.5);cx.restore()}])}
- const marks=[];for(const c in m.people||{}){const p=find(m,c);if(!p||!who(m,c))continue;const[ax,ay,mv,wd]=awayBy(c),look=artOf(m.people[c]),X=(p[0]+ax)*T,Y=(p[1]+ay)*T,f=mv&&!still?STRIDE[(tick/130|0)%4]:0;things.push([Y+15,()=>{cx.save();cx.translate(Math.round(X-ox)+8,Math.round(Y-oy+drop8(Y))+15.5);cx.scale(1.42,1.42);cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';drawPerson(cx,look,facing(look,mv,wd,c),f,-8,-15.5-hopping(c));cx.restore();cx.imageSmoothingEnabled=false}]);const id=Object.keys(SIDE).find(k=>SIDE[k].at===c&&SIDE[k].map===G.map),q=m.people[c].side?sideMark(m.people[c].side):id&&sideMark(id);if(q)marks.push([X-ox+8,Y-oy-28,q])}
- if(G.map in ROOM9)room9(m,ox,oy,things,k);things.push([py+15,()=>{const f=walkFrame();cx.save();cx.translate(Math.round(px-ox)+8,Math.round(py-oy+drop8(py))+15.5);cx.scale(1.42,1.42);cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';drawPerson(cx,JOBS[G.party[0].job].look,G.dir,f,-8,-15.5);cx.restore();cx.imageSmoothingEnabled=false}]);things.sort((a,b)=>a[0]-b[0]).forEach(t=>t[1]());
+ if(follower()&&follower()!=='lamb'&&tail?.map===G.map&&(tail.x!==G.x||tail.y!==G.y||move)){const k=move?move.t:1,lx=(tail.fx+(tail.x-tail.fx)*k)*T,ly=(tail.fy+(tail.y-tail.fy)*k)*T;things.push([ly+14.9,()=>{cx.save();cx.translate(Math.round(lx-ox)+8,Math.round(ly-oy+drop8(ly))+15.5);cx.scale(1.42,1.42);closeUp=true;drawTail(-8,-15.5);closeUp=false;cx.restore()}])}
+ const marks=[];for(const c in m.people||{}){const p=find(m,c);if(!p||!who(m,c))continue;const[ax,ay,mv,wd]=awayBy(c),look=artOf(m.people[c]),X=(p[0]+ax)*T,Y=(p[1]+ay)*T,f=mv&&!still?STRIDE[(tick/130|0)%4]:0;things.push([Y+15,()=>{cx.save();cx.translate(Math.round(X-ox)+8,Math.round(Y-oy+drop8(Y))+15.5);cx.scale(1.42,1.42);cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';closeUp=true;drawPerson(cx,look,facing(look,mv,wd,c),f,-8,-15.5-hopping(c));closeUp=false;cx.restore();cx.imageSmoothingEnabled=false}]);const id=Object.keys(SIDE).find(k=>SIDE[k].at===c&&SIDE[k].map===G.map),q=m.people[c].side?sideMark(m.people[c].side):id&&sideMark(id);if(q)marks.push([X-ox+8,Y-oy-28,q])}
+ if(G.map in ROOM9)room9(m,ox,oy,things,k);things.push([py+15,()=>{const f=walkFrame();cx.save();cx.translate(Math.round(px-ox)+8,Math.round(py-oy+drop8(py))+15.5);cx.scale(1.42,1.42);cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';closeUp=true;drawPerson(cx,JOBS[G.party[0].job].look,G.dir,f,-8,-15.5);closeUp=false;cx.restore();cx.imageSmoothingEnabled=false}]);things.sort((a,b)=>a[0]-b[0]).forEach(t=>t[1]());
  if(!busy)for(const[X,y0,mk]of marks){const Y=y0+Math.round(Math.sin(tick/260)*1.5),q=mk==='?';disc(X,Y,6,'#1a1020');disc(X,Y,4.8,q?'#9df08a':'#ffc145');cx.fillStyle='#1a1020';if(q){cx.fillRect(X-2,Y-3,4,1);cx.fillRect(X+1,Y-2,1,2);cx.fillRect(X-1,Y,2,1);cx.fillRect(X-1,Y+2,2,1)}else{cx.fillRect(X-1,Y-3,2,4);cx.fillRect(X-1,Y+2,2,1)}}
  if(trip){const X=trip.x*T-ox+8,Y=trip.y*T-oy+9,q=6+Math.sin(tick/120)*1.5;cx.strokeStyle='#ffc145';cx.lineWidth=1.5;cx.beginPath();cx.ellipse(X,Y,q,q*.6,0,0,7);cx.stroke();cx.lineWidth=1}
  const d=!busy&&questSpot();if(d)arrow(d[0]*T-ox+8,d[1]*T-oy-14);
