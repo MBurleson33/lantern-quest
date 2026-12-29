@@ -1179,7 +1179,7 @@ const FILES={
 "art/out-green.webp": "cd2e0b8f1329",
 "art/out-row.webp": "bcd3870180d9",
 "art/out-yellow.webp": "9f0ae9e619f2",
-"art/overworld.webp": "22f19f8e1703",
+"art/overworld.webp": "bf10632422e3",
 "art/ow-bell.webp": "fa3db25eb9d4",
 "art/ow-cave.webp": "46f1a16530a4",
 "art/ow-chapel.webp": "3aed2f35c27d",
