@@ -227,6 +227,7 @@ const FILES={
 "art/carvepost.webp": "5c2e81c9ddcc",
 "art/cave-door.webp": "b937711d6ad6",
 "art/cave.webp": "3cb70284f229",
+"art/cave11.webp": "974872c48cfc",
 "art/chains12.webp": "b7713e180f8a",
 "art/champion-asleep.webp": "aa44d2339346",
 "art/champion-bow.webp": "c1621f7e17d8",
