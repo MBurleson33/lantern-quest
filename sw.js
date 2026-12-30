@@ -1750,6 +1750,7 @@ const FILES={
 "art/waxwick-attack.webp": "62d8236443c7",
 "art/waxwick-ouch.webp": "4d36e18a42d5",
 "art/waxwick.webp": "d33061f12234",
+"art/waydown.webp": "c6246f775de6",
 "art/wdrop1.webp": "55f0d00885ca",
 "art/wdrop2.webp": "0413038dd811",
 "art/wdrop3.webp": "d8a7764e160b",
