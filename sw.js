@@ -1145,6 +1145,7 @@ const FILES={
 "art/item-charm7.webp": "ece9b8d371ce",
 "art/item-charm8.webp": "48ee172a037a",
 "art/item-charm9.webp": "22a4bbae0a27",
+"art/item-chest-open.webp": "e5a84f06ad7f",
 "art/item-chowder.webp": "17d3f07baf62",
 "art/item-claylamp.webp": "8d6c27ad1e94",
 "art/item-coins.webp": "deaa2fb4be56",
